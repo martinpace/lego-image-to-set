@@ -1,0 +1,19 @@
+# Handoff · 2026-12-28
+
+Milestones 0–2 complete. See CHEST.md for the 153-piece revision 4 candidate. Seven tests passed. Next verify element mappings and US availability for 13 rows. Existing LeoCAD approval only. No project uploads or purchases.
+
+Windows build 26300, PowerShell 7.7.0, Git 2.53.0.windows.3, Python 3.14.4 via python3.14.exe. Follow README.md to reproduce. Local generated files under build are ignored.
+
+## Tower review
+
+Installed [LeoCAD 26.12](https://www.leocad.org/download.html) in Program Files with bundled library. Unsigned Windows installer matched the [release](https://github.com/leozide/leocad/releases/tag/v26.12) SHA-256. Optional file associations left off.
+
+- Installer SHA-256 0720677B24F56B32155C32895D6EAA74481230321F7DDBB4638735ACC6B24FB1
+- library.bin SHA-256 5AA29AB0E89F8956922EB3CCEE8BDC98B99C1B51F2766CA3419315B9AD210241
+- tower.ldr SHA-256 0FEF682137FCAE58DDB4A611DC8F0E1041ED7EB66905A3035FA36F1D2730B631
+
+Four unittest methods passed. Transformed stud centers fill a 4×4 grid on each of ten courses. Each upper brick overlaps four nominal stud positions on each lower brick. The first course needs alignment on a flat surface until bridged.
+
+LeoCAD CLI loaded the model without missing parts or stderr. Its CSV matched the generated inventory by part, color and quantity (3001.dat, 16 red code 4 and 4 white code 15). Reviewed build/review-20261228-120800 images. Angled view confirms ten alternating courses and white bands at courses 3 and 7. Front and right show consistent stripes but limited seam contrast. Top shows 16 studs. Second run build/review-20261228-120843 passed automated CSV comparison and reproduced all four PNGs byte for byte.
+
+Digital checks only. No clutch, stress, tipping or physical build verification. Current element mapping, availability, cost and ordering remain open.
