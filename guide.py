@@ -11,6 +11,7 @@ import engineering as eng
 
 palette={379:"70819A",0:"142230",71:"B9C7CE",72:"586976",272:"204E82",4:"CB3730",15:"FFFFFF",25:"E8791D",14:"FFD03B"}
 ink="102B3C";blue="006778";accent="FFA62B";paper="EFF4F6";white="FFFFFF"
+palette.update({43:"87D8EE",315:"A3A6AC"})
 
 def make(project):
     root=Path("build/pipeline")/project
@@ -60,7 +61,7 @@ def make(project):
     txt(34,648,title,58,white)
     txt(36,612,f"{info['pieces']} pieces      /      {len(steps)} steps      /      {width} x {depth} studs",17,accent)
     rect(34,124,544,448,paper)
-    art("hero.png",48,140,516,416)
+    art("studio.png" if "studio.png" in hashes else "hero.png",48,140,516,416)
     txt(34,83,"Keep the front toward you. Build on a flat surface.",14,white)
     txt(34,55,"Digital prototype  /  LeoCAD 26.12  /  LDraw.org contributors, CC BY 4.0",10,white,False)
     c.showPage()
@@ -69,7 +70,7 @@ def make(project):
         r=rows[key]
         rect(37,y-3,14,14,ink);rect(38,y-2,12,12,palette[color])
         txt(58,y,str(q)+"x",11)
-        txt(99,y," ".join(r["Part Name"].split()),10,ink,True,204)
+        txt(99,y," ".join(r["Part Name"].lstrip("=").split()),10,ink,True,204)
         txt(310,y,r["Color"],10,ink,False)
         txt(443,y,part+" / "+str(color),10,blue)
     for start in range(0,len(rows),24):
@@ -89,9 +90,11 @@ def make(project):
         if len(inv)>8 or len({p.level for p in s})!=1:raise ValueError("Split step "+str(n))
         running+=len(s)
         c.bookmarkPage(str(n));c.addOutlineEntry(f"{n:02}  {heading}",str(n))
-        rect(34,695,63,63,ink);txt(44,714,f"{n:02}",34,white)
+        rect(34,695,63,63,ink);txt(44,714,f"{n:02}",34,white,limit=46)
         txt(114,741,f"STEP {n} OF {len(steps)}    /    ADD {len(s)}",10,blue)
-        txt(367,741,f"BASE HEIGHT    /    {s[0].level} PLATES",9,blue)
+        face=s[0].turn in (eng.FACE,eng.BRACKET)
+        label="MOUNT TOP" if face else "CLIP BASE TOP" if s[0].turn==eng.BAR else "BASE HEIGHT"
+        txt(367,741,f"{label}    /    {s[0].level} PLATES",9,blue)
         txt(113,705,heading,27)
         txt(34,663,hint,12,ink,False)
         rect(34,613,544,24,blue)
@@ -123,9 +126,35 @@ def make(project):
                 c.setLineWidth(.5)
                 for line in range(1,6):
                     c.line(x+w*u*line/6,y+1.6,x+w*u*line/6,y+d*u-1.6)
+            if p.part in eng.anchors:
+                for j in range(w):rect(x+(j+.24)*u,y-1,u*.52,2,accent)
+            if p.part=="92280":
+                rect(x+(int(p.turn==2)+.22)*u,y+.22*u,u*.56,u*.56,accent)
+            if p.turn==eng.BAR:
+                rect(x+.25*u,y,.5*u,4*u,blue)
+                for j in (0,3):rect(x,y+(j+.34)*u,u,.32*u,accent)
             occupied.update(p.cells())
         txt(34,88,"FRONT",10,blue)
         txt(211,88,f"{width} x {depth} STUD GRID",9,blue)
+        if any(p.part in eng.anchors for p in s):txt(34,470,"Amber tabs mark the side studs. Point them toward you.",10,blue)
+        if any(p.part=="92280" or p.turn==eng.BAR for p in s):txt(34,470,"Amber marks the clip centers. Align the bar along the side of the roof.",10,blue)
+        if face:
+            rect(12,76,340,380,white)
+            txt(34,437,"PLACEMENT   /   FRONT ELEVATION",10,blue)
+            # Project earlier courses in increasing Z. Draw the selected pair on its actual stud centers.
+            prior=[p for g in steps[:n-1] for p in g if p.turn<eng.FACE]
+            for p in sorted(prior,key=lambda p:p.z+p.size[1]):
+                w,d,h=p.size
+                rect(34+(p.x-x0)*u,243+p.level*u*.4,w*u-.3,h*u*.4-.25,"D4E0E7")
+            for p in s:
+                x=34+(p.x-x0)*u
+                y=243+(p.level*.4-1)*u
+                rect(x,y,2*u,u,ink);rect(x+.7,y+.7,2*u-1.4,u-1.4,palette[p.color])
+                rect(x+u-.55,y-16,1.1,16,blue)
+                txt(x,y-26,str(p.x-x0+1),8,blue)
+            txt(34,174,"Numbers mark the left stud of each new fitting.",10,blue)
+            for j,p in enumerate(s):
+                txt(34,150-j*15,f"Columns {p.x-x0+1} and {p.x-x0+2}    /    {p.part}.dat    /    "+rows[p.key]["Color"],10)
         art(f"step{n:02}.png",356,191,222,227)
         txt(366,166,f"{running} / {info['pieces']} pieces",12)
         rect(366,151,204,5,paper);rect(366,151,204*running/info["pieces"],5,accent)

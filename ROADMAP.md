@@ -9,3 +9,5 @@
 6. First reusable release complete. Shared pipeline tested on tower, chest and Brenodi barracks. Next expand evidence and part coverage, test another architectural reference, improve span and stability heuristics and benchmark visual fidelity. Defer external tooling until independently approved.
 
 7. Brenodi v2 digital study complete. Before any physical release, review the entry and roof bearings, obtain current element mappings and check for access problems during foundation assembly. Keep the trial deferred and obtain explicit approval for any upload or purchase.
+
+8. V3 complete as a digital study. Prioritize resolving the 44 outstanding catalog mappings and screening the glazing quantities before considering a physical release. Future engineering work could generalize side connectors to additional directions and test clearance with detailed geometry.

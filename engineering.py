@@ -11,7 +11,12 @@ for height,group in [(3,"3001:4:2 3002:3:2 3003:2:2 3004:2:1 2877:2:1 3006:10:2 
     for item in group.split():
         name,w,d=item.split(":")
         catalog[name]=(int(w),int(d),height)
-tiles={"3068b","2431","6636","4162","2412b","3069b"}
+catalog.update({"11211":(2,1,3),"30414":(4,1,3),"99781":(2,1,1),
+                "92280":(2,1,1),"30374":(1,4,1),"99563":(2,1,1)})
+tiles={"3068b","2431","6636","4162","2412b","3069b","99563"}
+face_tiles={"2412b","3069b","99563"}
+anchors={"11211","30414","99781"}
+FACE,BRACKET,BAR=4,5,6
 rotations=[(1,0,0,1),(0,1,-1,0),(-1,0,0,-1),(0,-1,1,0)]
 
 @dataclass(frozen=True)
@@ -26,7 +31,7 @@ class Placement:
     @property
     def size(self):
         w,d,h=catalog[self.part]
-        return (d,w,h) if self.turn%2 else (w,d,h)
+        return (d,w,h) if self.turn in (1,3) else (w,d,h)
 
     @property
     def key(self):
@@ -34,6 +39,14 @@ class Placement:
 
     def line(self):
         w,d,h=self.size
+        if self.turn in (FACE,BRACKET) and self.part in face_tiles:
+            # +Z facing. Anchor row and anchor top in plates. Tile back is 8 LDU behind origin.
+            offset=4 if self.turn==BRACKET else 0
+            return (f"1 {self.color} {-20*self.x-20} {-8*self.level+10} "
+                    f"{20*(self.z+1)+8+offset} 1 0 0 0 0 1 0 -1 0 {self.part}.dat")
+        if self.turn==BAR and self.part=="30374":
+            return (f"1 {self.color} {-20*self.x-10} {-8*self.level-6} "
+                    f"{20*self.z} 1 0 0 0 0 -1 0 1 0 30374.dat")
         a,b,g,k=rotations[self.turn]
         delta={"3298":20,"3039":10}.get(self.part,0)
         return (f"1 {self.color} {-20*self.x-10*w+b*delta} {-8*(self.level+h)} "
@@ -44,6 +57,8 @@ class Placement:
         return {(x,z) for x in range(self.x,self.x+w) for z in range(self.z,self.z+d)}
 
     def studs(self):
+        if self.turn>=FACE:return set()
+        if self.part=="92280":return {(self.x+int(self.turn==0),self.z)}
         if self.part in tiles:return set()
         if self.part not in ("3298","3039"):return self.cells()
         w,d,_=self.size
@@ -71,14 +86,22 @@ def parse(data):
         part=f[-1][:-4]
         if part not in catalog:raise ValueError("unsupported part "+part)
         color,x,y,z,a,p,b,q,r,s1,g,t,k=map(int,f[1:14])
-        if (p,q,r,s1,t)!=(0,0,1,0,0) or color in (16,24) or color<0:raise ValueError("pose or color")
-        turn=rotations.index((a,b,g,k))
+        if color in (16,24) or color<0:raise ValueError("color")
+        matrix=(a,p,b,q,r,s1,g,t,k)
+        if matrix==(1,0,0,0,0,1,0,-1,0) and part in face_tiles:
+            turn=BRACKET if z%20==12 else FACE
+        elif matrix==(1,0,0,0,0,-1,0,1,0) and part=="30374":turn=BAR
+        else:
+            if (p,q,r,s1,t)!=(0,0,1,0,0) or part=="30374":raise ValueError("pose")
+            turn=rotations.index((a,b,g,k))
+            if part in anchors and turn!=2:raise ValueError("unsupported facing")
+            if part=="92280" and turn not in (0,2):raise ValueError("unsupported clip")
         zero=Placement(part,color,0,0,0,turn)
         dx,dy,dz=map(int,zero.line().split()[2:5])
         if (dx-x)%20 or (dz-z)%20 or (dy-y)%8:raise ValueError("off grid")
         steps[-1].append(Placement(part,color,(dx-x)//20,(z-dz)//20,(dy-y)//8,turn))
     if not all(steps):raise ValueError("empty step")
-    floor=min(p.level for step in steps for p in step)
+    floor=min(p.level for step in steps for p in step if p.turn<FACE)
     return [[Placement(p.part,p.color,p.x,p.z,p.level-floor,p.turn) for p in step] for step in steps]
 
 def validate(steps):
@@ -89,6 +112,11 @@ def validate(steps):
     warnings=[]
     components=[]
     parents=[]
+    sockets={}
+    clips={}
+    reserved=set()
+    fittings={}
+    special=[]
     def root(i):
         while parents[i]!=i:i=parents[i]
         return i
@@ -98,8 +126,44 @@ def validate(steps):
             parents.append(i)
             w,d,h=p.size
             cells=p.cells()
+            if p.turn>=FACE:
+                if (p.turn==BAR and p.part!="30374") or (p.turn in (FACE,BRACKET) and p.part not in face_tiles) or p.turn>BAR:
+                    raise ValueError("unsupported fitting")
+                if p.turn==BAR:
+                    keys=[(x,z,p.level) for x,z in sorted(cells) if (x,z,p.level) in clips]
+                    if len(keys)!=2 or keys[1][1]-keys[0][1]!=3:raise ValueError("clip spacing")
+                    if any(highest.get(c,0)>p.level or fittings.get(c,0)>p.level for c in cells):
+                        raise ValueError("blocked bar")
+                    suppliers=Counter(clips.pop(key) for key in keys)
+                    reserved.update((c,p.level+j) for c in cells for j in (0,1))
+                else:
+                    keys=[(x,z,p.level,p.turn) for x,z in cells]
+                    if not all(key in sockets for key in keys):raise ValueError("missing side studs")
+                    if any(z>p.z and p.x<=x<p.x+w and top*8+4>8*p.level-20
+                           for (x,z),top in highest.items()):raise ValueError("blocked face insertion")
+                    suppliers=Counter(sockets.pop(key) for key in keys)
+                    clearance={((x,z+1),p.level-j) for x,z in cells for j in (1,2,3)}
+                    if clearance & reserved:raise ValueError("face collision")
+                    reserved.update(clearance)
+                for c,y in reserved:
+                    fittings[c]=max(y+1,fittings.get(c,0))
+                for j,count in suppliers.items():
+                    parents[root(i)]=root(j)
+                    edges.append([i+1,j+1,count])
+                special.append(dict(step=n,index=i+1,part=p.part,anchors=[j+1 for j in suppliers]))
+                continue
             body={(c,y) for c in cells for y in range(p.level,p.level+h)}
-            if body & occupied:raise ValueError(f"collision step {n}: {p}")
+            if body & (occupied|reserved):raise ValueError(f"collision step {n}: {p}")
+            if any(fittings.get(c,0)>p.level for c in cells):
+                raise ValueError("blocked vertical attachment path")
+            if p.part in anchors:
+                kind=BRACKET if p.part=="99781" else FACE
+                for x,z in cells:
+                    if max(highest.get((x,z+1),0),fittings.get((x,z+1),0))*8+4>8*(p.level+h)-20:
+                        raise ValueError("blocked side mount")
+                    sockets[x,z,p.level+h,kind]=i
+            if p.part=="92280":
+                clips[p.x+int(p.turn==2),p.z,p.level+h]=i
             if any(highest.get(c,0)>p.level for c in cells):raise ValueError("blocked vertical path")
             contact={c:tops[c,p.level] for c in cells if (c,p.level) in tops}
             if p.level and len(contact)<2:raise ValueError(f"insufficient support step {n}: {p}")
@@ -116,9 +180,10 @@ def validate(steps):
             for c in cells:highest[c]=p.level+h
             for c in p.studs():tops[c,p.level+h]=i
         components.append(len({root(i) for i in range(len(parents))}))
+    if sockets or clips:raise ValueError("unfinished fittings")
     if components[-1]!=1:raise ValueError("disconnected model")
     return dict(pieces=len(parents),steps=len(steps),components=components,
-                partial_support=warnings,contacts=edges,physical="untested")
+                partial_support=warnings,contacts=edges,attachments=special,physical="untested")
 
 def inventory(steps):
     return Counter(p.key for step in steps for p in step)

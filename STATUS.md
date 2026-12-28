@@ -21,3 +21,7 @@ Digital checks only. No clutch, stress, tipping or physical build verification. 
 ## Brenodi revision 2
 
 Separate 40 x 40 display study completed with 770 pieces, 37 combinations, 82 steps and an 85-page PDF. First connected at step 4. See BARRACKS-V2.md and README.md. Twenty tests pass including v1 identity. No physical trial. No new stock check, order or upload. Thirty-four pairs remain unmapped in the local US snapshot. Preserve both benchmarks.
+
+## Brenodi revision 3
+
+V3 is a separate 1,016-piece, 47-row study. See BARRACKS-V3.md. Validated 107 printed steps, 110 pages and all 15 ZIP members. 28 unit tests passed. Physically untested, 31 partial bearings and 18 specialized fittings. No current US availability assessment. Only three historical element mappings overlap. No further uploads, purchase or new software authorized. Keep the owner-deferred trial optional.

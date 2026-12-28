@@ -69,3 +69,9 @@ Current limits include single-height additions per guide step, at most eight var
 ## Brenodi barracks v2
 
 Run `./build_project.ps1 barracks-v2` for the separate 770-piece study. See [design and verification notes](BARRACKS-V2.md). Use `barracks` for the original 200-piece study. The v2 ZIP is build/barracks-v2.zip. Front, overhead and perspective views, model, guide and records are under output/barracks-v2. Both versions use the shared engine. The dated catalog evidence is for part families, with no new stock checks.
+
+## Brenodi barracks v3
+
+Run `./build_project.ps1 barracks-v3` from the project root in PowerShell 7 to generate build/barracks-v3.zip and output/barracks-v3. See [the v3 study](BARRACKS-V3.md). The first full build exports the local LeoCAD mesh and compiles StudioView.cs in memory with Add-Type. Its 2400 x 1800 CPU render is cached as a raw RGB file keyed by OBJ digest. Use a new build folder or archive the cached RGB before changing rendering parameters or shader code. No external service is used. The original studies remain separate.
+
+For geometry checks only, run `python3.14.exe -B -S pipeline.py barracks-v3`. Step coordinates for a forward fitting designate its host row and host top in plates. The height for clip-mounted bars is the clip plate top. These placements use the specialized conventions described in ARCHITECTURE.md.

@@ -30,3 +30,7 @@ See catalog-history.csv for public BrickLink known-color references for the 24 b
 ## Revision 2
 
 The catalog-history.csv additions cover additional color and shape pairs reviewed on 2026-12-28, including [45 degree slopes](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3039), [two-sided grooved bricks](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2877) and [grille tiles](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2412b). Checked the installed LDraw geometry for the slope high-row offset and the different grille faces. No external part files imported.
+
+## Brenodi 03 · 2026-12-28
+
+The local LeoCAD library supplied 11211, 30414, 99781, 92280, clip8 and 30374 coordinates. BrickLink historical color checks are in catalog-history.csv, including [brackets](https://www.bricklink.com/v2/catalog/catalogitem.page?P=99781), [clips](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92280), [bars](https://www.bricklink.com/v2/catalog/catalogitem.page?P=30374) and [glazing tiles](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3069). Family presence alone cannot establish exact variant availability or fit.

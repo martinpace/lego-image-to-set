@@ -1,4 +1,4 @@
-param([ValidateSet('tower','chest','barracks','barracks-v2','local')][string]$Project='barracks')
+param([ValidateSet('tower','chest','barracks','barracks-v2','barracks-v3','local')][string]$Project='barracks')
 $ErrorActionPreference='Stop'
 $dir=Join-Path $PSScriptRoot "build\pipeline\$Project"
 $model=Join-Path $dir 'model.ldr'
@@ -20,7 +20,7 @@ if ($report.steps -eq 1) {
 } else {
     Export-ProjectCad 'step.png' "-f 1 -t $($report.steps) --camera-angles 33 -155 --orthographic -w 1200 -h 1200 --image"
 }
-if ($Project -eq 'barracks-v2') {
+if ($Project -in 'barracks-v2','barracks-v3') {
     Export-ProjectCad 'hero.png' '--camera-angles 18 -158 -w 1800 -h 1350 --image'
     Export-ProjectCad 'front.png' '--viewpoint back --orthographic -w 1800 -h 880 --image'
     Export-ProjectCad 'roof.png' '--camera-angles 52 148 --orthographic -w 1600 -h 1600 --image'
@@ -32,9 +32,13 @@ if ($files.Count -ne $report.steps) {throw 'Step count mismatch'}
 $hashes=@{}
 foreach ($file in $files) { $hashes[$file.Name]=(Get-FileHash $file.FullName).Hash }
 $hashes['hero.png']=(Get-FileHash "$dir\hero.png").Hash
-if ($Project -eq 'barracks-v2') {
+if ($Project -in 'barracks-v2','barracks-v3') {
     foreach ($view in 'front.png','roof.png') {$hashes[$view]=(Get-FileHash "$dir\$view").Hash}
 }
 $hashes['model.ldr']=$report.sha256
+if ($Project -eq 'barracks-v3') {
+    Export-ProjectCad 'scene.obj' '--export-wavefront'
+    $hashes['scene.obj']=(Get-FileHash "$dir\scene.obj").Hash
+}
 $hashes | ConvertTo-Json | Set-Content "$dir\renders.json"
 Write-Output "Verified $Project inventory and $($files.Count) stages."
