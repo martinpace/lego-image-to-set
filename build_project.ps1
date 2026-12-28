@@ -1,4 +1,4 @@
-param([ValidateSet('tower','chest','barracks','local')][string]$Project='barracks',[string]$Source)
+param([ValidateSet('tower','chest','barracks','barracks-v2','local')][string]$Project='barracks',[string]$Source)
 $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 try {
@@ -19,6 +19,9 @@ try {
     }
     if ($Project -eq 'barracks') {
         Copy-Item -LiteralPath 'BARRACKS.md','catalog-history.csv' -Destination $folder
+    }
+    if ($Project -eq 'barracks-v2') {
+        Copy-Item -LiteralPath 'BARRACKS-V2.md','catalog-history.csv',"build\pipeline\$Project\front.png","build\pipeline\$Project\roof.png" -Destination $folder
     }
     Compress-Archive -Path "$folder\*" -DestinationPath "build\$Project.zip" -Force
 } finally {

@@ -6,12 +6,12 @@ from pathlib import Path
 
 # Local X by local Z, height in plates. 3298 origin is the center of its high row.
 catalog={}
-for height,group in [(3,"3001:4:2 3002:3:2 3003:2:2 3004:2:1 3006:10:2 3007:8:2 2456:6:2 3010:4:1 3009:6:1 3298:2:3"),
-                     (1,"3028:12:6 3032:6:4 3031:4:4 3020:4:2 3022:2:2 3832:10:2 2445:12:2 3795:6:2 3710:4:1 3068b:2:2 2431:4:1 6636:6:1")]:
+for height,group in [(3,"3001:4:2 3002:3:2 3003:2:2 3004:2:1 2877:2:1 3006:10:2 3007:8:2 2456:6:2 3010:4:1 3009:6:1 3298:2:3 3039:2:2"),
+                     (1,"3028:12:6 3032:6:4 3031:4:4 3020:4:2 3022:2:2 3832:10:2 2445:12:2 3795:6:2 3710:4:1 3068b:2:2 2431:4:1 6636:6:1 3035:8:4 3036:8:6 3034:8:2 2412b:2:1 4162:8:1 3069b:2:1 3460:8:1")]:
     for item in group.split():
         name,w,d=item.split(":")
         catalog[name]=(int(w),int(d),height)
-tiles={"3068b","2431","6636"}
+tiles={"3068b","2431","6636","4162","2412b","3069b"}
 rotations=[(1,0,0,1),(0,1,-1,0),(-1,0,0,-1),(0,-1,1,0)]
 
 @dataclass(frozen=True)
@@ -35,7 +35,7 @@ class Placement:
     def line(self):
         w,d,h=self.size
         a,b,g,k=rotations[self.turn]
-        delta=20 if self.part=="3298" else 0
+        delta={"3298":20,"3039":10}.get(self.part,0)
         return (f"1 {self.color} {-20*self.x-10*w+b*delta} {-8*(self.level+h)} "
                 f"{20*self.z+10*d+k*delta} {a} 0 {b} 0 1 0 {g} 0 {k} {self.part}.dat")
 
@@ -45,9 +45,10 @@ class Placement:
 
     def studs(self):
         if self.part in tiles:return set()
-        if self.part!="3298":return self.cells()
+        if self.part not in ("3298","3039"):return self.cells()
+        w,d,_=self.size
         return {(x,z) for x,z in self.cells() if
-                (z-self.z==2,x-self.x==0,z-self.z==0,x-self.x==2)[self.turn]}
+                (z-self.z==d-1,x-self.x==0,z-self.z==0,x-self.x==w-1)[self.turn]}
 
 def encode(title,steps):
     lines=["0 "+title,"0 Name: model.ldr","0 Author: lego-image-to-set"]
@@ -170,4 +171,3 @@ def export(data,folder,prices=(),snapshot=None,history=()):
     result["order_ready"]=False
     (folder/"validation.json").write_text(json.dumps(result,indent=2))
     return result
-

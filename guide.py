@@ -9,7 +9,7 @@ from reportlab.lib.utils import ImageReader
 from pypdf import PdfReader
 import engineering as eng
 
-palette={0:"142230",71:"B9C7CE",72:"586976",272:"204E82",4:"CB3730",15:"FFFFFF",25:"E8791D",14:"FFD03B"}
+palette={379:"70819A",0:"142230",71:"B9C7CE",72:"586976",272:"204E82",4:"CB3730",15:"FFFFFF",25:"E8791D",14:"FFD03B"}
 ink="102B3C";blue="006778";accent="FFA62B";paper="EFF4F6";white="FFFFFF"
 
 def make(project):
@@ -91,6 +91,7 @@ def make(project):
         c.bookmarkPage(str(n));c.addOutlineEntry(f"{n:02}  {heading}",str(n))
         rect(34,695,63,63,ink);txt(44,714,f"{n:02}",34,white)
         txt(114,741,f"STEP {n} OF {len(steps)}    /    ADD {len(s)}",10,blue)
+        txt(367,741,f"BASE HEIGHT    /    {s[0].level} PLATES",9,blue)
         txt(113,705,heading,27)
         txt(34,663,hint,12,ink,False)
         rect(34,613,544,24,blue)
@@ -118,6 +119,10 @@ def make(project):
             c.setLineWidth(.7)
             for a,b in p.studs():
                 c.circle(34+(a-x0+.5)*u,418-(b-z0+.5)*u,.27*u,stroke=1,fill=0)
+            if p.part=="2412b":
+                c.setLineWidth(.5)
+                for line in range(1,6):
+                    c.line(x+w*u*line/6,y+1.6,x+w*u*line/6,y+d*u-1.6)
             occupied.update(p.cells())
         txt(34,88,"FRONT",10,blue)
         txt(211,88,f"{width} x {depth} STUD GRID",9,blue)

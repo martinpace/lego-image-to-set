@@ -9,6 +9,9 @@ def build(name,source=None):
         data=Path(source).read_bytes()
         tips=[]
         name="local"
+    elif name=="barracks-v2":
+        import barracks_v2
+        data,tips=barracks_v2.design()
     elif name=="barracks":
         import barracks
         data,tips=barracks.design()
@@ -27,7 +30,7 @@ def build(name,source=None):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("project",choices=("tower","chest","barracks","local"))
+    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","local"))
     arg.add_argument("--source",type=Path)
     a=arg.parse_args()
     if (a.project=="local")!=bool(a.source):arg.error("Use local --source FILE for a flat LDraw file")

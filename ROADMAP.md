@@ -7,3 +7,5 @@
 4. Complete. Generated a 16-page Amber Cache PDF with LeoCAD and bundled Python. Printed step inventories reconcile to the model, manifest and preview. Physical trial deferred.
 5. Protocol and checklist prepared. Amber Cache remains physically untested by owner choice. Apply the protocol when a future design is selected for physical assembly. Purchases require explicit approval.
 6. First reusable release complete. Shared pipeline tested on tower, chest and Brenodi barracks. Next expand evidence and part coverage, test another architectural reference, improve span and stability heuristics and benchmark visual fidelity. Defer external tooling until independently approved.
+
+7. Brenodi v2 digital study complete. Before any physical release, review the entry and roof bearings, obtain current element mappings and check for access problems during foundation assembly. Keep the trial deferred and obtain explicit approval for any upload or purchase.

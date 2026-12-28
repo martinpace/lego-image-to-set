@@ -26,3 +26,7 @@ Documentation review only. Links describe upstream capabilities. No third-party 
 ## Barracks catalog review · 2026-12-28
 
 See catalog-history.csv for public BrickLink known-color references for the 24 benchmark rows. The 3068 family includes the 3068b tile representation. For example, [3298](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3298) supports both gray shades and [3006](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3006) has much broader historical use in black than dark bluish gray. These are family-level signals only. Local bundled library files supplied the geometry and slope origin.
+
+## Revision 2
+
+The catalog-history.csv additions cover additional color and shape pairs reviewed on 2026-12-28, including [45 degree slopes](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3039), [two-sided grooved bricks](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2877) and [grille tiles](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2412b). Checked the installed LDraw geometry for the slope high-row offset and the different grille faces. No external part files imported.

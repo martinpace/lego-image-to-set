@@ -65,3 +65,7 @@ Choose tower or chest instead for the original regression models. For another lo
 The full command compiles the model to build/pipeline/<project>, compares LeoCAD output, renders each step, writes output/<project>/assembly.pdf and packages build/<project>.zip. Generated benchmark outputs are ignored by Git. The shared chest guide uses the ten original courses. The previously reviewed 13-step booklet in output/pdf remains the physical test reference.
 
 Current limits include single-height additions per guide step, at most eight variants per step, the palette in guide.py and the allowlist in engineering.py. The new guide is a digital study. No new PAB upload is authorized.
+
+## Brenodi barracks v2
+
+Run `./build_project.ps1 barracks-v2` for the separate 770-piece study. See [design and verification notes](BARRACKS-V2.md). Use `barracks` for the original 200-piece study. The v2 ZIP is build/barracks-v2.zip. Front, overhead and perspective views, model, guide and records are under output/barracks-v2. Both versions use the shared engine. The dated catalog evidence is for part families, with no new stock checks.

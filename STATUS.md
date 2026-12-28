@@ -17,3 +17,7 @@ Four unittest methods passed. Transformed stud centers fill a 4×4 grid on each 
 LeoCAD CLI loaded the model without missing parts or stderr. Its CSV matched the generated inventory by part, color and quantity (3001.dat, 16 red code 4 and 4 white code 15). Reviewed build/review-20261228-120800 images. Angled view confirms ten alternating courses and white bands at courses 3 and 7. Front and right show consistent stripes but limited seam contrast. Top shows 16 studs. Second run build/review-20261228-120843 passed automated CSV comparison and reproduced all four PNGs byte for byte.
 
 Digital checks only. No clutch, stress, tipping or physical build verification. Current element mapping, availability, cost and ordering remain open.
+
+## Brenodi revision 2
+
+Separate 40 x 40 display study completed with 770 pieces, 37 combinations, 82 steps and an 85-page PDF. First connected at step 4. See BARRACKS-V2.md and README.md. Twenty tests pass including v1 identity. No physical trial. No new stock check, order or upload. Thirty-four pairs remain unmapped in the local US snapshot. Preserve both benchmarks.
