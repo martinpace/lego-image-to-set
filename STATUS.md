@@ -25,3 +25,7 @@ Separate 40 x 40 display study completed with 770 pieces, 37 combinations, 82 st
 ## Brenodi revision 3
 
 V3 is a separate 1,016-piece, 47-row study. See BARRACKS-V3.md. Validated 107 printed steps, 110 pages and all 15 ZIP members. 28 unit tests passed. Physically untested, 31 partial bearings and 18 specialized fittings. No current US availability assessment. Only three historical element mappings overlap. No further uploads, purchase or new software authorized. Keep the owner-deferred trial optional.
+
+## Brenodi 03P procurement and mesh review
+
+2026-12-28. See BARRACKS-3P.md. Original 03 unchanged. US public listings cover 45/47 lines. Separate 998-piece 03P uses Sand Blue 2x4 and 1x2 bricks and 44861 clips. 48/48 listed for $205.47 in parts. Offline drafts only. No quantity confirmation, upload, cart, order or physical trial. Both meshes screened with two flush bracket interfaces each and no strict crossings. 31 partial bearings remain. 33 tests. Original booklet only applies to 03.

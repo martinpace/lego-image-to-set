@@ -12,7 +12,8 @@ for height,group in [(3,"3001:4:2 3002:3:2 3003:2:2 3004:2:1 2877:2:1 3006:10:2 
         name,w,d=item.split(":")
         catalog[name]=(int(w),int(d),height)
 catalog.update({"11211":(2,1,3),"30414":(4,1,3),"99781":(2,1,1),
-                "92280":(2,1,1),"30374":(1,4,1),"99563":(2,1,1)})
+                "92280":(2,1,1),"44861":(2,1,1),"30374":(1,4,1),"99563":(2,1,1)})
+clip_parts={"92280","44861"}
 tiles={"3068b","2431","6636","4162","2412b","3069b","99563"}
 face_tiles={"2412b","3069b","99563"}
 anchors={"11211","30414","99781"}
@@ -58,7 +59,7 @@ class Placement:
 
     def studs(self):
         if self.turn>=FACE:return set()
-        if self.part=="92280":return {(self.x+int(self.turn==0),self.z)}
+        if self.part in clip_parts:return {(self.x+int(self.turn==0),self.z)}
         if self.part in tiles:return set()
         if self.part not in ("3298","3039"):return self.cells()
         w,d,_=self.size
@@ -95,7 +96,7 @@ def parse(data):
             if (p,q,r,s1,t)!=(0,0,1,0,0) or part=="30374":raise ValueError("pose")
             turn=rotations.index((a,b,g,k))
             if part in anchors and turn!=2:raise ValueError("unsupported facing")
-            if part=="92280" and turn not in (0,2):raise ValueError("unsupported clip")
+            if part in clip_parts and turn not in (0,2):raise ValueError("unsupported clip")
         zero=Placement(part,color,0,0,0,turn)
         dx,dy,dz=map(int,zero.line().split()[2:5])
         if (dx-x)%20 or (dz-z)%20 or (dy-y)%8:raise ValueError("off grid")
@@ -162,7 +163,7 @@ def validate(steps):
                     if max(highest.get((x,z+1),0),fittings.get((x,z+1),0))*8+4>8*(p.level+h)-20:
                         raise ValueError("blocked side mount")
                     sockets[x,z,p.level+h,kind]=i
-            if p.part=="92280":
+            if p.part in clip_parts:
                 clips[p.x+int(p.turn==2),p.z,p.level+h]=i
             if any(highest.get(c,0)>p.level for c in cells):raise ValueError("blocked vertical path")
             contact={c:tops[c,p.level] for c in cells if (c,p.level) in tops}
@@ -195,6 +196,7 @@ def estimate(counts,mapped):
     rates={}
     for k,q in sorted(counts.items()):
         r=mapped[k]
+        if r.get("state","pick")!="pick":return None
         eid,rate=r["element"],int(r["cents"])
         if not eid.isdecimal() or rate<=0 or q<=0 or rates.setdefault(eid,rate)!=rate:
             raise ValueError("conflicting element or price")

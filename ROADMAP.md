@@ -11,3 +11,5 @@
 7. Brenodi v2 digital study complete. Before any physical release, review the entry and roof bearings, obtain current element mappings and check for access problems during foundation assembly. Keep the trial deferred and obtain explicit approval for any upload or purchase.
 
 8. V3 complete as a digital study. Prioritize resolving the 44 outstanding catalog mappings and screening the glazing quantities before considering a physical release. Future engineering work could generalize side connectors to additional directions and test clearance with detailed geometry.
+
+9. Procurement study and expanded geometry screen complete for 03 and 03P. See BARRACKS-3P.md. Next prioritize reducing the 31 partial bearings with staggered roof support and compare cost, seam placement and span before issuing a candidate-specific booklet. Recheck listing quantities separately if ever preparing to buy. Any upload or purchase needs fresh approval.
