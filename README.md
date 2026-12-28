@@ -28,3 +28,19 @@ See [Amber Cache](CHEST.md) for the 153-piece model, reproduction commands and v
 ## Milestone 3
 
 [US procurement snapshot and manifest generation](PROCUREMENT.md) for Amber Cache v4.
+
+## Milestone 4
+
+[Assembly booklet](output/pdf/Amber-Cache.pdf) and [per-element reconciliation](output/pdf/Amber-Cache-audit.csv). US Letter, 16 pages. Print in color at actual size. Diagrams show stud counts, not physical scale.
+
+Rebuild from the project root with the approved LeoCAD 26.12 installation and Codex bundled Python. If the ignored model and ordering files are absent, run chest.py and procure.py first. These commands are offline. Run in sequence and stop on any error.
+
+```powershell
+python3.14.exe -B -S book_model.py
+./render_book.ps1
+$runtime = Split-Path (Split-Path (Split-Path (Get-Command node).Source))
+$python = Join-Path $runtime 'python\python.exe'
+& $python -B booklet.py
+```
+
+book_model.py verifies the model digest and placement multiset, then splits courses 9 and 10 without changing any poses. LeoCAD renders cumulative stages. booklet.py draws the plans from the same transforms with positive Z toward the builder and negative X to the right. It extracts quantities, sizes and colors from the finished PDF and checks each step against its model placements and totals against the saved CSV and preview. Rerender after any sequence change to avoid stale images. Captions and layout are specific to v4.

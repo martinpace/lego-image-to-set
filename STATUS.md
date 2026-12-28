@@ -1,6 +1,6 @@
 # Handoff · 2026-12-28
 
-Milestones 0–3 complete. See PROCUREMENT.md for the single approved US CSV preview, 13 rows, 153 pieces, zero unavailable, $27.67 subtotal and $34.62 estimated before tax. No purchase or stock reservation. No further upload authorized. Next is assembly documentation.
+Milestones 0–4 complete. See README.md for the booklet and audit. All 13 printed steps match 153 pieces across 13 elements, including the single previously approved US preview. No further upload or purchase authorized. Next is owner physical verification. Observe loose base alignment, corner stability, pressing on roof spans and latch retention.
 
 Windows build 26300, PowerShell 7.7.0, Git 2.53.0.windows.3, Python 3.14.4 via python3.14.exe. Follow README.md to reproduce. Local generated files under build are ignored.
 
