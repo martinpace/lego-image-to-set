@@ -1,6 +1,6 @@
 # Handoff · 2026-12-28
 
-Milestones 0–4 complete. See README.md for the booklet and audit. All 13 printed steps match 153 pieces across 13 elements, including the single previously approved US preview. No further upload or purchase authorized. Next is owner physical verification. Observe loose base alignment, corner stability, pressing on roof spans and latch retention.
+Milestones 0–4 complete. See README.md for the booklet and audit. All 13 printed steps match 153 pieces across 13 elements, including the single previously approved US preview. No further upload or purchase authorized. Milestone 5 preparation complete. The owner accepts the digital review and has deferred buying or building Amber Cache. Physical status is untested. See PHYSICAL-VERIFICATION.md and output/pdf/Amber-Cache-test.pdf. Proceed with Milestone 6 local automation without waiting on a build.
 
 Windows build 26300, PowerShell 7.7.0, Git 2.53.0.windows.3, Python 3.14.4 via python3.14.exe. Follow README.md to reproduce. Local generated files under build are ignored.
 

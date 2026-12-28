@@ -44,3 +44,9 @@ $python = Join-Path $runtime 'python\python.exe'
 ```
 
 book_model.py verifies the model digest and placement multiset, then splits courses 9 and 10 without changing any poses. LeoCAD renders cumulative stages. booklet.py draws the plans from the same transforms with positive Z toward the builder and negative X to the right. It extracts quantities, sizes and colors from the finished PDF and checks each step against its model placements and totals against the saved CSV and preview. Rerender after any sequence change to avoid stale images. Captions and layout are specific to v4.
+
+## Milestone 5 preparation
+
+[Physical verification protocol](PHYSICAL-VERIFICATION.md) · [Fillable test record](output/pdf/Amber-Cache-test.pdf)
+
+The Amber Cache trial is deferred by owner choice. No action or purchase is needed. Digital development continues with Milestone 6. For a future test, copy the blank form into a private run folder and follow the protocol. Regenerate the blank with the same bundled Python as the booklet using `& $python -B verification_form.py`. The generator checks the booklet digest and the 13-step audit against the saved preview.
