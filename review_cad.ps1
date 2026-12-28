@@ -1,6 +1,11 @@
+param([ValidatePattern('^[a-f0-9]{16}$')][string]$Study)
 $ErrorActionPreference='Stop'
 $dir=Join-Path $PSScriptRoot 'output\barracks-v3-review'
 $work=Join-Path $PSScriptRoot 'build\pipeline\barracks-v3-review'
+if ($Study) {
+    $dir=Join-Path $PSScriptRoot "build\supports\$Study"
+    $work=$dir
+}
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 $model=Join-Path $dir 'model.ldr'
 $hash=(Get-FileHash $model).Hash

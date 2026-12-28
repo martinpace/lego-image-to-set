@@ -13,3 +13,7 @@
 8. V3 complete as a digital study. Prioritize resolving the 44 outstanding catalog mappings and screening the glazing quantities before considering a physical release. Future engineering work could generalize side connectors to additional directions and test clearance with detailed geometry.
 
 9. Procurement study and expanded geometry screen complete for 03 and 03P. See BARRACKS-3P.md. Next prioritize reducing the 31 partial bearings with staggered roof support and compare cost, seam placement and span before issuing a candidate-specific booklet. Recheck listing quantities separately if ever preparing to buy. Any upload or purchase needs fresh approval.
+
+10. 03PS reinforcement and booklet complete. Remaining digital work could target the four vestibule plates and lintel load paths while preserving the doorway. See BARRACKS-3PS.md.
+
+11. Shared span and bounded support search implemented. Next evaluate deck seam placement and assembly access alongside price. Automatic and manual studies each have 308 unsupported positions despite different partial counts. Preserve manual 03PS instructions.

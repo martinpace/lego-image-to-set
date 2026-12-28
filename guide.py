@@ -128,7 +128,7 @@ def make(project):
                     c.line(x+w*u*line/6,y+1.6,x+w*u*line/6,y+d*u-1.6)
             if p.part in eng.anchors:
                 for j in range(w):rect(x+(j+.24)*u,y-1,u*.52,2,accent)
-            if p.part=="92280":
+            if p.part in eng.clip_parts:
                 rect(x+(int(p.turn==2)+.22)*u,y+.22*u,u*.56,u*.56,accent)
             if p.turn==eng.BAR:
                 rect(x+.25*u,y,.5*u,4*u,blue)
@@ -137,7 +137,13 @@ def make(project):
         txt(34,88,"FRONT",10,blue)
         txt(211,88,f"{width} x {depth} STUD GRID",9,blue)
         if any(p.part in eng.anchors for p in s):txt(34,470,"Amber tabs mark the side studs. Point them toward you.",10,blue)
-        if any(p.part=="92280" or p.turn==eng.BAR for p in s):txt(34,470,"Amber marks the clip centers. Align the bar along the side of the roof.",10,blue)
+        if any(p.part in eng.clip_parts or p.turn==eng.BAR for p in s):txt(34,470,"Amber marks the clip centers. Align the bar along the side of the roof.",10,blue)
+        if project=="barracks-3ps" and n in (75,76):
+            supports=set().union(*(p.studs() for group in steps[:n-1] for p in group
+                                   if p.turn<eng.FACE and p.level+p.size[2]==32))
+            for a,b in supports & set().union(*(p.cells() for p in s)):
+                rect(34+(a-x0+.35)*u,418-(b-z0+.65)*u,.30*u,.30*u,accent)
+            txt(34,470,"Amber dots show support underneath. Press along those rows to seat the deck.",10,blue)
         if face:
             rect(12,76,340,380,white)
             txt(34,437,"PLACEMENT   /   FRONT ELEVATION",10,blue)

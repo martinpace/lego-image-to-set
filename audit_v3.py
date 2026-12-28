@@ -53,8 +53,9 @@ def obstructs(a,b,axis):
     # a approaches from positive infinity on axis, b is already seated.
     return all(a[k]<b[k+3] and (axis==k or a[k+3]>b[k]) for k in range(3))
 
-def audit(d,table):
-    w=Path("build/pipeline")/d.name
+def audit(d,table,destination=None,mesh_dir=None):
+    destination=destination or root
+    w=mesh_dir or Path("build/pipeline")/d.name
     data=(d/"model.ldr").read_bytes()
     steps=parse(data)
     check=validate(steps)
@@ -94,7 +95,7 @@ def audit(d,table):
             extras.append([i+1,j+1])
     require({(i-1,j-1) for i,j in extras}==pairs.keys()-contacts,"unexpected overlap")
     name="original" if d==base else "candidate"
-    write(name+"-interfaces.csv",[["index_a","index_b","part_a","part_b","crossings","type"]]+
+    write(destination.resolve()/(name+"-interfaces.csv"),[["index_a","index_b","part_a","part_b","crossings","type"]]+
           [[i+1,j+1,ps[i].part,ps[j].part,n,"connection" if (i,j) in contacts else "flush bracket"]
            for (i,j),n in sorted(pairs.items())])
     return dict(sha256=hashes["model.ldr"],obj_sha256=hashes["scene.obj"],pieces=len(ps),rows=len(counts),
@@ -103,7 +104,7 @@ def audit(d,table):
                 triangles=sum(int(r["triangles"]) for r in bounds),pair_count=len(ps)*(len(ps)-1)//2,
                 mesh_pairs=len(pairs),contact_pairs=len(contacts),strict_crossings=sum(pairs.values()),
                 flush_brackets=extras,non_mating_path_flags=0,physical="untested",
-                **costs(counts,table,name+"-costs.csv"))
+                **costs(counts,table,destination.resolve()/(name+"-costs.csv")))
 
 def main():
     prepare()

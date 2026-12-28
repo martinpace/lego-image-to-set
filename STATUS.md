@@ -29,3 +29,11 @@ V3 is a separate 1,016-piece, 47-row study. See BARRACKS-V3.md. Validated 107 pr
 ## Brenodi 03P procurement and mesh review
 
 2026-12-28. See BARRACKS-3P.md. Original 03 unchanged. US public listings cover 45/47 lines. Separate 998-piece 03P uses Sand Blue 2x4 and 1x2 bricks and 44861 clips. 48/48 listed for $205.47 in parts. Offline drafts only. No quantity confirmation, upload, cart, order or physical trial. Both meshes screened with two flush bracket interfaces each and no strict crossings. 31 partial bearings remain. 33 tests. Original booklet only applies to 03.
+
+## Brenodi 03PS
+
+See BARRACKS-3PS.md. 1054 pieces, 107 steps, 110 pages reconciled. 35 tests passed. No physical test, upload or purchase. 03P preserved.
+
+## Shared support studies
+
+See SUPPORTS.md. Span reports enabled on engineering exports. Automatic 03P study reached a three-stud main gap for $23.70 extra using dated listings. 03PS unchanged and remains the booklet model. Eight models compared, candidate mesh checked, 40 tests passed. No upload or physical verification.

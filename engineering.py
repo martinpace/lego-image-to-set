@@ -211,6 +211,10 @@ def export(data,folder,prices=(),snapshot=None,history=()):
     result["sha256"]=hashlib.sha256(data).hexdigest()
     folder=Path(folder)
     folder.mkdir(parents=True,exist_ok=True)
+    from spans import analyze
+    spans=analyze(steps)
+    spans["sha256"]=result["sha256"]
+    (folder/"spans.json").write_text(json.dumps(spans,indent=2))
     def write(name,rows):
         with (folder/name).open("w",newline="") as f:csv.writer(f).writerows(rows)
     counts=inventory(steps)
@@ -228,7 +232,7 @@ def export(data,folder,prices=(),snapshot=None,history=()):
         r=mapped.get(key)
         ev=evidence.get(key,{})
         rows.append([*key,q,r["element"] if r else "",r["cents"] if r else "",
-                     "historical only" if r else "unmapped",ev.get("observed",""),ev.get("source","")])
+                     r.get("state","historical only") if r else "unmapped",ev.get("observed",""),ev.get("source","")])
     result["without_family_evidence"]=[list(k) for k in counts if k not in evidence and k not in mapped]
     write("procurement-review.csv",rows)
     result["unmapped"]=sum(k not in mapped for k in counts)

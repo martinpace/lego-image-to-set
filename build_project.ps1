@@ -25,7 +25,7 @@ try {
     & $python -B guide.py $Project
     if ($LASTEXITCODE) {throw 'Guide validation failed'}
     $folder="output\$Project"
-    foreach ($item in 'model.ldr','hero.png','parts.csv','inventory.csv','steps.csv','validation.json','procurement-review.csv','captions.json','renders.json') {
+    foreach ($item in 'model.ldr','hero.png','parts.csv','inventory.csv','steps.csv','validation.json','spans.json','procurement-review.csv','captions.json','renders.json') {
         Copy-Item -LiteralPath "build\pipeline\$Project\$item" -Destination $folder
     }
     if ($Project -eq 'barracks') {

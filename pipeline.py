@@ -35,6 +35,14 @@ if __name__=="__main__":
     arg=argparse.ArgumentParser()
     arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local"))
     arg.add_argument("--source",type=Path)
+    arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
+    arg.add_argument("--snapshot",type=Path,help="Classified element listings for a support study")
     a=arg.parse_args()
     if (a.project=="local")!=bool(a.source):arg.error("Use local --source FILE for a flat LDraw file")
-    build(a.project,a.source)
+    if bool(a.supports)!=bool(a.snapshot):arg.error("Use --supports and --snapshot together")
+    if a.supports:
+        from supports import study
+        model=a.source or build(a.project)/"model.ldr"
+        study(model,a.snapshot,a.supports)
+    else:
+        build(a.project,a.source)
