@@ -5,3 +5,7 @@ private/
 build/
 *.key
 *.pem
+/output/tower/
+/output/chest/
+/output/local/
+/output/barracks/

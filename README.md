@@ -50,3 +50,18 @@ book_model.py verifies the model digest and placement multiset, then splits cour
 [Physical verification protocol](PHYSICAL-VERIFICATION.md) · [Fillable test record](output/pdf/Amber-Cache-test.pdf)
 
 The Amber Cache trial is deferred by owner choice. No action or purchase is needed. Digital development continues with Milestone 6. For a future test, copy the blank form into a private run folder and follow the protocol. Regenerate the blank with the same bundled Python as the booklet using `& $python -B verification_form.py`. The generator checks the booklet digest and the 13-step audit against the saved preview.
+
+## Milestone 6 · Shared pipeline
+
+Run from the repository root on the existing Windows workstation. [Brenodi design review](BARRACKS.md) records reference assumptions and weak points. No network, account or new dependency required.
+
+```powershell
+python3.14.exe -B -S -m unittest
+./build_project.ps1 barracks
+```
+
+Choose tower or chest instead for the original regression models. For another local input use `./build_project.ps1 local -Source .\build\tower.ldr`. Use only supported flat files with explicit steps. Generated folders are disposable. Preserve hand edits separately. Use `python3.14.exe -B -S pipeline.py barracks` for analysis alone without CAD or PDF generation.
+
+The full command compiles the model to build/pipeline/<project>, compares LeoCAD output, renders each step, writes output/<project>/assembly.pdf and packages build/<project>.zip. Generated benchmark outputs are ignored by Git. The shared chest guide uses the ten original courses. The previously reviewed 13-step booklet in output/pdf remains the physical test reference.
+
+Current limits include single-height additions per guide step, at most eight variants per step, the palette in guide.py and the allowlist in engineering.py. The new guide is a digital study. No new PAB upload is authorized.

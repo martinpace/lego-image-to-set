@@ -1,0 +1,173 @@
+"""Flat LDraw subset. Coordinates are studs from viewer left and rear, plates upward."""
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+import csv, hashlib, json
+from pathlib import Path
+
+# Local X by local Z, height in plates. 3298 origin is the center of its high row.
+catalog={}
+for height,group in [(3,"3001:4:2 3002:3:2 3003:2:2 3004:2:1 3006:10:2 3007:8:2 2456:6:2 3010:4:1 3009:6:1 3298:2:3"),
+                     (1,"3028:12:6 3032:6:4 3031:4:4 3020:4:2 3022:2:2 3832:10:2 2445:12:2 3795:6:2 3710:4:1 3068b:2:2 2431:4:1 6636:6:1")]:
+    for item in group.split():
+        name,w,d=item.split(":")
+        catalog[name]=(int(w),int(d),height)
+tiles={"3068b","2431","6636"}
+rotations=[(1,0,0,1),(0,1,-1,0),(-1,0,0,-1),(0,-1,1,0)]
+
+@dataclass(frozen=True)
+class Placement:
+    part:str
+    color:int
+    x:int
+    z:int
+    level:int
+    turn:int=0
+
+    @property
+    def size(self):
+        w,d,h=catalog[self.part]
+        return (d,w,h) if self.turn%2 else (w,d,h)
+
+    @property
+    def key(self):
+        return self.part+".dat",self.color
+
+    def line(self):
+        w,d,h=self.size
+        a,b,g,k=rotations[self.turn]
+        delta=20 if self.part=="3298" else 0
+        return (f"1 {self.color} {-20*self.x-10*w+b*delta} {-8*(self.level+h)} "
+                f"{20*self.z+10*d+k*delta} {a} 0 {b} 0 1 0 {g} 0 {k} {self.part}.dat")
+
+    def cells(self):
+        w,d,_=self.size
+        return {(x,z) for x in range(self.x,self.x+w) for z in range(self.z,self.z+d)}
+
+    def studs(self):
+        if self.part in tiles:return set()
+        if self.part!="3298":return self.cells()
+        return {(x,z) for x,z in self.cells() if
+                (z-self.z==2,x-self.x==0,z-self.z==0,x-self.x==2)[self.turn]}
+
+def encode(title,steps):
+    lines=["0 "+title,"0 Name: model.ldr","0 Author: lego-image-to-set"]
+    for i,step in enumerate(steps):
+        if i:lines.append("0 STEP")
+        lines.extend(p.line() for p in step)
+    return ("\r\n".join(lines)+"\r\n").encode("ascii")
+
+def parse(data):
+    steps=[[]]
+    for s in data.decode("ascii").splitlines():
+        f=s.split()
+        if not f:continue
+        if f[0]=="0":
+            if f[1:]==["STEP"]:steps.append([])
+            elif f[1:2] in (["FILE"],["NOFILE"],["BFC"],["!COLOUR"],["ROTSTEP"]):
+                raise ValueError("unsupported meta")
+            continue
+        if len(f)!=15 or f[0]!="1" or not f[-1].endswith(".dat"):raise ValueError("record")
+        part=f[-1][:-4]
+        if part not in catalog:raise ValueError("unsupported part "+part)
+        color,x,y,z,a,p,b,q,r,s1,g,t,k=map(int,f[1:14])
+        if (p,q,r,s1,t)!=(0,0,1,0,0) or color in (16,24) or color<0:raise ValueError("pose or color")
+        turn=rotations.index((a,b,g,k))
+        zero=Placement(part,color,0,0,0,turn)
+        dx,dy,dz=map(int,zero.line().split()[2:5])
+        if (dx-x)%20 or (dz-z)%20 or (dy-y)%8:raise ValueError("off grid")
+        steps[-1].append(Placement(part,color,(dx-x)//20,(z-dz)//20,(dy-y)//8,turn))
+    if not all(steps):raise ValueError("empty step")
+    floor=min(p.level for step in steps for p in step)
+    return [[Placement(p.part,p.color,p.x,p.z,p.level-floor,p.turn) for p in step] for step in steps]
+
+def validate(steps):
+    occupied=set()
+    tops={}
+    highest={}
+    edges=[]
+    warnings=[]
+    components=[]
+    parents=[]
+    def root(i):
+        while parents[i]!=i:i=parents[i]
+        return i
+    for n,step in enumerate(steps,1):
+        for p in step:
+            i=len(parents)
+            parents.append(i)
+            w,d,h=p.size
+            cells=p.cells()
+            body={(c,y) for c in cells for y in range(p.level,p.level+h)}
+            if body & occupied:raise ValueError(f"collision step {n}: {p}")
+            if any(highest.get(c,0)>p.level for c in cells):raise ValueError("blocked vertical path")
+            contact={c:tops[c,p.level] for c in cells if (c,p.level) in tops}
+            if p.level and len(contact)<2:raise ValueError(f"insufficient support step {n}: {p}")
+            if contact:
+                for axis,mid in enumerate((p.x+(w-1)/2,p.z+(d-1)/2)):
+                    vals=[c[axis] for c in contact]
+                    if not min(vals)<=mid<=max(vals):raise ValueError(f"bearing step {n}: {p}")
+                if len(contact)<len(cells):
+                    warnings.append(dict(step=n,index=i+1,part=p.part,contacts=len(contact),area=len(cells)))
+                for j,count in Counter(contact.values()).items():
+                    parents[root(i)]=root(j)
+                    edges.append([i+1,j+1,count])
+            occupied.update(body)
+            for c in cells:highest[c]=p.level+h
+            for c in p.studs():tops[c,p.level+h]=i
+        components.append(len({root(i) for i in range(len(parents))}))
+    if components[-1]!=1:raise ValueError("disconnected model")
+    return dict(pieces=len(parents),steps=len(steps),components=components,
+                partial_support=warnings,contacts=edges,physical="untested")
+
+def inventory(steps):
+    return Counter(p.key for step in steps for p in step)
+
+def estimate(counts,mapped):
+    """Return a complete historical estimate or no draft, never a partial list."""
+    if counts.keys()-mapped.keys():return None
+    items=Counter()
+    rates={}
+    for k,q in sorted(counts.items()):
+        r=mapped[k]
+        eid,rate=r["element"],int(r["cents"])
+        if not eid.isdecimal() or rate<=0 or q<=0 or rates.setdefault(eid,rate)!=rate:
+            raise ValueError("conflicting element or price")
+        items[eid]+=q
+    if len(items)>200:raise ValueError("split required")
+    return dict(subtotal_cents=sum(rates[e]*q for e,q in items.items()),
+                lines=[dict(elementId=e,quantity=q) for e,q in items.items()])
+
+def export(data,folder,prices=(),snapshot=None,history=()):
+    steps=parse(data)
+    result=validate(steps)
+    result["sha256"]=hashlib.sha256(data).hexdigest()
+    folder=Path(folder)
+    folder.mkdir(parents=True,exist_ok=True)
+    def write(name,rows):
+        with (folder/name).open("w",newline="") as f:csv.writer(f).writerows(rows)
+    counts=inventory(steps)
+    write("inventory.csv",[["ldraw_file","ldraw_color","quantity"]]+[[*k,v] for k,v in sorted(counts.items())])
+    write("steps.csv",[["step","ldraw_file","ldraw_color","quantity"]]+
+          [[n,*k,v] for n,s in enumerate(steps,1) for k,v in sorted(inventory([s]).items())])
+    mapped={}
+    for row in prices:
+        key=row["ldraw"]+".dat",int(row["code"])
+        if key in mapped:raise ValueError("ambiguous catalog")
+        mapped[key]=row
+    evidence={(r["file"],int(r["color"])):r for r in history}
+    rows=[["ldraw_file","ldraw_color","quantity","candidate_element","unit_cents","status","catalog_date","catalog_source"]]
+    for key,q in sorted(counts.items()):
+        r=mapped.get(key)
+        ev=evidence.get(key,{})
+        rows.append([*key,q,r["element"] if r else "",r["cents"] if r else "",
+                     "historical only" if r else "unmapped",ev.get("observed",""),ev.get("source","")])
+    result["without_family_evidence"]=[list(k) for k in counts if k not in evidence and k not in mapped]
+    write("procurement-review.csv",rows)
+    result["unmapped"]=sum(k not in mapped for k in counts)
+    result["snapshot"]=snapshot
+    result["historical_estimate"]=estimate(counts,mapped)
+    result["variants"]=len(counts)
+    result["order_ready"]=False
+    (folder/"validation.json").write_text(json.dumps(result,indent=2))
+    return result
+

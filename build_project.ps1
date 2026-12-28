@@ -1,0 +1,26 @@
+param([ValidateSet('tower','chest','barracks','local')][string]$Project='barracks',[string]$Source)
+$ErrorActionPreference='Stop'
+Push-Location $PSScriptRoot
+try {
+    $runtime=Split-Path (Split-Path (Split-Path (Get-Command node).Source))
+    $python=Join-Path $runtime 'python\python.exe'
+    if ($Project -eq 'local') {
+        python3.14.exe -B -S pipeline.py local --source $Source
+    } else {
+        python3.14.exe -B -S pipeline.py $Project
+    }
+    if ($LASTEXITCODE) {throw 'Model validation failed'}
+    ./render_pipeline.ps1 $Project
+    & $python -B guide.py $Project
+    if ($LASTEXITCODE) {throw 'Guide validation failed'}
+    $folder="output\$Project"
+    foreach ($item in 'model.ldr','hero.png','parts.csv','inventory.csv','steps.csv','validation.json','procurement-review.csv','captions.json','renders.json') {
+        Copy-Item -LiteralPath "build\pipeline\$Project\$item" -Destination $folder
+    }
+    if ($Project -eq 'barracks') {
+        Copy-Item -LiteralPath 'BARRACKS.md','catalog-history.csv' -Destination $folder
+    }
+    Compress-Archive -Path "$folder\*" -DestinationPath "build\$Project.zip" -Force
+} finally {
+    Pop-Location
+}

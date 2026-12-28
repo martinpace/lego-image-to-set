@@ -1,0 +1,34 @@
+"""Offline project compiler. Only local catalog snapshots are used."""
+import argparse,csv,json
+from pathlib import Path
+import engineering as eng
+
+def build(name,source=None):
+    snapshot=Path("pab-us-20261228.csv")
+    if source:
+        data=Path(source).read_bytes()
+        tips=[]
+        name="local"
+    elif name=="barracks":
+        import barracks
+        data,tips=barracks.design()
+    else:
+        import prototype,chest
+        data={"tower":prototype.tower,"chest":chest.model}[name]().encode()
+        tips=[]
+    path=Path("build/pipeline")/name
+    with snapshot.open(newline="") as f,open("catalog-history.csv",newline="") as hist:
+        result=eng.export(data,path,csv.DictReader(f),snapshot.name,csv.DictReader(hist))
+    if tips and len(tips)!=result["steps"]:raise ValueError("captions")
+    (path/"model.ldr").write_bytes(data)
+    (path/"captions.json").write_text(json.dumps(tips))
+    print(name,result["pieces"],result["variants"],result["steps"],result["sha256"])
+    return path
+
+if __name__=="__main__":
+    arg=argparse.ArgumentParser()
+    arg.add_argument("project",choices=("tower","chest","barracks","local"))
+    arg.add_argument("--source",type=Path)
+    a=arg.parse_args()
+    if (a.project=="local")!=bool(a.source):arg.error("Use local --source FILE for a flat LDraw file")
+    build(a.project,a.source)
