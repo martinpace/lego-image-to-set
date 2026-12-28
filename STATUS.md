@@ -1,6 +1,6 @@
 # Handoff · 2026-12-28
 
-Milestones 0–2 complete. See CHEST.md for the 153-piece revision 4 candidate. Seven tests passed. Next verify element mappings and US availability for 13 rows. Existing LeoCAD approval only. No project uploads or purchases.
+Milestones 0–3 complete. See PROCUREMENT.md for the single approved US CSV preview, 13 rows, 153 pieces, zero unavailable, $27.67 subtotal and $34.62 estimated before tax. No purchase or stock reservation. No further upload authorized. Next is assembly documentation.
 
 Windows build 26300, PowerShell 7.7.0, Git 2.53.0.windows.3, Python 3.14.4 via python3.14.exe. Follow README.md to reproduce. Local generated files under build are ignored.
 

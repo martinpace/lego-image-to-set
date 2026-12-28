@@ -24,3 +24,7 @@ Run `./inspect_tower.ps1` after generation on the approved LeoCAD installation t
 ## Milestone 2
 
 See [Amber Cache](CHEST.md) for the 153-piece model, reproduction commands and validation limits.
+
+## Milestone 3
+
+[US procurement snapshot and manifest generation](PROCUREMENT.md) for Amber Cache v4.
