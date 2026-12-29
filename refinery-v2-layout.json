@@ -1,0 +1,41 @@
+{
+  "image_sha256": "4cc39e97ca8b6b92fddec44c6d68c2737e0b5e481c8dde0571b0c711a2fb19ea",
+  "arms": [
+    {
+      "length": 10,
+      "roof": "ramp",
+      "pods": [
+        false,
+        true
+      ],
+      "vents": 2
+    },
+    {
+      "length": 8,
+      "roof": "ramp",
+      "pods": [
+        true,
+        true
+      ],
+      "vents": 1
+    },
+    {
+      "length": 6,
+      "roof": "flat",
+      "pods": [
+        true,
+        true
+      ],
+      "vents": 0
+    },
+    {
+      "length": 8,
+      "roof": "ramp",
+      "pods": [
+        true,
+        false
+      ],
+      "vents": 0
+    }
+  ]
+}

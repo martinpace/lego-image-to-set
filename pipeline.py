@@ -34,7 +34,7 @@ def build(name,source=None):
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
     arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image"))
-    arg.add_argument("--view",type=Path,help="Calibrated hall planes and scale")
+    arg.add_argument("--view",type=Path,help="Calibrated hall or radial architecture JSON")
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
     arg.add_argument("--snapshot",type=Path,help="Classified element listings for a support study")

@@ -6,6 +6,7 @@ if ($Study) {$Projects=@($Study)}
 foreach($name in $Projects){
     $dir=Join-Path $PSScriptRoot "output\$name"
     $work=Join-Path $PSScriptRoot "build\pipeline\$name"
+    if ($name -in 'refinery-v2','refinery-v3','refinery-v3p') {$dir=$work}
     if ($Study) {
         $dir=Join-Path $PSScriptRoot "build\supports\$Study"
         $work=$dir

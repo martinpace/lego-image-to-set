@@ -45,3 +45,17 @@ See DECKS.md. Two separate 1,053-piece candidates at $231.62 historical parts co
 ## Image-driven hall studies
 
 See REFERENCE.md. Manually calibrated Brenodi screenshot generated 390, 577 and 777 piece variants. All three passed local CAD inventory and mesh checks. All 48 tests passed. The 46-member build/reference-halls.zip excludes the source image. Opening estimate uncertain. No physical trial or external transaction.
+
+## Brenodi refinery
+
+See REFINERY.md. Second calibrated family implemented. 575 pieces, 64 steps, six partial bearings, no strict mesh crossings. Four-pane positive control separate. Verified 32 archive members and 52 tests. No physical test, uploads, purchases or new software.
+
+## Refinery V2
+
+1,169 pieces, 117 stages, 120 verified pages, 19 archive members. See REFINERY-V2.md. Two bar axes supported. 55 tests passed. Historical $200.57 parts estimate. Physical trial deferred, no list upload or purchase. V1 preserved.
+
+
+Refinery V3 digital study complete. See REFINERY-V3.md. 1,275 pieces, 110 steps, 113 verified pages. Zero strict mesh crossings. Loose columns until step 72, 28 partial bearings. 188 units unpriced, physical status untested. Approval boundaries unchanged.
+
+
+Refinery V3P digital release complete. 1,262 pieces, 147 detailed steps, 150 PDF pages, six independently checked pods. Chassis connected at step 10, final docking at detailed step 116. 61 tests passed. US snapshot $186.28, full quantity and fin mold unverified. Physical status untested. No upload authorization.

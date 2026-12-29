@@ -1,0 +1,22 @@
+{
+  "sha256": "ED3942D7657B262BE1868C137B4F289E6F53741D16D450BD1F2FB2B24DE0FC5F",
+  "obj_sha256": "EEA6A778769FDC16F7644A2261BDD3EDC7736D348649B55D46A6D8B666896338",
+  "pieces": 1275,
+  "rows": 29,
+  "steps": 110,
+  "connected_from": 72,
+  "partial_bearings": 28,
+  "fittings": 18,
+  "triangles": 651344,
+  "pair_count": 812175,
+  "mesh_pairs": 1843,
+  "contact_pairs": 1843,
+  "strict_crossings": 0,
+  "flush_brackets": [],
+  "non_mating_path_flags": 0,
+  "physical": "untested",
+  "listed_rows": 25,
+  "listed_units": 1087,
+  "listed_cents": 17943,
+  "quantity_verified": false
+}

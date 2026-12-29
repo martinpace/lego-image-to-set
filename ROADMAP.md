@@ -21,3 +21,13 @@
 12. Bounded deck redesign, seam scoring and grip screening implemented. Before a revised booklet, review the 110-step 03PS candidate, especially vestibule support and assembly access. Keep original study and booklet separate.
 
 13. Calibrated hall family implemented and tested on one real reference plus synthetic profiles. Next benchmark another building with a different facade and roof, characterize sensitivity to plane selection and add explicit uncertain-feature review before increasing template coverage.
+
+14. Radial benchmark complete. Next test window recognition on a real glazed facade and measure roof classification independently of annotated roof types. Keep template assumptions explicit.
+
+15. Refinery V2 digital release complete. For a future iteration, focus on the 87 loose foundation pieces, four crown bearings and handling support for the pipe bridges. Keep the current release intact.
+
+
+Refinery V3 complete. Next investigate preassembled separator modules to reduce loose columns while preserving curved edges, then verify the four new US sourcing lines. No upload authorized.
+
+
+Refinery V3P complete. Next benchmark the cost and unsupported spans of alternative core layouts under the same exterior and modular docking constraints. Preserve the 4-stud bridge limit and compare against the 46 partial bearings.

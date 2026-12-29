@@ -81,3 +81,13 @@ See [support studies](SUPPORTS.md) for automatic span reporting, budgeted intern
 [Roof deck studies](DECKS.md) cover joint wall and plate searches, seam scoring, grip clearance and benchmark reproduction.
 
 [Reference image workflow](REFERENCE.md) covers the industrial hall generator, [local calibration page](calibrate.html), parameter overrides and three verified scales. The image command uses the existing bundled Python with Pillow.
+
+[Radial building workflow](REFINERY.md) covers the second architectural benchmark, the Brenodi refinery, and a separate window-pattern control.
+
+[Refinery V2](REFINERY-V2.md) includes the reinforced foundation, paired bar connections, CAD views, booklet and local packaging workflow.
+
+
+[Refinery V3](REFINERY-V3.md) adds rounded housings, longer ramp slopes and a split crown. Local files are in output/refinery-v3 and build/refinery-v3.zip.
+
+
+[Refinery V3P](REFINERY-V3P.md) includes six standalone separator builds, the installation sequence and a US pricing comparison. See output/refinery-v3p and build/refinery-v3p.zip.

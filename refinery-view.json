@@ -1,0 +1,13 @@
+{
+  "family": "radial",
+  "size": [350,280],
+  "shaft": [141,109,213,155],
+  "crown": "fins",
+  "arms": [
+    {"length":10,"roof":"ramp","pods":[null,[194,245]],"strip":[[86,229],[152,181],[160,186],[93,236]]},
+    {"length":8,"roof":"ramp","pods":[[236,220],[260,178]],"strip":[[213,179],[287,202],[283,210],[206,185]]},
+    {"length":6,"roof":"flat","pods":[[236,155],[90,159]]},
+    {"length":8,"roof":"ramp","pods":[[76,197],null]}
+  ],
+  "inferred": ["Four orthogonal arms and their lengths", "Rear arm and flat rear service roof", "Pod anchors and pipes", "Raised crown around a recessed center"]
+}

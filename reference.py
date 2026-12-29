@@ -13,10 +13,20 @@ def build_reference(image,calibration,snapshot):
     view=json.loads(calibration.read_text())
     with Image.open(BytesIO(raw)) as im:
         if im.width*im.height>24000000:raise ValueError("use a smaller reference")
-        evidence=recognize(ImageOps.exif_transpose(im),view)
+        family=view.get("family","hall")
+        if family=="radial":
+            from facades import radial
+            evidence=radial(ImageOps.exif_transpose(im),view)
+        elif family=="hall":evidence=recognize(ImageOps.exif_transpose(im),view)
+        else:raise ValueError("unknown architecture")
     params={**evidence["parameters"],**view.get("override",{})}
-    hall=Hall(**params)
-    data,names=compose(hall)
+    if family=="hall":
+        hall=Hall(**params)
+        data,names=compose(hall)
+        evidence.update(depth=hall.depth,rib_rows=hall.ribs)
+    else:
+        import radial
+        data,names=radial.compose(**params)
     steps=parse(data)
     with snapshot.open(newline="",encoding="utf-8-sig") as f:table=offers(csv.DictReader(f))
     missing=inventory(steps).keys()-table.keys()
@@ -25,8 +35,8 @@ def build_reference(image,calibration,snapshot):
     folder=Path("build/supports")/digest(raw+calibration.read_bytes()+snapshot.read_bytes()+data)[:16]
     r=export(data,folder,table.values(),snapshot.name)
     (folder/"model.ldr").write_bytes(data)
-    evidence.update(image_sha256=digest(raw),view=view,selected=params,depth=hall.depth,
-                    rib_rows=hall.ribs,model_sha256=r["sha256"],snapshot_sha256=digest(snapshot.read_bytes()))
+    evidence.update(image_sha256=digest(raw),view=view,selected=params,family=family,
+                    model_sha256=r["sha256"],snapshot_sha256=digest(snapshot.read_bytes()))
     (folder/"features.json").write_text(json.dumps(evidence,indent=2))
     with (folder/"modules.csv").open("w",newline="") as f:
         writer=csv.writer(f)

@@ -30,7 +30,7 @@ def analyze(steps):
             if p.turn>=4:
                 skipped+=1
                 continue
-            cells=p.cells()
+            cells=p.bearing_cells()
             contacts=cells & tops[p.level]
             if p.level and contacts!=cells:
                 partial.append(dict(step=number,index=index,part=p.part,level=p.level,

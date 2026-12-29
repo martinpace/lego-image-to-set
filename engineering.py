@@ -11,13 +11,14 @@ for height,group in [(3,"3001:4:2 3002:3:2 3003:2:2 3004:2:1 2877:2:1 3006:10:2 
     for item in group.split():
         name,w,d=item.split(":")
         catalog[name]=(int(w),int(d),height)
-catalog.update({"11211":(2,1,3),"30414":(4,1,3),"99781":(2,1,1),
+catalog.update({"85080":(2,2,3),"15068":(2,2,2),"60481a":(1,2,6),"11211":(2,1,3),"30414":(4,1,3),"99781":(2,1,1),
                 "92280":(2,1,1),"44861":(2,1,1),"30374":(1,4,1),"99563":(2,1,1)})
 clip_parts={"92280","44861"}
-tiles={"3068b","2431","6636","4162","2412b","3069b","99563"}
+tiles={"15068","3068b","2431","6636","4162","2412b","3069b","99563"}
 face_tiles={"2412b","3069b","99563"}
 anchors={"11211","30414","99781"}
 FACE,BRACKET,BAR=4,5,6
+BAR_X=7
 rotations=[(1,0,0,1),(0,1,-1,0),(-1,0,0,-1),(0,-1,1,0)]
 
 @dataclass(frozen=True)
@@ -32,7 +33,10 @@ class Placement:
     @property
     def size(self):
         w,d,h=catalog[self.part]
-        return (d,w,h) if self.turn in (1,3) else (w,d,h)
+        return (d,w,h) if self.turn in (1,3,BAR_X) else (w,d,h)
+
+    def clip_cell(self):
+        return self.x+int(self.turn==2),self.z+int(self.turn==3)
 
     @property
     def key(self):
@@ -45,13 +49,18 @@ class Placement:
             offset=4 if self.turn==BRACKET else 0
             return (f"1 {self.color} {-20*self.x-20} {-8*self.level+10} "
                     f"{20*(self.z+1)+8+offset} 1 0 0 0 0 1 0 -1 0 {self.part}.dat")
+        if self.turn==BAR_X and self.part=="30374":
+            return (f"1 {self.color} {-20*self.x} {-8*self.level-6} "
+                    f"{20*self.z+10} 0 -1 0 0 0 -1 1 0 0 30374.dat")
         if self.turn==BAR and self.part=="30374":
             return (f"1 {self.color} {-20*self.x-10} {-8*self.level-6} "
                     f"{20*self.z} 1 0 0 0 0 -1 0 1 0 30374.dat")
         a,b,g,k=rotations[self.turn]
-        delta={"3298":20,"3039":10}.get(self.part,0)
-        return (f"1 {self.color} {-20*self.x-10*w+b*delta} {-8*(self.level+h)} "
-                f"{20*self.z+10*d+k*delta} {a} 0 {b} 0 1 0 {g} 0 {k} {self.part}.dat")
+        delta={"3298":20,"3039":10,"60481a":10,"85080":10}.get(self.part,0)
+        offset=-10 if self.part=="85080" else 0
+        if self.part=="15068":h=0  # Base origin
+        return (f"1 {self.color} {-20*self.x-10*w+b*delta+a*offset} {-8*(self.level+h)} "
+                f"{20*self.z+10*d+k*delta+g*offset} {a} 0 {b} 0 1 0 {g} 0 {k} {self.part}.dat")
 
     def cells(self):
         w,d,_=self.size
@@ -59,9 +68,19 @@ class Placement:
 
     def studs(self):
         if self.turn>=FACE:return set()
-        if self.part in clip_parts:return {(self.x+int(self.turn==0),self.z)}
+        if self.part in clip_parts:return self.cells()-{self.clip_cell()}
         if self.part in tiles:return set()
-        if self.part not in ("3298","3039"):return self.cells()
+        if self.part=="85080":
+            return {(x,z) for x,z in self.cells() if (x-self.x+z-self.z+self.turn)%2}
+        if self.part not in ("3298","3039","60481a"):return self.cells()
+        return self.high_row()
+
+    def bearing_cells(self):
+        if self.part=="85080":return self.studs()
+        if self.part=="15068":return self.high_row()
+        return self.cells()
+
+    def high_row(self):
         w,d,_=self.size
         return {(x,z) for x,z in self.cells() if
                 (z-self.z==d-1,x-self.x==0,z-self.z==0,x-self.x==w-1)[self.turn]}
@@ -92,11 +111,11 @@ def parse(data):
         if matrix==(1,0,0,0,0,1,0,-1,0) and part in face_tiles:
             turn=BRACKET if z%20==12 else FACE
         elif matrix==(1,0,0,0,0,-1,0,1,0) and part=="30374":turn=BAR
+        elif matrix==(0,-1,0,0,0,-1,1,0,0) and part=="30374":turn=BAR_X
         else:
             if (p,q,r,s1,t)!=(0,0,1,0,0) or part=="30374":raise ValueError("pose")
             turn=rotations.index((a,b,g,k))
             if part in anchors and turn!=2:raise ValueError("unsupported facing")
-            if part in clip_parts and turn not in (0,2):raise ValueError("unsupported clip")
         zero=Placement(part,color,0,0,0,turn)
         dx,dy,dz=map(int,zero.line().split()[2:5])
         if (dx-x)%20 or (dz-z)%20 or (dy-y)%8:raise ValueError("off grid")
@@ -128,11 +147,12 @@ def validate(steps):
             w,d,h=p.size
             cells=p.cells()
             if p.turn>=FACE:
-                if (p.turn==BAR and p.part!="30374") or (p.turn in (FACE,BRACKET) and p.part not in face_tiles) or p.turn>BAR:
+                if (p.turn in (BAR,BAR_X) and p.part!="30374") or (p.turn in (FACE,BRACKET) and p.part not in face_tiles) or p.turn>BAR_X:
                     raise ValueError("unsupported fitting")
-                if p.turn==BAR:
-                    keys=[(x,z,p.level) for x,z in sorted(cells) if (x,z,p.level) in clips]
-                    if len(keys)!=2 or keys[1][1]-keys[0][1]!=3:raise ValueError("clip spacing")
+                if p.turn in (BAR,BAR_X):
+                    keys=[(x,z,p.level,p.turn) for x,z in sorted(cells) if (x,z,p.level,p.turn) in clips]
+                    axis=int(p.turn==BAR)
+                    if len(keys)!=2 or keys[1][axis]-keys[0][axis]!=3:raise ValueError("clip spacing")
                     if any(highest.get(c,0)>p.level or fittings.get(c,0)>p.level for c in cells):
                         raise ValueError("blocked bar")
                     suppliers=Counter(clips.pop(key) for key in keys)
@@ -164,16 +184,17 @@ def validate(steps):
                         raise ValueError("blocked side mount")
                     sockets[x,z,p.level+h,kind]=i
             if p.part in clip_parts:
-                clips[p.x+int(p.turn==2),p.z,p.level+h]=i
+                clips[*p.clip_cell(),p.level+h,BAR_X if p.turn%2 else BAR]=i
             if any(highest.get(c,0)>p.level for c in cells):raise ValueError("blocked vertical path")
-            contact={c:tops[c,p.level] for c in cells if (c,p.level) in tops}
+            bearing=p.bearing_cells()
+            contact={c:tops[c,p.level] for c in bearing if (c,p.level) in tops}
             if p.level and len(contact)<2:raise ValueError(f"insufficient support step {n}: {p}")
             if contact:
-                for axis,mid in enumerate((p.x+(w-1)/2,p.z+(d-1)/2)):
+                for axis,mid in enumerate(sum(c[a] for c in bearing)/len(bearing) for a in (0,1)):
                     vals=[c[axis] for c in contact]
                     if not min(vals)<=mid<=max(vals):raise ValueError(f"bearing step {n}: {p}")
-                if len(contact)<len(cells):
-                    warnings.append(dict(step=n,index=i+1,part=p.part,contacts=len(contact),area=len(cells)))
+                if len(contact)<len(bearing):
+                    warnings.append(dict(step=n,index=i+1,part=p.part,contacts=len(contact),area=len(bearing)))
                 for j,count in Counter(contact.values()).items():
                     parents[root(i)]=root(j)
                     edges.append([i+1,j+1,count])

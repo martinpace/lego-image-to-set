@@ -129,17 +129,21 @@ public class StudioView {
         return rgb;
     }
     public static void Draw(string path,string output,int width,int samples){
+        Draw(path,output,width,samples,false);
+    }
+    public static void Draw(string path,string output,int width,int samples,bool refinery){
         var scene=new StudioView();scene.Load(path);
         int height=width*3/4;
-        V dir=Normalize(new V(-.405f,1,.386f)),right=Normalize(Cross(-dir,UnitZ)),vertical=Cross(dir,right);
-        V eye=new V(-400,415,92)+dir*2030;
+        V dir=Normalize(refinery?new V(-.83f,1,.47f):new V(-.405f,1,.386f)),right=Normalize(Cross(-dir,UnitZ)),vertical=Cross(dir,right);
+        float distance=refinery?2450:2030,frame=refinery?1240:1135;
+        V eye=(refinery?new V(0,0,124):new V(-400,415,92))+dir*distance;
         byte[] pixels=new byte[width*height*3];
         Parallel.For(0,height,y=>{
             seed=(uint)(153721+y*3307);
             for(int x=0;x<width;x++){
                 V rgb=Zero;
                 for(int i=0;i<samples;i++){
-                    V ray=Normalize(-dir*2030+((x+Rand()-width*.5f)*right+(height*.5f-y-Rand())*vertical)*(1135f/width));
+                    V ray=Normalize(-dir*distance+((x+Rand()-width*.5f)*right+(height*.5f-y-Rand())*vertical)*(frame/width));
                     rgb+=scene.Shade(eye,ray);
                 }
                 for(int j=0;j<3;j++)pixels[(y*width+x)*3+j]=(byte)(255*Pow(Clamp01(rgb[j]/samples),.45455f));

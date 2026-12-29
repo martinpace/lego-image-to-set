@@ -1,0 +1,1017 @@
+{
+  "partial_count": 28,
+  "special_excluded": 18,
+  "max_bridge": 4,
+  "missing_studs": 112,
+  "partial": [
+    {
+      "step": 67,
+      "index": 852,
+      "part": "3795",
+      "level": 15,
+      "supported": 6,
+      "area": 12,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 2
+      },
+      "z": {
+        "bridge": 3,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          15
+        ]
+      ]
+    },
+    {
+      "step": 67,
+      "index": 853,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 0,
+        "overhang": 0,
+        "unborne_line": 2
+      },
+      "z": {
+        "bridge": 2,
+        "overhang": 0,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          13
+        ]
+      ]
+    },
+    {
+      "step": 67,
+      "index": 854,
+      "part": "3020",
+      "level": 15,
+      "supported": 6,
+      "area": 8,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          8,
+          15
+        ],
+        [
+          9,
+          14
+        ]
+      ]
+    },
+    {
+      "step": 67,
+      "index": 856,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          4,
+          19
+        ],
+        [
+          5,
+          18
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          9,
+          19
+        ]
+      ]
+    },
+    {
+      "step": 68,
+      "index": 857,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 2,
+        "overhang": 0,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 0,
+        "unborne_line": 2
+      },
+      "unsupported": [
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          7
+        ]
+      ]
+    },
+    {
+      "step": 68,
+      "index": 858,
+      "part": "3795",
+      "level": 15,
+      "supported": 6,
+      "area": 12,
+      "x": {
+        "bridge": 3,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 2
+      },
+      "unsupported": [
+        [
+          12,
+          4
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          15,
+          5
+        ]
+      ]
+    },
+    {
+      "step": 68,
+      "index": 859,
+      "part": "3020",
+      "level": 15,
+      "supported": 6,
+      "area": 8,
+      "x": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          8
+        ]
+      ]
+    },
+    {
+      "step": 68,
+      "index": 861,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          18,
+          5
+        ],
+        [
+          18,
+          8
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          19,
+          9
+        ]
+      ]
+    },
+    {
+      "step": 69,
+      "index": 862,
+      "part": "3795",
+      "level": 15,
+      "supported": 6,
+      "area": 12,
+      "x": {
+        "bridge": 3,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 2
+      },
+      "unsupported": [
+        [
+          12,
+          -6
+        ],
+        [
+          12,
+          -5
+        ],
+        [
+          13,
+          -6
+        ],
+        [
+          13,
+          -5
+        ],
+        [
+          14,
+          -5
+        ],
+        [
+          15,
+          -6
+        ]
+      ]
+    },
+    {
+      "step": 69,
+      "index": 863,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 2,
+        "overhang": 0,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 0,
+        "unborne_line": 2
+      },
+      "unsupported": [
+        [
+          12,
+          -8
+        ],
+        [
+          12,
+          -7
+        ],
+        [
+          13,
+          -8
+        ],
+        [
+          13,
+          -7
+        ]
+      ]
+    },
+    {
+      "step": 69,
+      "index": 864,
+      "part": "3020",
+      "level": 15,
+      "supported": 6,
+      "area": 8,
+      "x": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          14,
+          -10
+        ],
+        [
+          15,
+          -9
+        ]
+      ]
+    },
+    {
+      "step": 69,
+      "index": 866,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          18,
+          -9
+        ],
+        [
+          18,
+          -6
+        ],
+        [
+          19,
+          -10
+        ],
+        [
+          19,
+          -5
+        ]
+      ]
+    },
+    {
+      "step": 70,
+      "index": 867,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 0,
+        "overhang": 0,
+        "unborne_line": 2
+      },
+      "z": {
+        "bridge": 2,
+        "overhang": 0,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          6,
+          -14
+        ],
+        [
+          6,
+          -13
+        ],
+        [
+          7,
+          -14
+        ],
+        [
+          7,
+          -13
+        ]
+      ]
+    },
+    {
+      "step": 70,
+      "index": 868,
+      "part": "3795",
+      "level": 15,
+      "supported": 6,
+      "area": 12,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 2
+      },
+      "z": {
+        "bridge": 3,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          4,
+          -15
+        ],
+        [
+          4,
+          -14
+        ],
+        [
+          4,
+          -13
+        ],
+        [
+          5,
+          -16
+        ],
+        [
+          5,
+          -14
+        ],
+        [
+          5,
+          -13
+        ]
+      ]
+    },
+    {
+      "step": 70,
+      "index": 869,
+      "part": "3020",
+      "level": 15,
+      "supported": 6,
+      "area": 8,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          8,
+          -16
+        ],
+        [
+          9,
+          -15
+        ]
+      ]
+    },
+    {
+      "step": 70,
+      "index": 871,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          4,
+          -20
+        ],
+        [
+          5,
+          -19
+        ],
+        [
+          8,
+          -19
+        ],
+        [
+          9,
+          -20
+        ]
+      ]
+    },
+    {
+      "step": 71,
+      "index": 872,
+      "part": "3795",
+      "level": 15,
+      "supported": 6,
+      "area": 12,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 2
+      },
+      "z": {
+        "bridge": 3,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          -6,
+          -16
+        ],
+        [
+          -6,
+          -14
+        ],
+        [
+          -6,
+          -13
+        ],
+        [
+          -5,
+          -15
+        ],
+        [
+          -5,
+          -14
+        ],
+        [
+          -5,
+          -13
+        ]
+      ]
+    },
+    {
+      "step": 71,
+      "index": 873,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 0,
+        "overhang": 0,
+        "unborne_line": 2
+      },
+      "z": {
+        "bridge": 2,
+        "overhang": 0,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          -8,
+          -14
+        ],
+        [
+          -8,
+          -13
+        ],
+        [
+          -7,
+          -14
+        ],
+        [
+          -7,
+          -13
+        ]
+      ]
+    },
+    {
+      "step": 71,
+      "index": 874,
+      "part": "3020",
+      "level": 15,
+      "supported": 6,
+      "area": 8,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          -10,
+          -15
+        ],
+        [
+          -9,
+          -16
+        ]
+      ]
+    },
+    {
+      "step": 71,
+      "index": 876,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          -10,
+          -20
+        ],
+        [
+          -9,
+          -19
+        ],
+        [
+          -6,
+          -19
+        ],
+        [
+          -5,
+          -20
+        ]
+      ]
+    },
+    {
+      "step": 72,
+      "index": 877,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 2,
+        "overhang": 0,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 0,
+        "unborne_line": 2
+      },
+      "unsupported": [
+        [
+          -14,
+          -8
+        ],
+        [
+          -14,
+          -7
+        ],
+        [
+          -13,
+          -8
+        ],
+        [
+          -13,
+          -7
+        ]
+      ]
+    },
+    {
+      "step": 72,
+      "index": 878,
+      "part": "3795",
+      "level": 15,
+      "supported": 6,
+      "area": 12,
+      "x": {
+        "bridge": 3,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 2
+      },
+      "unsupported": [
+        [
+          -16,
+          -6
+        ],
+        [
+          -15,
+          -5
+        ],
+        [
+          -14,
+          -6
+        ],
+        [
+          -14,
+          -5
+        ],
+        [
+          -13,
+          -6
+        ],
+        [
+          -13,
+          -5
+        ]
+      ]
+    },
+    {
+      "step": 72,
+      "index": 879,
+      "part": "3020",
+      "level": 15,
+      "supported": 6,
+      "area": 8,
+      "x": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          -16,
+          -9
+        ],
+        [
+          -15,
+          -10
+        ]
+      ]
+    },
+    {
+      "step": 72,
+      "index": 881,
+      "part": "3795",
+      "level": 15,
+      "supported": 8,
+      "area": 12,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 1,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          -20,
+          -10
+        ],
+        [
+          -20,
+          -5
+        ],
+        [
+          -19,
+          -9
+        ],
+        [
+          -19,
+          -6
+        ]
+      ]
+    },
+    {
+      "step": 106,
+      "index": 1214,
+      "part": "3034",
+      "level": 42,
+      "supported": 12,
+      "area": 16,
+      "x": {
+        "bridge": 4,
+        "overhang": 0,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          -2,
+          -6
+        ],
+        [
+          -1,
+          -6
+        ],
+        [
+          0,
+          -6
+        ],
+        [
+          1,
+          -6
+        ]
+      ]
+    },
+    {
+      "step": 106,
+      "index": 1216,
+      "part": "2445",
+      "level": 42,
+      "supported": 20,
+      "area": 24,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 0,
+        "unborne_line": 2
+      },
+      "unsupported": [
+        [
+          -6,
+          -2
+        ],
+        [
+          -6,
+          -1
+        ],
+        [
+          5,
+          -2
+        ],
+        [
+          5,
+          -1
+        ]
+      ]
+    },
+    {
+      "step": 106,
+      "index": 1217,
+      "part": "2445",
+      "level": 42,
+      "supported": 20,
+      "area": 24,
+      "x": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 0,
+        "unborne_line": 2
+      },
+      "unsupported": [
+        [
+          -6,
+          0
+        ],
+        [
+          -6,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "step": 106,
+      "index": 1219,
+      "part": "3034",
+      "level": 42,
+      "supported": 12,
+      "area": 16,
+      "x": {
+        "bridge": 4,
+        "overhang": 0,
+        "unborne_line": 0
+      },
+      "z": {
+        "bridge": 0,
+        "overhang": 1,
+        "unborne_line": 0
+      },
+      "unsupported": [
+        [
+          -2,
+          5
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    }
+  ],
+  "sha256": "ed3942d7657b262be1868c137b4f289e6f53741d16d450bd1f2fb2b24de0fc5f"
+}

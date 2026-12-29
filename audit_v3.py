@@ -40,7 +40,7 @@ def costs(counts,table,name):
         if r["state"]=="no-design-result":
             url="https://www.bricklink.com/v2/catalog/catalogitem.page?P=92280&ccName=4598528"
         rows.append([*k,colors[k[1]],q,r["design"],r["element"],r["state"],r["cents"],
-                     q*int(r["cents"]) if r["cents"] else "",url])
+                     q*int(r["cents"]) if r["cents"] else "",r.get("source") or url])
     write(name,rows)
     available=[r for r in rows[1:] if r[6]=="pick"]
     return dict(listed_rows=len(available),listed_units=sum(r[3] for r in available),
@@ -76,8 +76,8 @@ def audit(d,table,destination=None,mesh_dir=None):
     for i,(p,r) in enumerate(zip(ps,bounds,strict=True)):
         b=boxes[i]
         require(int(r["group"])==i and materials[p.color]==r["material"] and int(r["triangles"])>0,"mesh identity")
-        require((b[0]+b[3])==-20*(2*p.x+p.size[0]) and b[1]==20*p.z+({4:20,5:24}.get(p.turn,0))
-                and b[2]==8*p.level+{4:-20,5:-20,6:2}.get(p.turn,-12 if p.part=="99781" else 0),"placement mismatch")
+        require((b[0]+b[3])==-20*(2*p.x+p.size[0]) and b[1]==20*p.z+({4:20,5:24,7:6}.get(p.turn,0))
+                and b[2]==8*p.level+{4:-20,5:-20,6:2,7:2}.get(p.turn,-12 if p.part=="99781" else 0),"placement mismatch")
     shells=defaultdict(list)
     for r in read(w/"mesh-shells.csv"):shells[int(r["group"])].append(box(r))
     require(set(shells)=={i for i,p in enumerate(ps) if p.part=="99781"} and
