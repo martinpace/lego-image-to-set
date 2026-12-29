@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "reference": {
+    "image_sha256": "cc96ab70e3907fdb7513b364303da21fb998090265291c9df74d20f60ad49d21",
+    "assumptions": [
+      "Manual planes and stud scale",
+      "Centered portal inferred from shadow; occlusion possible",
+      "Mirrored side, inferred rear, six studs per bay and hidden spine"
+    ]
+  },
+  "volumes": {
+    "main": {
+      "kind": "hall",
+      "width": 16,
+      "courses": 6,
+      "roof": {
+        "bays": 5
+      },
+      "sides": {
+        "braces": 5
+      },
+      "front": {
+        "opening": 8
+      }
+    }
+  },
+  "choices": [
+    {
+      "path": "main.width",
+      "values": [
+        12,
+        16,
+        20
+      ],
+      "weight": 4
+    },
+    {
+      "path": "main.courses",
+      "values": [
+        4,
+        6,
+        8
+      ],
+      "weight": 3
+    }
+  ],
+  "requirements": {
+    "budget_cents": 12000,
+    "pieces": 650,
+    "bridge_studs": 8
+  }
+}

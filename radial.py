@@ -109,7 +109,7 @@ def crown(y,kind):
     for z in range(-3,3):
         for x in (-3,-1,1):yield P("2412b",0,x,z,y+1)
 
-def compose(courses,crown_style,arms,windows):
+def compose(courses,crown_style,arms,windows,*,tie_noses=False):
     if courses not in range(4,9) or crown_style not in ("flat","fins") or len(arms)!=4:
         raise ValueError("invalid radial geometry")
     if any(i not in range(courses) for i in windows):raise ValueError("window height")
@@ -126,10 +126,17 @@ def compose(courses,crown_style,arms,windows):
     for k,a in enumerate(arms):
         if k%2 or a["roof"]!="ramp":continue
         for x in (-4,-2,0,2):
-            tie=rotate(P("3001",72,x,6+a["length"],0,1),k)
+            long=tie_noses and x in (-2,0)
+            tie=rotate(P("2456" if long else "3001",72,x,(4 if long else 6)+a["length"],0,1),k)
             base.difference_update((u,v) for u,v in tie.cells() if not u%2 and not v%2)
             add("Base",[tie])
     add("Base",fill(base,0,False))
+    if tie_noses:
+        for k,a in enumerate(arms):
+            if k%2 or a["roof"]!="ramp":continue
+            tie=rotate(P("3007",72,-4,6+a["length"],3),k)
+            cells.difference_update(tie.cells())
+            add("Cross bonds",[tie])
     add("Cross bonds",fill(cells,3,True))
     add("Shoulders",shoulder(arms))
     for k,a in enumerate(arms):

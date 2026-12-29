@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "reference": {
+    "image_sha256": "4cc39e97ca8b6b92fddec44c6d68c2737e0b5e481c8dde0571b0c711a2fb19ea",
+    "assumptions": [
+      "Four orthogonal arms and their lengths",
+      "Rear arm and flat rear service roof",
+      "Pod anchors and pipes",
+      "Raised crown around a recessed center"
+    ]
+  },
+  "volumes": {
+    "main": {
+      "kind": "tower",
+      "courses": 5,
+      "roof": {
+        "crown": "fins"
+      },
+      "front": {
+        "windows": []
+      },
+      "wings": {
+        "front": {
+          "length": 10,
+          "roof": "ramp",
+          "pods": [
+            false,
+            true
+          ],
+          "vents": 2
+        },
+        "right": {
+          "length": 8,
+          "roof": "ramp",
+          "pods": [
+            true,
+            true
+          ],
+          "vents": 1
+        },
+        "rear": {
+          "length": 6,
+          "roof": "flat",
+          "pods": [
+            true,
+            true
+          ],
+          "vents": 0
+        },
+        "left": {
+          "length": 8,
+          "roof": "ramp",
+          "pods": [
+            true,
+            false
+          ],
+          "vents": 0
+        }
+      }
+    }
+  },
+  "choices": [
+    {
+      "path": "main.courses",
+      "values": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "weight": 3
+    },
+    {
+      "path": "main.wings.front.length",
+      "values": [
+        8,
+        10,
+        12
+      ],
+      "weight": 2
+    }
+  ],
+  "requirements": {
+    "budget_cents": 12000,
+    "pieces": 650,
+    "bridge_studs": 2
+  }
+}

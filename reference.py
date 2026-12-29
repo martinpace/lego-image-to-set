@@ -38,6 +38,8 @@ def build_reference(image,calibration,snapshot):
     evidence.update(image_sha256=digest(raw),view=view,selected=params,family=family,
                     model_sha256=r["sha256"],snapshot_sha256=digest(snapshot.read_bytes()))
     (folder/"features.json").write_text(json.dumps(evidence,indent=2))
+    from architecture import from_features
+    (folder/"intent.json").write_text(json.dumps(from_features(evidence),indent=2))
     with (folder/"modules.csv").open("w",newline="") as f:
         writer=csv.writer(f)
         writer.writerow(["step","module","height_plates","quantity","first_index","last_index"])

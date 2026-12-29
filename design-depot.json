@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "reference": {
+    "assumptions": [
+      "Synthetic two-volume depot. No reference image."
+    ]
+  },
+  "volumes": {
+    "main": {
+      "kind": "hall",
+      "width": 16,
+      "courses": 6,
+      "roof": {
+        "bays": 4
+      },
+      "sides": {
+        "braces": 0
+      },
+      "front": {
+        "opening": 6
+      }
+    },
+    "annex": {
+      "kind": "hall",
+      "right_of": "main",
+      "width": 12,
+      "courses": 4,
+      "roof": {
+        "bays": 2
+      },
+      "sides": {
+        "braces": 0
+      },
+      "front": {
+        "opening": 4
+      }
+    }
+  },
+  "choices": [
+    {
+      "path": "main.width",
+      "values": [
+        12,
+        16,
+        20
+      ],
+      "weight": 4
+    }
+  ],
+  "requirements": {
+    "pieces": 800,
+    "budget_cents": 14000
+  }
+}

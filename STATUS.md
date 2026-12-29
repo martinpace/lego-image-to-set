@@ -62,3 +62,6 @@ Refinery V3P digital release complete. 1,262 pieces, 147 detailed steps, 150 PDF
 
 
 Interior study complete. See INTERIORS.md. The offline pipeline now classifies exposed, enclosed and protected geometry and tests lower-cost edits. V3P candidate c383bea74db7f223 passed mesh, modular and three-view checks at $185.57. Keep $186.28 V3P as the reference given the small saving and reduced bracing. Barracks 3PS control ab8edcc7d1c64bdb stayed unchanged. No physical verification or new procurement authorization.
+
+
+Design framework v1 implemented. The two calibrated screenshot benchmarks reproduce the earlier parametric placements. Requirements-only revisions and a connected split-height depot passed CAD inventory, mesh and path checks. See FRAMEWORK.md and build/design-review/review.html. Creative review pending, no downstream approval. Manual calibration, limited component families, historical prices and physical uncertainty remain. Detailed 3PS and V3P models unchanged.

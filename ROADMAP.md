@@ -34,3 +34,6 @@ Refinery V3P complete. Next benchmark the cost and unsupported spans of alternat
 
 
 Interior identification and cost search implemented. Next compare coordinated changes across multiple courses with explicit lateral brace and load-path checks. Keep V3P as the reference.
+
+
+Design representation and requirements-driven generation implemented for halls, joined halls and four-wing towers. Next test interpretation on an unfamiliar real screenshot, record feature uncertainty and compare predicted geometry with the reference before adding new families. The synthetic depot only tests composition. Continue to defer structural optimization unless an actual design requires it.

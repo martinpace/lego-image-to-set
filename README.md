@@ -94,3 +94,6 @@ See [support studies](SUPPORTS.md) for automatic span reporting, budgeted intern
 
 
 [Interior cost optimizer](INTERIORS.md) automatically classifies enclosed geometry, searches local structural edits and compares CAD exports against the source. Run pipeline.py local --interior with a classified catalog.
+
+
+[Architectural design framework](FRAMEWORK.md) describes editable briefs, supported component relationships, hard requirements, design revisions and the five-study CAD review in build/design-review.zip.

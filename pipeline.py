@@ -33,7 +33,7 @@ def build(name,source=None):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image"))
+    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design"))
     arg.add_argument("--view",type=Path,help="Calibrated hall or radial architecture JSON")
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
@@ -41,7 +41,15 @@ if __name__=="__main__":
     arg.add_argument("--interior",action="store_true",help="Find enclosed bricks and test lower-cost layouts")
     arg.add_argument("--supplement",type=Path,help="Additional non-overlapping classified listings")
     arg.add_argument("--policy",type=Path,help="Interior search limits and locked steps JSON")
+    arg.add_argument("--prior",type=Path,help="Parent design study directory")
     a=arg.parse_args()
+    if a.project=="design":
+        if not a.source or not a.snapshot or any((a.interior,a.policy,a.supplement,a.supports,a.view)):
+            arg.error("design requires --source BRIEF.json --snapshot CSV and optionally --prior DIRECTORY")
+        from design_search import study
+        study(a.source,a.snapshot,a.prior)
+        raise SystemExit
+    if a.prior:arg.error("--prior requires design")
     if a.interior:
         if a.project!="local" or not a.source or not a.snapshot or a.view or a.supports:
             arg.error("use local --interior --source FILE --snapshot CSV")
