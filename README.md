@@ -77,3 +77,7 @@ Run `./build_project.ps1 barracks-v3` from the project root in PowerShell 7 to g
 For geometry checks only, run `python3.14.exe -B -S pipeline.py barracks-v3`. Step coordinates for a forward fitting designate its host row and host top in plates. The height for clip-mounted bars is the clip plate top. These placements use the specialized conventions described in ARCHITECTURE.md.
 
 See [support studies](SUPPORTS.md) for automatic span reporting, budgeted internal wall selection and the offline benchmark.
+
+[Roof deck studies](DECKS.md) cover joint wall and plate searches, seam scoring, grip clearance and benchmark reproduction.
+
+[Reference image workflow](REFERENCE.md) covers the industrial hall generator, [local calibration page](calibrate.html), parameter overrides and three verified scales. The image command uses the existing bundled Python with Pillow.

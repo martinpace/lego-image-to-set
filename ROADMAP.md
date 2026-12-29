@@ -17,3 +17,7 @@
 10. 03PS reinforcement and booklet complete. Remaining digital work could target the four vestibule plates and lintel load paths while preserving the doorway. See BARRACKS-3PS.md.
 
 11. Shared span and bounded support search implemented. Next evaluate deck seam placement and assembly access alongside price. Automatic and manual studies each have 308 unsupported positions despite different partial counts. Preserve manual 03PS instructions.
+
+12. Bounded deck redesign, seam scoring and grip screening implemented. Before a revised booklet, review the 110-step 03PS candidate, especially vestibule support and assembly access. Keep original study and booklet separate.
+
+13. Calibrated hall family implemented and tested on one real reference plus synthetic profiles. Next benchmark another building with a different facade and roof, characterize sensitivity to plane selection and add explicit uncertain-feature review before increasing template coverage.

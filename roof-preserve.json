@@ -1,0 +1,6 @@
+{
+ "rect":[10,2,30,26], "bottom":2, "top":32, "across":"x",
+ "colors":[72], "max_walls":2, "budget_cents":2500, "target":3,
+ "deck":{"palette":[71,72], "net_limit":2800, "clearance":2,
+         "strip_choices":30, "beam":250, "mirror_glass":true, "max_recolored_glass":0}
+}

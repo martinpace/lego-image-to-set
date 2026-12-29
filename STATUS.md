@@ -37,3 +37,11 @@ See BARRACKS-3PS.md. 1054 pieces, 107 steps, 110 pages reconciled. 35 tests pass
 ## Shared support studies
 
 See SUPPORTS.md. Span reports enabled on engineering exports. Automatic 03P study reached a three-stud main gap for $23.70 extra using dated listings. 03PS unchanged and remains the booklet model. Eight models compared, candidate mesh checked, 40 tests passed. No upload or physical verification.
+
+## Deck optimization
+
+See DECKS.md. Two separate 1,053-piece candidates at $231.62 historical parts cost. Both CAD and mesh audits passed and 44 tests passed. Revised 03PS preserves glazing backing and uses 110 steps. Existing booklet is for original 03PS. No physical validation, upload or order.
+
+## Image-driven hall studies
+
+See REFERENCE.md. Manually calibrated Brenodi screenshot generated 390, 577 and 777 piece variants. All three passed local CAD inventory and mesh checks. All 48 tests passed. The 46-member build/reference-halls.zip excludes the source image. Opening estimate uncertain. No physical trial or external transaction.

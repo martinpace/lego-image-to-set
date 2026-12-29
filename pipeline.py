@@ -33,11 +33,19 @@ def build(name,source=None):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local"))
+    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image"))
+    arg.add_argument("--view",type=Path,help="Calibrated hall planes and scale")
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
     arg.add_argument("--snapshot",type=Path,help="Classified element listings for a support study")
     a=arg.parse_args()
+    if a.project=="image":
+        if not (a.source and a.view and a.snapshot) or a.supports:
+            arg.error("image requires --source IMAGE --view JSON --snapshot CSV")
+        from reference import build_reference
+        build_reference(a.source,a.view,a.snapshot)
+        raise SystemExit
+    if a.view:arg.error("--view requires image")
     if (a.project=="local")!=bool(a.source):arg.error("Use local --source FILE for a flat LDraw file")
     if bool(a.supports)!=bool(a.snapshot):arg.error("Use --supports and --snapshot together")
     if a.supports:

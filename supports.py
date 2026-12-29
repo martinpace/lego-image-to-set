@@ -46,7 +46,7 @@ def bond(length,height,colors,table):
         return best
     return solve(0,length if height==1 else 0)
 
-def optimize(steps,table,*,rect,bottom,top,across,colors,max_walls,budget_cents,target):
+def optimize(steps,table,*,rect,bottom,top,across,colors,max_walls,budget_cents,target,alternatives=None):
     eng.validate(steps)
     if across not in ("x","z") or not 0<=bottom<top or (top-bottom)%3:
         raise ValueError("axis or course height")
@@ -104,6 +104,7 @@ def optimize(steps,table,*,rect,bottom,top,across,colors,max_walls,budget_cents,
                 layouts.append(((max(m["gap"]-target,0),k*cost,m["gap"],positions),m))
     report["improving_layouts"]=len(layouts)
     for ((shortfall,price,gap,positions),m) in sorted(layouts):
+        if alternatives is not None and shortfall:break
         report["trials"]+=1
         walls=[]
         for h in range(height):
@@ -114,6 +115,10 @@ def optimize(steps,table,*,rect,bottom,top,across,colors,max_walls,budget_cents,
                     group.append(eng.Placement(part,color,*xy(u,v),bottom+h*3,1-a))
                     v+=eng.catalog[part][0]
             walls.append(group)
+        if alternatives is not None:
+            # The deck planner validates after rescheduling the courses.
+            alternatives.append((walls,list(positions),m,price))
+            continue
         trial=steps[:first]+walls+steps[first:]
         try:eng.validate(trial)
         except ValueError:
@@ -133,8 +138,12 @@ def study(model,snapshot,policy):
     records=[line.split() for line in data.decode("ascii").splitlines() if line.startswith("1 ")]
     if records!=[p.line().split() for group in steps for p in group]:
         raise ValueError("support studies require canonical LDraw with floor at zero")
-    trial,report=optimize(steps,table,**config)
-    raw=data if trial is steps else eng.encode("Internal support study",trial)
+    if "deck" in config:
+        from decks import redesign
+        trial,report=redesign(steps,table,**config)
+    else:
+        trial,report=optimize(steps,table,**config)
+    raw=data if trial is steps else eng.encode("Deck study" if "deck" in config else "Internal support study",trial)
     if eng.parse(raw)!=trial:raise ValueError("candidate round trip")
     digest=lambda b:hashlib.sha256(b).hexdigest()
     report.update(policy=config,source_sha256=digest(data),candidate_sha256=digest(raw),
@@ -149,6 +158,8 @@ def study(model,snapshot,policy):
     report["total_cents"]=quote["subtotal_cents"] if quote else None
     report["partial_before"]=analyze(steps)["partial_count"]
     report["partial_after"]=len(result["partial_support"])
+    report["removed"]=[dict(part=k[0],color=k[1],quantity=q) for k,q in sorted(
+                          (eng.inventory(steps)-eng.inventory(trial)).items())]
     report["added"]=[dict(part=k[0],color=k[1],element=table[k]["element"],quantity=q,
                           cents=q*int(table[k]["cents"])) for k,q in sorted(
                           (eng.inventory(trial)-eng.inventory(steps)).items())]
