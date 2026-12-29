@@ -38,7 +38,17 @@ if __name__=="__main__":
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
     arg.add_argument("--snapshot",type=Path,help="Classified element listings for a support study")
+    arg.add_argument("--interior",action="store_true",help="Find enclosed bricks and test lower-cost layouts")
+    arg.add_argument("--supplement",type=Path,help="Additional non-overlapping classified listings")
+    arg.add_argument("--policy",type=Path,help="Interior search limits and locked steps JSON")
     a=arg.parse_args()
+    if a.interior:
+        if a.project!="local" or not a.source or not a.snapshot or a.view or a.supports:
+            arg.error("use local --interior --source FILE --snapshot CSV")
+        from interiors import study
+        study(a.source,a.snapshot,a.supplement,a.policy)
+        raise SystemExit
+    if a.policy or a.supplement:arg.error("--policy and --supplement require --interior")
     if a.project=="image":
         if not (a.source and a.view and a.snapshot) or a.supports:
             arg.error("image requires --source IMAGE --view JSON --snapshot CSV")

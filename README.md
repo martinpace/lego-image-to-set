@@ -91,3 +91,6 @@ See [support studies](SUPPORTS.md) for automatic span reporting, budgeted intern
 
 
 [Refinery V3P](REFINERY-V3P.md) includes six standalone separator builds, the installation sequence and a US pricing comparison. See output/refinery-v3p and build/refinery-v3p.zip.
+
+
+[Interior cost optimizer](INTERIORS.md) automatically classifies enclosed geometry, searches local structural edits and compares CAD exports against the source. Run pipeline.py local --interior with a classified catalog.

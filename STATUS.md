@@ -59,3 +59,6 @@ Refinery V3 digital study complete. See REFINERY-V3.md. 1,275 pieces, 110 steps,
 
 
 Refinery V3P digital release complete. 1,262 pieces, 147 detailed steps, 150 PDF pages, six independently checked pods. Chassis connected at step 10, final docking at detailed step 116. 61 tests passed. US snapshot $186.28, full quantity and fin mold unverified. Physical status untested. No upload authorization.
+
+
+Interior study complete. See INTERIORS.md. The offline pipeline now classifies exposed, enclosed and protected geometry and tests lower-cost edits. V3P candidate c383bea74db7f223 passed mesh, modular and three-view checks at $185.57. Keep $186.28 V3P as the reference given the small saving and reduced bracing. Barracks 3PS control ab8edcc7d1c64bdb stayed unchanged. No physical verification or new procurement authorization.

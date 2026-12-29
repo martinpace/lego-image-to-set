@@ -31,3 +31,6 @@ Refinery V3 complete. Next investigate preassembled separator modules to reduce 
 
 
 Refinery V3P complete. Next benchmark the cost and unsupported spans of alternative core layouts under the same exterior and modular docking constraints. Preserve the 4-stud bridge limit and compare against the 46 partial bearings.
+
+
+Interior identification and cost search implemented. Next compare coordinated changes across multiple courses with explicit lateral brace and load-path checks. Keep V3P as the reference.

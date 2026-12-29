@@ -1,10 +1,10 @@
 """Offline interior studies on canonical stud/plate grids."""
-from collections import Counter, defaultdict, deque
+from collections import Counter, deque
 from dataclasses import replace
 from pathlib import Path
 import csv, json, hashlib
 import engineering as eng
-from spans import analyze, runs
+from spans import analyze
 from supports import offers
 
 BRICKS=set("3001 3002 3003 3004 3006 3007 2456 3010 3009".split())
@@ -74,20 +74,23 @@ def limits(report):
               for key in ("overhang","unborne_line")))
 
 def columns(steps):
-    """Maximum uninterrupted stack of identical small footprints."""
+    """Count consecutive short courses per stud, including staggered posts."""
     caps={}
-    height=0
+    heights=Counter()
     for g in steps:
         for p in g:
-            if p.part in BRICKS and len(p.cells())<=4:
-                key=frozenset(p.cells())
-                n=caps.get((key,p.level),0)+1
-                caps[key,p.level+3]=n
-                height=max(height,n)
-    return height
+            if p.part in BRICKS and max(p.size[:2])<4:
+                for key in p.cells():
+                    n=caps.get((key,p.level),0)+1
+                    caps[key,p.level+3]=n
+                    heights[key]=max(heights[key],n)
+    return heights
 
 def optimize(steps,table,*,bridge=4,locked=(),budget=350):
-    if not 1<=budget<=5000 or bridge<0:raise ValueError("invalid study limits")
+    if type(budget)!=int or type(bridge)!=int or not 1<=budget<=5000 or bridge<0:
+        raise ValueError("invalid study limits")
+    if not isinstance(locked,(list,tuple)) or any(type(i)!=int or not 1<=i<=len(steps) for i in locked):
+        raise ValueError("invalid locked step")
     base=eng.validate(steps)
     if not eng.estimate(eng.inventory(steps),table):raise ValueError("incomplete selectable catalog")
     hidden,visible=classify(steps)
@@ -105,7 +108,7 @@ def optimize(steps,table,*,bridge=4,locked=(),budget=350):
         for kind,old,new in options(g,hidden,table):
             saving=cost(old,table)-cost(new,table)
             if saving>0:moves.append((i,kind,old,new,saving))
-    for i,kind,old,new,saving in sorted(moves,key=lambda m:(m[1]!="end posts",-m[4],-m[0])):
+    for i,kind,old,new,saving in sorted(moves,key=lambda m:(m[1] not in ("end posts","join"),-m[4],-m[0])):
         if attempts>=budget:break
         if not all(p in current[i] for p in old):continue
         attempts+=1
@@ -137,7 +140,7 @@ def optimize(steps,table,*,bridge=4,locked=(),budget=350):
         if any(a>b for a,b in zip(limits(analyze(trial)),bounds)):
             rejects["span"]+=1
             continue
-        if columns(trial)>max_stack:
+        if any(n>max(3,max_stack[k]) for k,n in columns(trial).items()):
             rejects["post height"]+=1
             continue
         try:check=eng.validate(trial)
@@ -152,7 +155,48 @@ def optimize(steps,table,*,bridge=4,locked=(),budget=350):
                         removed=[p.line() for p in old],added=[p.line() for p in new]))
     if classify(current)[1]!=visible:raise ValueError("exterior changed")
     return current,dict(hidden=len(hidden),exposed=len(visible),before=limits(analyze(steps)),
-        after=limits(analyze(current)),stack_before=max_stack,stack_after=columns(current),
+        after=limits(analyze(current)),stack_before=max(max_stack.values(),default=0),stack_after=max(columns(current).values(),default=0),
         moves=len(moves),attempts=attempts,rejections=dict(rejects),changes=log,
         saved_cents=sum(r["saved_cents"] for r in log))
+
+
+def study(model,snapshot,supplement=None,policy=None):
+    data=model.read_bytes()
+    steps=eng.parse(data)
+    if [s.split() for s in data.decode("ascii").splitlines() if s.split()[:1]==["1"]]!=[
+            p.line().split() for g in steps for p in g]:
+        raise ValueError("expected canonical poses and zero floor")
+    rows=[]
+    digest=lambda b:hashlib.sha256(b).hexdigest()
+    catalogs={}
+    for f in [snapshot]+([supplement] if supplement else []):
+        with f.open(encoding="utf-8-sig",newline="") as stream:rows.extend(csv.DictReader(stream))
+        if f.name in catalogs:raise ValueError("duplicate snapshot filename")
+        catalogs[f.name]=digest(f.read_bytes())
+    table=offers(rows)
+    config=json.loads(policy.read_text()) if policy else {}
+    trial,report=optimize(steps,table,**config)
+    raw=eng.encode("Interior cost study",trial) if report["changes"] else data
+    if eng.parse(raw)!=trial:raise ValueError("round trip")
+    report.update(policy=config,source_sha256=digest(data),candidate_sha256=digest(raw),
+                  catalogs=catalogs,physical="untested")
+    folder=Path("build/supports")/digest(json.dumps(report,sort_keys=True).encode())[:16]
+    result=eng.export(raw,folder,table.values(),list(catalogs))
+    (folder/"model.ldr").write_bytes(raw)
+    quote=result["historical_estimate"]
+    report["original_cents"]=eng.estimate(eng.inventory(steps),table)["subtotal_cents"]
+    report["candidate_cents"]=quote["subtotal_cents"]
+    if report["original_cents"]-report["candidate_cents"]!=report["saved_cents"]:
+        raise ValueError("cost delta")
+    h,e=classify(steps)
+    with (folder/"visibility.csv").open("w",newline="") as stream:
+        writer=csv.writer(stream)
+        writer.writerow(["step","placement","visibility","editable"])
+        for i,g in enumerate(steps,1):
+            for p in g:
+                writer.writerow([i,p.line(),"hidden" if p in h else "exposed" if p in e else "protected",
+                    p in h and p.part in BRICKS and i not in config.get("locked",[])])
+    (folder/"study.json").write_text(json.dumps(report,indent=2))
+    print(folder,report["saved_cents"],report["after"],result["pieces"])
+    return folder
 
