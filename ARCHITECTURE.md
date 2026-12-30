@@ -2,6 +2,14 @@
 
 Proposed unless identified in STATUS.md. Codex coordinates bounded tasks and approval checkpoints. Use portable files so a later runner can resume without chat history.
 
+## Proposed scene layer
+
+Apply the [design philosophy](VISION.md) between reference intake and concept selection. Keep observations independent of each proposed selection of subjects. Give each subject a stable identifier so a scope can reference its evidence, relationships, placement, representation and eventual model revision. A single subject can use the existing construction path. A scene can combine several paths. Unsupported subjects remain explicit in the review.
+
+Distinguish a model definition from its placed copies. Count each copy once, including its accessories. Check internal connections per assembly, then check placement, clearance, stability and intended connections across assemblies. A free-standing horse needs a supported pose. A mounted rider also needs a compatible attachment and clearance. Preserve existing connected-model checks. A layout diagram alone provides no evidence of a legal connection.
+
+## Engineering workflow
+
 1. Store private inputs under private/<project>/ with a versioned brief.json. Record references, visible landmarks, inferred depth, scale, dimensions, target count, budget and currency, permitted parts/colors/techniques, market, fidelity, alternatives and gates. Leave unspecified constraints null. Surface incompatible constraints before design.
 2. Record candidate IDs, preliminary ranges and risk notes. Codex can author briefs and concept prompts here. Image generation is available in this session but external project input needs prior approval. A separate chat is optional. Require the configured creative decision before detailed work.
 3. Generate candidate LDraw with a narrow part allowlist informed by catalog and market evidence. Promote one reviewed .ldr or .mpd revision. Retain immutable revisions. A CAD edit creates a candidate requiring revalidation. Never merge divergent inventories.

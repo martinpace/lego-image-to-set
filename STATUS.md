@@ -1,5 +1,11 @@
 # Handoff · 2026-12-28
 
+## Current position
+
+The owner adopted [scene-level design](VISION.md). Documentation only. The latest working benchmark is the [40-stud ranch](RANCH.md). Its interpretation treated the horse and props as context. The digital house remains a standalone component. General scene interpretation, character matching and mixed-scene validation remain open. Discuss [the proposed ranch experiment](ROADMAP.md) before implementing it. Approval boundaries and deferred physical testing are unchanged.
+
+## Historical notes
+
 Milestones 0–4 complete. See README.md for the booklet and audit. All 13 printed steps match 153 pieces across 13 elements, including the single previously approved US preview. No further upload or purchase authorized. Milestone 5 preparation complete. The owner accepts the digital review and has deferred buying or building Amber Cache. Physical status is untested. See PHYSICAL-VERIFICATION.md and output/pdf/Amber-Cache-test.pdf. Milestone 6 first reusable release implemented. See README.md and BARRACKS.md. All three studies passed shared CAD and PDF checks. Barracks has 200 pieces, 24 variants, 30 steps and 21 unresolved US element mappings. No physical proof or live order check. Keep approval boundaries unchanged. Next prioritize broader dated catalog coverage and testing a second architecture.
 
 Windows build 26300, PowerShell 7.7.0, Git 2.53.0.windows.3, Python 3.14.4 via python3.14.exe. Follow README.md to reproduce. Local generated files under build are ignored.

@@ -1,5 +1,9 @@
 # Decisions and approval queue
 
+## Scene design adopted
+
+The owner approved expanding the design philosophy and roadmap. The ranch demonstrates why subject selection must be reversible. A horse excluded from an architectural study can be essential to a vignette drawn from the same reference. Preserve the house study and make its scope explicit. This decision covers documentation only. It grants no new operational permissions.
+
 ## Adopted locally
 
 - Python standard library and unittest are already present. Keep Git local. GitHub hosting and CI add disclosure and setup without helping the first test. Start with text, JSON and CSV. Introduce SQLite when repeated snapshot joins justify indexing.

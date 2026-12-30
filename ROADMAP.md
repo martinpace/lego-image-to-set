@@ -1,4 +1,25 @@
-# Roadmap in priority order
+# Roadmap
+
+## Current direction
+
+The [scene design philosophy](VISION.md) is adopted. The following work is proposed in priority order. Discuss the ranch experiment before implementation.
+
+| Phase | Evidence needed to move forward |
+| --- | --- |
+| 1. Interpret a mixed scene | Review the ranch subjects against the screenshot. Compare house alone, a vignette and a broader diorama using the same observations. Show the horse, props, uncertainties and reasons for exclusions. |
+| 2. Match characters and animals | Compare genuine horse and tack options at the selected scale. Use a separate clear human or humanoid reference to test minifigure matching. Demonstrate how to handle an unavailable or anatomically unsuitable match. |
+| 3. Build props and surroundings | Place representative items such as a barrel, wheel and lantern. Test attachments, repetition, terrain support and clearances around the entrance. |
+| 4. Coordinate scale and resources | Compare a shared scale with deliberate simplifications. Reconcile all instances against any requested footprint, piece and price limits. Expose missing prices. |
+| 5. Measure visual fidelity | Compare model renders to the reference from a matched view. Check silhouette, spacing, occlusion and subject recognizability. Revisit ranch porch openness, siding and entry support here. |
+| 6. Add vehicles and mechanisms | Use a vehicle-led scene to test wheel alignment, occupant fit, movement clearance and static display alternatives. |
+| 7. Integrate concept review and engineering | Carry a selected concept through revision, assembly checks, renders, sourcing and illustrated instructions. Demonstrate that a changed subject updates all affected outputs. |
+| 8. Test transfer | Use unseen screenshots, photographs and drawings, including a scene without buildings. Record missed and invented subjects, manual corrections, unsupported parts and engineering failures. |
+
+Physical verification remains deferred until the owner selects a set for a real build. Use the [existing protocol](PHYSICAL-VERIFICATION.md) then. No phase grants permission for external transfers or purchases.
+
+## Milestone history
+
+Earlier next steps below record priorities at the time of each study. The sequence above governs new work.
 
 0. Foundation complete. Revisit sources at adoption.
 1. Complete. The 20-piece baseline passed LeoCAD review and inventory reconciliation. See STATUS.md.

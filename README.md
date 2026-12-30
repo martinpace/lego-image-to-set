@@ -1,8 +1,10 @@
 # lego-image-to-set
 
-Turn reference images into physically buildable custom LEGO designs. The first experiment tests digital construction and inventory before adding image interpretation.
+Turn screenshots, photographs and drawings into physically buildable custom LEGO sets. The designer can request a single subject, a small vignette or an entire scene. People, aliens, animals, vehicles and props can carry as much of the scene's identity as a building.
 
-## Run locally in PowerShell
+The [design philosophy](VISION.md) defines the goal. The [roadmap](ROADMAP.md) separates proposed capabilities from completed studies. Today the project supports digital engineering studies and assisted architectural interpretation. General scene interpretation is proposed.
+
+## Run the original tower baseline locally in PowerShell
 
 ```powershell
 python3.14.exe -B -S -m unittest -v
