@@ -51,9 +51,11 @@ def recipe(kind,color,x,z,animal):
         # 4488 has a deeper front half. Support only the rear stud row.
         return [at("3004",70,-32,-.5),at("3004",70,-56,-.5),
                 at("4488",0,-64,0,TURN),at("4489a",color,-59,1.5,BACK)],[(x-.5,z-.5),(x+.5,z-.5)]
-    if kind=="lamp":
-        return ([at("3005",color,-32-24*i) for i in range(4)]+
-                [at("6141",0,-112),at("3062b",46,-136),at("6141",0,-144),at("4589",0,-168)]),[(x,z)]
+    if kind in ("lamp","raised-lamp"):
+        extra=2 if kind=="raised-lamp" else 0
+        return ([at("3005",color,-32-24*i) for i in range(4+extra)]+
+                [at(p,c,y-24*extra) for p,c,y in
+                 [("6141",0,-112),("3062b",46,-136),("6141",0,-144),("4589",0,-168)]]),[(x,z)]
     if kind=="barrel":
         return [at("2489",color,-48)],[(x+i,z+j) for i in (-.5,.5) for j in (-.5,.5)]
     return [at({"stone":"98138","leaves":"32607"}[kind],color,-16)],[(x,z)]

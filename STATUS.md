@@ -2,6 +2,10 @@
 
 ## Current position
 
+[Closed-loop refinement](REFINEMENT.md) complete for the compact ranch. See build/refinement/86e8fc2523e265f8/review.html and audit.json. Three accepted edits, 1,419 pieces and 117 tests passed. House mesh and access checks passed. The scene retains two horse interface flags also seen in the baseline. Resolve footplate and saddle evidence before physical release. No approval changes.
+
+## Visual benchmark
+
 [Matched-view assessment](FIDELITY.md) complete. Private review at build/fidelity/94322ae2ad3502a3/review.html. 112 tests passed. Compact leads at two of three cameras. The 44-stud study has the closest roof profile. Existing models remain unchanged. Consider a targeted porch revision before expanding to vehicles. Physical and sourcing limits unchanged.
 
 ## Resource benchmark
