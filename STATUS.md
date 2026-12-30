@@ -2,6 +2,10 @@
 
 ## Current position
 
+[Phase 8](PARTS.md) implemented. Open build/parts/index.html or phase8.zip. 84 LDraw files, 181 variants and 152 passing tests. The 1,323-piece ranch, 315-piece coupe and 317-piece clear alternative pass fresh static mesh and inventory checks. Historical matches cover the full ranch and the clear proposal. US prices remain partial. Three controls were dry runs. Creative acceptance, assembly confidence, physical strength and rolling remain open. No authority changes.
+
+## Unified workflow
+
 [Phase 7](UNIFIED.md) implemented for four ranch and coupe directions. Open build/unified/index.html or phase7.zip. All inventories reconciled, repeat run reproduced four revisions, 144 tests passed. Owner selection remains pending. Static evidence is inherited for unchanged geometry and the removable horse module. PDF drafts require sequence and visibility review. Sourcing, motion and physical validation remain open. Approval boundaries unchanged.
 
 ## Vehicle transfer

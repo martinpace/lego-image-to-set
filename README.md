@@ -1,5 +1,7 @@
 # lego-image-to-set
 
+The [Phase 8 parts and construction study](PARTS.md) uses [phase8.json](phase8.json). Open build/parts/index.html for the searchable registry and five comparison drafts.
+
 Start with the [Phase 7 project workflow](UNIFIED.md) and [example brief](phase7.json). Open build/unified/index.html after generation.
 
 Turn screenshots, photographs and drawings into physically buildable custom LEGO sets. The designer can request a single subject, a small vignette or an entire scene. People, aliens, animals, vehicles and props can carry as much of the scene's identity as a building.

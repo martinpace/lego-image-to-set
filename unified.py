@@ -154,17 +154,26 @@ def checked_frames(folder):
             x,y,u,v=im.getbbox()
             require(x>0 and y>0 and u<im.width and v<im.height,"clipped image "+str(f))
 
-def run(project,option,record=None,parent=None):
-    guide,subjects,proof=candidate(project,option)
+def run(project,option,record=None,parent=None,db=None):
+    strategy=option.get("strategy")
+    require((db is not None)==bool(strategy),"strategy requires parts workflow")
+    guide,subjects,proof=candidate(project,{k:v for k,v in option.items() if k!="strategy"})
+    if strategy:
+        import parts_engine as engine
+        guide,bounds,checks=engine.prepare(guide,project["family"],strategy,db)
+        proof.update(construction=key(checks),geometry=checks["static"])
+        if strategy!="retain":proof.pop("mesh")
     groups=stages(guide)
     parts=inventory(placements(guide))
     assets=render(guide)
     checked_frames(assets)
     folder,_,prefix,_=FAMILIES[project["family"]]
-    bounds=read(Path("build")/folder/(prefix+"-bounds.csv"))[:parts.total()]
+    if not strategy:bounds=read(Path("build")/folder/(prefix+"-bounds.csv"))[:parts.total()]
     flags=access(groups,bounds)
     sources={n:digest(Path(n).read_bytes()) for n in ("catalog-history.csv","timber-history.csv","wheel-history.csv",
         "pab-us-20261228.csv","barracks-us-20261228.csv","refinery-v3p-us-20261228.csv")}
+    if strategy:
+        sources.update({f:digest(Path(f).read_bytes()) for f in engine.SOURCES+["parts_engine.py","parts_mesh.ps1"]})
     dependencies=dict(proof=proof,model=digest(guide),id=project["id"],family=project["family"],
         requirements=project["requirements"],direction=option,views=digest((assets/"artifacts.json").read_bytes()),
         sources=sources,workflow=key([digest(Path(f).read_bytes()) for f in ("unified.py","unified_book.py","wheel_review.py","wheel_systems.py","unified_render.ps1")]))
@@ -177,7 +186,7 @@ def run(project,option,record=None,parent=None):
                     delta=compare(parent,guide) if parent else None,report=report),guide
     out.mkdir(parents=True,exist_ok=True)
     for f in ("model.ldr","hero.png","parts.csv"):shutil.copyfile(assets/f,out/f)
-    coverage=supply(parts,out/"supply.csv")
+    coverage=engine.supply_report(parts,out/"supply.csv",db) if strategy else supply(parts,out/"supply.csv")
     check=evaluate(project["requirements"],subjects,parts.total(),coverage)
     steps=[dict(step=i+1,count=len(g),parts=[dict(file=f,color=c,qty=q) for (f,c),q in sorted(inventory(g).items())])
            for i,g in enumerate(groups)]
@@ -187,6 +196,7 @@ def run(project,option,record=None,parent=None):
         assembly="review only",static_crossings=0,physical="untested",release="blocked",
         limits=["assembly order and strength need review","live sourcing incomplete"]+
         (["rolling unverified","figure checks are separate"] if project["family"]=="road" else ["loose scenic modules"]))
+    if strategy:report["construction"]=checks
     for name,obj in (("assembly",steps),("report",report)):
         (out/(name+".json")).write_text(json.dumps(obj,indent=2))
     from unified_book import booklet

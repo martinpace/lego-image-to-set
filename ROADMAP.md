@@ -2,6 +2,8 @@
 
 ## Current direction
 
+[Phase 8](PARTS.md) implemented within bounded rectangular assemblies and two explicit glazing and lamp rules. Phase 9 should compare reference-aligned views, silhouettes, visible seams and material tradeoffs across the ranch and coupe directions. Show creative alternatives for selection. Carry forward the unverified sourcing, handling and motion limits.
+
 [Phase 7 integration](UNIFIED.md) now carries two assisted families from one brief through revision comparison, CAD rendering, inventory, supply checks and assembly drafts. Next, prioritize Phase 8 parts and construction intelligence. Replace family-specific substitutions with shared assembly interfaces, compare actual availability and rerun geometry checks for new placements. Then extend concept review, production instructions and unseen-input testing. Earlier directions below are historical.
 
 [Cross-vehicle transfer](COUPE.md) now covers a low two-seat coupe with smaller tires, through-shaft screening and a glazed cabin. Next, refactor the two body families into interchangeable assemblies with explicit hardpoints for wheel decks, glazing, seats and roof. Test substitutions against both references with part/color evidence and matched-view silhouette measurements. Preserve the rolling and physical validation limits.
@@ -21,7 +23,7 @@ The [scene design philosophy](VISION.md) is adopted. Phases 1 through 6 have ass
 | 5. Measure visual fidelity | [Three ranch studies](FIDELITY.md) evaluated across three camera assumptions. Upper profile, landmarks, prop visibility and palette measured. Human recognition and structural changes remain open. |
 | 6. Add vehicles and mechanisms | Northern Faction APC benchmark implemented with three chassis lengths, a seated clearance gauge, paired bearings and swept tire checks. Axle retention and free motion remain physically unverified. |
 | 7. Integrate concept review and engineering | [Two benchmarks implemented](UNIFIED.md). Horse removal and paint substitution propagate through draft outputs. Creative selection pending. |
-| 8. Parts and construction intelligence | Compare compatible assemblies, colors, connector geometry and sourcing evidence across families. |
+| 8. Parts and construction intelligence | [Shared assembly solver and catalog](PARTS.md) implemented on two families. Three control studies screened. Specialized substitutions remain curated. |
 | 9. Concept and fidelity review | Compare creative directions, measured silhouette and fit against references. |
 | 10. Production integration | Verify assembly sequences and ordering evidence from a selected revision. |
 | 11. Test transfer | Use unseen screenshots, photographs and drawings. Record missed and invented subjects, manual corrections, unsupported parts and engineering failures. |
