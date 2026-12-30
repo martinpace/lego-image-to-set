@@ -10,6 +10,8 @@ def booklet(out,assets,steps,report):
     dep=report["dependencies"]
     name="Timber ranch" if dep["family"]=="vignette" else "Coastal coupe"
     name+="  /  "+dep["direction"]["id"].capitalize()
+    production=report.get("provisional",False)
+    if production:name=dep["direction"]["id"]+"  /  Provisional"
     c.setTitle(name+" | Assembly review")
     ink="#173237"
     warm="#b1411d"
@@ -34,18 +36,25 @@ def booklet(out,assets,steps,report):
     c.drawImage(str(out/"hero.png"),30,60,582,404,preserveAspectRatio=True,mask="auto")
     text(641,448,str(report["pieces"])+" pieces",26,ink,"Helvetica-Bold")
     text(641,416,f'{report["variants"]} variants   /   {len(steps)} groups',14)
-    for i,s in enumerate(["Read each group in order.","Cyan outlines mark additions.",
+    intro=["Read each group in order.","Cyan outlines mark additions.",
             "The list gives quantity, LDraw","part number and color code.","",
             "Check hidden connections in CAD.","Use the model and assembly log","to inspect placement coordinates.","",
-            "Stop for fit or access conflicts.","Do not force connections."]):
+            "Stop for fit or access conflicts.","Do not force connections."]
+    if production:
+        intro=["Cyan marks new pieces.","Plan view shows their footprints.","Part and color numbers use LDraw.",
+               "Coordinates use LDraw units.","20 units equal one stud.","",
+               "Hold for mechanical review.",report["warning"],"Do not force any connection.","",
+               "Source  "+dep["source"][:16]]
+    for i,s in enumerate(intro):
         text(641,359-i*22,s,12)
     c.showPage()
     flagged={v["step"] for v in report["access_flags"]}
+    previous=set()
     for step,png in zip(steps,images(assets),strict=True):
         k=step["step"]
         frame(k+1)
         text(30,506,f'Group {k:02}  /  {len(steps)}',28,ink,"Times-Bold")
-        text(442,510,f'+ {step["count"]} pieces',15,warm,"Helvetica-Bold")
+        text(442,510,f'+ {step["count"]} '+("piece" if step["count"]==1 else "pieces"),15,warm,"Helvetica-Bold")
         rect(30,79,585,408,"#ffffff")
         c.drawImage(str(png),30,79,585,408,preserveAspectRatio=True,mask="auto")
         text(640,513,"QTY       PART                 COLOR",11,warm,"Helvetica-Bold")
@@ -61,6 +70,25 @@ def booklet(out,assets,steps,report):
         if "3708.dat" in ids:message="Slide the axle through both bearings. Fit spacers, then add the tire and rim assemblies."
         if "10509p02.dat" in ids:message="Assemble the horse module separately. Check footing and saddle engagement."
         if "7664.dat" in ids:message="Seat occupants before fitting the windscreen. Check the roof clearance."
+        if production:
+            message=step["instruction"]
+            # Orthographic locator from the exported part extents, with the front at the bottom.
+            x,y,u,v=report["extent"]
+            scale=min(218/(u-x),115/(v-y))
+            car=dep["family"]=="road"
+            text(642,209,"PLAN    /    FRONT BELOW",10,ink,"Helvetica-Bold")
+            def footprint(bounds,color):
+                a,b,d,e=bounds
+                left=(a-x if car else u-d)*scale
+                bottom=(b-y if car else v-e)*scale
+                rect(644+left,82+bottom,(d-a)*scale,(e-b)*scale,color)
+            for bounds in sorted(previous):footprint(bounds,"#cbd7d7")
+            for bounds in step["footprints"]:
+                footprint(bounds,"#008fa7")
+                previous.add(tuple(bounds))
+            c.setStrokeColor(HexColor(ink))
+            c.rect(644,82,(u-x)*scale,(v-y)*scale,stroke=1,fill=0)
+            text(640,54,step["label"],10,ink,"Helvetica-Bold")
         text(30,54,message,11,warm)
         c.showPage()
     c.save()

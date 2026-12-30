@@ -60,6 +60,22 @@ public static class MeshReview {
             int m=faces.Length/2;
             left=new Node(faces[..m]);right=new Node(faces[m..]);
         }
+        public bool RotatedCross(Node other,V center,Quaternion rotation){
+            if(left!=null)return left.RotatedCross(other,center,rotation)||right.RotatedCross(other,center,rotation);
+            V Turn(V v)=>center+V.Transform(v-center,rotation);
+            var moved=new Node(Array.ConvertAll(leaf,t=>new Tri(Turn(t.a),Turn(t.b),Turn(t.c))));
+            return moved.CrossAt(other,V.Zero);
+        }
+        public bool CrossAt(Node other,V delta){
+            if(!new Box(box.lo+delta,box.hi+delta).Meets(other.box))return false;
+            if(left!=null)return left.CrossAt(other,delta)||right.CrossAt(other,delta);
+            if(other.left!=null)return other.left.CrossAt(this,-delta)||other.right.CrossAt(this,-delta);
+            foreach(var t in leaf){
+                var moved=new Tri(t.a+delta,t.b+delta,t.c+delta);
+                foreach(var f in other.leaf)if(moved.Cross(f))return true;
+            }
+            return false;
+        }
         public int Hits(Node other,Action<V> record=null){
             if(!box.Meets(other.box))return 0;
             if(left!=null)return left.Hits(other,record)+right.Hits(other,record);
@@ -69,7 +85,8 @@ public static class MeshReview {
             return count;
         }
     }
-    public static void Run(string model,string path,string prefix){
+    public static void Run(string model,string path,string prefix){Run(model,path,prefix,null);}
+    public static void Run(string model,string path,string prefix,string moves){
         var ids=File.ReadLines(model).Where(l=>l.StartsWith("1 ")).Select(l=>l.Split(' ').Last()).ToArray();
         var flat=new Tri(new V(0,0,0),new V(12,0,0),new V(0,12,0));
         if(!flat.Cross(new Tri(new V(3,2,-2),new V(3,2,2),new V(3,14,0))) ||
@@ -126,6 +143,55 @@ public static class MeshReview {
         }
         Finish();
         if(pieces.Count!=ids.Length)throw new Exception("missing piece");
+        if(moves!=null){
+            using var turns=new StreamWriter(prefix+"-turns.csv");
+            turns.WriteLine("rotor,angle,prior");
+            for(int k=0;k<ids.Length;k++){
+                bool axle=ids[k]=="3708.dat";
+                if(!axle && ids[k]!="4489a.dat")continue;
+                var b=pieces[k].box;
+                var center=(b.lo+b.hi)/2;
+                int end=k+(axle?9:1);
+                for(int i=k;i<end;i++){
+                    var zone=pieces[i].box;
+                    V pad=axle?new V(0,10,10):new V(10,0,10);
+                    zone.lo-=pad;zone.hi+=pad;
+                    for(int j=0;j<ids.Length;j++){
+                        if((j>=k&&j<end)||!zone.Meets(pieces[j].box,eps))continue;
+                        for(int deg=15;deg<360;deg+=15){
+                            var q=Quaternion.CreateFromAxisAngle(axle?V.UnitX:V.UnitY,deg*MathF.PI/180);
+                            if(pieces[i].RotatedCross(pieces[j],center,q))turns.WriteLine($"{i},{deg},{j}");
+                        }
+                    }
+                }
+            }
+            using var log=new StreamWriter(prefix+"-paths.csv");
+            log.WriteLine("move,incoming,prior,offset");
+            int number=0;
+            foreach(string line in File.ReadLines(moves)){
+                int[] m=line.Split(',').Select(s=>int.Parse(s)).ToArray();
+                V dir=new V(m[2],m[3],m[4]);
+                if(dir.Length()!=1||m[5]<1||m[1]<1)throw new Exception("bad path");
+                for(int i=m[0];i<m[0]+m[1];i++){
+                    var b=pieces[i].box;
+                    var swept=b;
+                    swept.Add(new Box(b.lo+dir*m[5],b.hi+dir*m[5]));
+                    for(int j=0;j<m[0];j++){
+                        var prior=pieces[j].box;
+                        if(!swept.Meets(prior,eps))continue;
+                        for(int d=1;d<=m[5];d++){
+                            if(!new Box(b.lo+dir*d,b.hi+dir*d).Meets(prior,eps))continue;
+                            if(pieces[i].CrossAt(pieces[j],dir*d)){
+                                log.WriteLine($"{number},{i},{j},{d}");
+                                break;
+                            }
+                        }
+                    }
+                }
+                number++;
+            }
+            return;
+        }
         using var report=new StreamWriter(prefix+"-pairs.csv");
         using var witnesses=new StreamWriter(prefix+"-points.csv");
         witnesses.WriteLine("group_a,group_b,x,y,z");

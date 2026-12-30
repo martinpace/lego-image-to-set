@@ -2,6 +2,8 @@
 
 ## Current direction
 
+[Phase 10](PRODUCTION.md) connects pinned concepts, sequenced CAD, mesh path tests, instruction PDFs and reconciled supply records for two provisional benchmarks. Next, run Phase 11 as an unseen-input end-to-end evaluation. Freeze the comparison criteria before adapting family-specific rules. Record manual interpretation and unsupported construction cases. Include mechanical regression fixtures for bearing and pin contact classification, tire mounting and support verification. Keep both existing drafts on hold until the joint evidence is resolved.
+
 [Phase 9](CREATIVE.md) compares real CAD variants under three camera assumptions per reference. Next, Phase 10 should connect owner-selected concepts to production drafts. Bind each decision to its exact model, resolve coupe axle insertion and ranch module placement, then regenerate sequence, illustrations and reconciled inventories from that revision. Keep unresolved fit, physical validation and live supply visible. Until selection, use clearly marked test fixtures. Continue with an unseen-input end-to-end benchmark after production integration.
 
 [Phase 8](PARTS.md) implemented within bounded rectangular assemblies and two explicit glazing and lamp rules. Phase 9 should compare reference-aligned views, silhouettes, visible seams and material tradeoffs across the ranch and coupe directions. Show creative alternatives for selection. Carry forward the unverified sourcing, handling and motion limits.
