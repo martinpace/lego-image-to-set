@@ -1,0 +1,11 @@
+{
+ "observations":"gathering.json","reference":"australian_family_bbq.jpg",
+ "scale":"minifigure","budget":380,"faces":{"elder":"3626cp88"},
+ "objects":[
+ {"id":"house","kind":"porch","occupant":"host"},
+ {"id":"grill","kind":"barbecue","x":[6,7,8,9],"z":[14,16,18,20],"operator":"cook","side":1},
+ {"id":"table","kind":"dining","x":[24,26,28,30],"z":[18,20,21,22,24],"meal":true,"diners":["gold","red","hat","elder","guest","pink"]},
+ {"id":"runner","kind":"person","x":[36,38,40],"z":[14,16,18],"face":"right"},
+ {"id":"chaser","kind":"person","x":[39,41,42],"z":[17,19,21],"face":"right"}],
+ "relations":[["grill","left","table"],["house","behind","table"],["runner","right","table"],["chaser","right","table"],["runner","behind","chaser"]]
+}

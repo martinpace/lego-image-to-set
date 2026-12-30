@@ -1,0 +1,10 @@
+{
+ "scale":"minifigure","budget":430,
+ "cast":{"reader":["adult",1,15,40233,70],"visitor":["adult",0,14,4530,19],"friend":["adult",28,1,40233,0],"child":["child",1,4,40233,70]},
+ "objects":[
+ {"id":"lodge","kind":"porch"},
+ {"id":"picnic","kind":"dining","x":[10],"z":[21],"meal":true,"diners":["visitor","reader"]},
+ {"id":"workbench","kind":"dining","x":[34],"z":[18],"meal":false,"diners":["friend"]},
+ {"id":"child","kind":"person","x":[22],"z":[20],"face":"left"}],
+ "relations":[["picnic","left","child"],["child","left","workbench"]]
+}

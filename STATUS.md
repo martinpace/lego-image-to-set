@@ -2,6 +2,8 @@
 
 ## Current position
 
+[Phase 12](COMPOSITION.md) produced the 375-piece backyard and a 325-piece synthetic courtyard from two JSON composition briefs using the same compiler. The original Phase 11 model still regenerates exactly. Unseen-photo transfer, figure fit, physical stability and full supply coverage remain open. No changes to approval boundaries.
+
 [Phase 11](GENERALIZATION.md) demonstrated partial transfer. The original compiler rejected the new family. Assisted annotations and new recipes produced two CAD layouts and a 375-piece provisional draft with 53 groups. Open build/gathering/index.html. Eight hair interfaces, loose figures and fruit, incomplete supply evidence and physical validation remain open. No approval changes. Earlier entries are historical.
 
 [Phase 10](PRODUCTION.md) produced two provisional engineering drafts from unchanged Phase 9 placements. Open build/production/index.html or phase10.zip. Slipstream has 38 groups and Lamplight has 135. Legacy top-down access warnings for running gear have sampled side-entry alternatives. Rotation crossings at the shaft bearings and wagon wheel pin remain on hold, as does hub insertion. Supplies have partial snapshot pricing only. Neither source is creatively accepted or physically verified. No changes to approval boundaries. Earlier entries are historical.

@@ -41,19 +41,19 @@ class Layout:
         if not seated:
             z=round(z)
             self.group("ground","Place a smooth stand for the loose display figure.")
-            self.add("3068b",70 if name=="host" else 2,x,z,h+8)
+            self.add("3068b",70 if h==16 else 2,x,z,h+8)
             h+=8
         origin=h+(20.75 if seated else 24 if short else 40)
         self.group(name,"Seat "+name+" facing the table." if seated else "Stand "+name+" loose on the smooth tile.")
         self.add("73200b-f2" if seated else "41879b" if short else "73200b",legs,x,z,origin,r)
         self.add("76382p00",shirt,x,z,origin+32,r)
-        self.add("3626cp88" if name=="elder" else "3626cp01",14,x,z,origin+56,r)
+        self.add(item.get("head","3626cp88" if name=="elder" else "3626cp01"),14,x,z,origin+56,r)
         self.add(hair,c,x,z,origin+56,r)
         self.anchors[name]=(x,z,origin+44)
     def data(self):
         return ("0 Vignette Gathering\n"+"0 STEP\n".join("\n".join(g)+"\n" for _,g in self.groups)).encode()
 
-def facade(m):
+def ground(m):
     a=m.add
     m.group("ground","Align six lawn plates in two rows. Keep the front edge toward you.")
     for z in (8,24):
@@ -65,6 +65,9 @@ def facade(m):
         for z in (10.5,22.5,27.5):
             a("3062b",70,x,z,32)
             a(30176,2,x,z,56)
+
+def porch(m):
+    a=m.add
     m.group("house","Bridge lawn seams with the timber deck.")
     for x in range(9,40,10):a(3033,70,x,4,16)
     for level in range(7):
@@ -80,7 +83,9 @@ def facade(m):
                 for dx in (-1,1):a(3065,47,x+dx,1.5,h)
             else:a(3008, sand,x,1.5,h)
         for x in (5,13,19,29,37,43):a(3003,15,x,6,h)
-    m.person("host",16,4.5,16)
+
+def canopy(m):
+    a=m.add
     m.group("house","Rest the canopy on the rear wall and porch posts.")
     for x in (8,16,24,32,40):a(3036,72,x,4,192)
     m.group("house","Join canopy panels with contrasting front and rear beams.")
@@ -109,13 +114,16 @@ def facade(m):
 
 sand=379
 
-def dining(m,t,z):
+def table(m,t,z):
     a=m.add
     m.group("table","Set four leg stacks. Bridge them with the long tabletop.")
     for h in (32,56):
         for x in (t-1,t+1):
             for dz in (-4,4):a(3003,70,x,z+dz,h)
     a(3029,70,t,z,64,RIGHT)
+
+def meal(m,t,z):
+    a=m.add
     m.group("food","Build small sandwiches, fruit and drinks on the table.")
     for d in (-4,0,4):
         a('3068b',15,t+1,z+d,72)
@@ -123,30 +131,43 @@ def dining(m,t,z):
         for n,c in enumerate((19,2,4,19)):a("3023b",c,t-1,z+d-.5,72+8*n)
         a(3899,15,t-1.5,z+d+1.5,88)
     m.anchors.update(table=(t,z,64),food=(t,z,96),chairs=(t,z,40))
+
+def seat(m,x,z,sign,name):
+    a=m.add
+    m.group("chairs","Build a seat and stack three bricks along the outside edge for the backrest.")
+    a(3003,28,x,z,32)
+    a("3068b",70,x,z,40)
+    for h in (32,56,80):a(3004,70,x+sign*1.5,z,h,RIGHT)
+    m.person(name,x,z,40,RIGHT if sign<0 else LEFT,True)
+
+def dining(m,t,z):
+    table(m,t,z)
+    meal(m,t,z)
     for sign,names in [(-1,["gold","red","hat"]),(1,["elder","guest","pink"])]:
         for d,name in zip((-5,0,5),names):
-            x=t+4*sign
-            m.group("chairs","Build a seat and stack three bricks along the outside edge for the backrest.")
-            a(3003,28,x,z+d,32)
-            a('3068b',70,x,z+d,40)
-            for h in (32,56,80):a(3004,70,x+sign*1.5,z+d,h,RIGHT)
-            m.person(name,x,z+d,40,RIGHT if sign<0 else LEFT,True)
+            seat(m,t+4*sign,z+d,sign,name)
+
+def grill(m,x,z):
+    m.group("grill","Make the dark cabinet, side shelves and raised lid.")
+    a=m.add
+    for h in (32,56):
+        for dz in (-1,1):a(2456,0,x,z+dz,h)
+    a(3034,71,x,z-1,64)
+    a(3034,71,x,z+1,64)
+    for h in (88,112):a(3009,0,x,z-1.5,h)
+    for i in (-2,0,2):a("3069b",72,x+i,z-.5,72)
+    for i in (-2,0,2):a("3069b",70,x+i,z+.5,72)
+    for i in (-2.5,-.5,1.5):a(98138,71,x+i,z+1.5,72)
+    m.anchors["grill"]=(x,z,60)
 
 def layout(scene,params):
     t,z,x,k=params
     m=Layout(scene)
-    facade(m)
-    m.group("grill","Make the dark cabinet, side shelves and raised lid.")
-    a=m.add
-    for h in (32,56):
-        for dz in (-1,1):a(2456,0,x,16+dz,h)
-    a(3034,71,x,15,64)
-    a(3034,71,x,17,64)
-    for h in (88,112):a(3009,0,x,14.5,h)
-    for i in (-2,0,2):a("3069b",72,x+i,15.5,72)
-    for i in (-2,0,2):a("3069b",70,x+i,16.5,72)
-    for i in (-2.5,-.5,1.5):a(98138,71,x+i,17.5,72)
-    m.anchors["grill"]=(x,16,60)
+    ground(m)
+    porch(m)
+    m.person("host",16,4.5,16)
+    canopy(m)
+    grill(m,x,16)
     m.person("cook",x+6,17.5,8,LEFT)
     dining(m,t,z)
     m.person("runner",k,14.5,8,RIGHT)
@@ -207,12 +228,12 @@ def relations(m):
            if tag=="chairs" and l.endswith("3068b.dat") for x,_,y in [map(float,l.split()[2:5])]]
     return dict(grill_left=a["grill"][0]<t,house_behind=a["house"][1]<z,
                 children_right=all(a[n][0]>t+5 for n in ("runner","chaser")),
-                cook_near=abs(a["cook"][0]-a["grill"][0])<=6 and abs(a["cook"][1]-16)<=3,
+                cook_near=abs(a["cook"][0]-a["grill"][0])<=6 and abs(a["cook"][1]-a["grill"][1])<=3,
                 deck=4<a["host"][0]<44 and 1<a["host"][1]<7,
                 seated=len(seats)==len(diners)==6 and sorted(seats)==sorted(a[n][:2] for n in diners),
                 food=a["food"][:2]==(t,z) and a["food"][2]>64)
 
-def audit(m):
+def audit(m,OUT=OUT):
     from production import motions
     from unified import access
     p,h=probe(m)
@@ -221,7 +242,7 @@ def audit(m):
     data=m.data()
     paths,n=motions(data,b)
     (OUT/"sweep.csv").write_text("".join(",".join(map(str,r))+"\n" for r in paths))
-    subprocess.run(["pwsh","-NoProfile","-File","gathering_paths.ps1","-Key",digest(data)],check=True)
+    subprocess.run(["pwsh","-NoProfile","-File","gathering_paths.ps1","-Key",digest(data),"-Folder",OUT.name],check=True)
     hits=read(OUT/"sweep-paths.csv")
     import numpy as np
     boxes=np.array([[float(r[c+str(i)]) for i in range(2) for c in "xyz"] for r in b])
@@ -253,21 +274,8 @@ def publish():
     data=m.data()
     folder=render(data)
     b,checks=audit(m)
-    for f in ("model.ldr","hero.png","parts.csv"):shutil.copyfile(folder/f,OUT/f)
-    inv=inventory(placements(data))
-    supply=supply_report(inv,OUT/"supply.csv",evidence())
-    require(Counter({(r["ldraw"],int(r["color"])):int(r["quantity"]) for r in read(OUT/"supply.csv")})==inv,"supply drift")
-    steps=[]
-    i=0
-    counted=Counter()
-    for k,((msg,g),rows) in enumerate(zip(m.groups,stages(data),strict=True),1):
-        require(g==rows,"step drift")
-        parts=[dict(file=f,color=c,qty=n) for (f,c),n in sorted(inventory(g).items())]
-        counted.update(inventory(g))
-        steps.append(dict(step=k,label=m.tags[i].capitalize(),count=len(g),parts=parts,instruction=msg,
-                    placements=g,footprints=b[i:i+len(g),[0,1,3,4]].tolist()))
-        i+=len(g)
-    require(counted==inv and i==len(b)==len(m.tags),"inventory drift")
+    inv,supply,steps=sequence(m,folder,b,OUT)
+    i=len(m.tags)
     deps=dict(model=digest(data),source=m.scene["image_sha256"],family="gathering",direction=dict(id="Backyard"),
               brief=digest(Path("gathering.json").read_bytes()),frames=digest((folder/"artifacts.json").read_bytes()))
     report=dict(dependencies=deps,revision=key(deps),provisional=True,release=False,
@@ -297,3 +305,24 @@ def publish():
     with ZipFile(OUT/"phase11.zip","w",ZIP_DEFLATED) as z:
         for f in files+["manifest.json"]:z.write(OUT/f,f)
     return report
+
+def sequence(m,folder,b,OUT):
+    import shutil
+    from parts_engine import supply_report,evidence
+    data=m.data()
+    for f in ("model.ldr","hero.png","parts.csv"):shutil.copyfile(folder/f,OUT/f)
+    inv=inventory(placements(data))
+    supply=supply_report(inv,OUT/"supply.csv",evidence())
+    require(Counter({(r["ldraw"],int(r["color"])):int(r["quantity"]) for r in read(OUT/"supply.csv")})==inv,"supply drift")
+    steps=[]
+    i=0
+    counted=Counter()
+    for k,((msg,g),rows) in enumerate(zip(m.groups,stages(data),strict=True),1):
+        require(g==rows,"step drift")
+        parts=[dict(file=f,color=c,qty=n) for (f,c),n in sorted(inventory(g).items())]
+        counted.update(inventory(g))
+        steps.append(dict(step=k,label=m.tags[i].capitalize(),count=len(g),parts=parts,instruction=msg,
+                    placements=g,footprints=b[i:i+len(g),[0,1,3,4]].tolist()))
+        i+=len(g)
+    require(counted==inv and i==len(b)==len(m.tags),"inventory drift")
+    return inv,supply,steps

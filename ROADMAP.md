@@ -2,6 +2,8 @@
 
 ## Current direction
 
+[Phase 12](COMPOSITION.md) implements a bounded composition compiler for minifigure gatherings. Next, freeze the compiler for Phase 13 and test an independently annotated new photograph. Report unsupported subjects and changes needed before broadening the recipe library. Preserve the Phase 11 hash check, Phase 12 comparison and all mechanical and procurement holds.
+
 [Phase 11](GENERALIZATION.md) exposed the family boundary at the unified validator. Prioritize Phase 12 compositional generation. Replace hardcoded scene layouts with reusable object recipes, explicit seating and support interfaces, and constraints for proximity, orientation and scale. Use the backyard as a regression case. Require a second unseen gathering to compile from an annotated brief without new Python before claiming transfer. Carry forward all fit, supply and approval holds.
 
 [Phase 10](PRODUCTION.md) connects pinned concepts, sequenced CAD, mesh path tests, instruction PDFs and reconciled supply records for two provisional benchmarks. Next, run Phase 11 as an unseen-input end-to-end evaluation. Freeze the comparison criteria before adapting family-specific rules. Record manual interpretation and unsupported construction cases. Include mechanical regression fixtures for bearing and pin contact classification, tire mounting and support verification. Keep both existing drafts on hold until the joint evidence is resolved.

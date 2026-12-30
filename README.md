@@ -1,5 +1,7 @@
 # lego-image-to-set
 
+[Phase 12 composition guide](COMPOSITION.md) · [Backyard draft](build/composition/24be1b742c78bc82/draft.zip) · [Synthetic courtyard](build/composition/6524bb0d4217bec5/draft.zip)
+
 [Phase 11 mixed-scene benchmark](GENERALIZATION.md) · [Backyard comparison](build/gathering/index.html) · [Provisional PDF and CAD package](build/gathering/phase11.zip)
 
 [Phase 10 assembly review](build/production/index.html) · [Provisional CAD and PDF package](build/production/phase10.zip) · [Validation method](PRODUCTION.md)
