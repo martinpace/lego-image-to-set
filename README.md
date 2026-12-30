@@ -19,6 +19,8 @@ Run `./inspect_tower.ps1` after generation on the approved LeoCAD installation t
 
 ## Project guide
 
+- [Vehicle recognition and construction](VEHICLE.md) covers the Northern Faction APC, wheelbase search and mechanical checks.
+
 - [Specialized connector and motion studies](MECHANICS.md) cover the revised ranch horse, wagon wheel, hinges, axles and clips.
 
 - [Closed-loop visual refinement](REFINEMENT.md) documents the compact ranch revisions and remaining fit questions.

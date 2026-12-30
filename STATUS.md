@@ -2,6 +2,10 @@
 
 ## Current position
 
+[First vehicle study](VEHICLE.md) implemented. Open build/vehicle/b588380abcb8d304/review.html and the separate private reference.html. The 18-stud wheelbase leads the annotated APC benchmark. 571 pieces, 48 variants, stationary mesh clear, 127 tests passed. The paired axle fixture retains contact flags at 14 of 18 angles. Continue with vehicle silhouette and retention review. No supply or physical proof. Approval boundaries unchanged.
+
+## Connector benchmark
+
 [Specialized connectors](MECHANICS.md) implemented. See build/mechanics/485d054a15353674/review.html and study.zip. The 1,423-piece revision removes both original interface flags in its static pose. LeoCAD reconciled 58 variants. 170 diagnostic samples, 123 tests passed. Rotary contact flags remain open. No physical, live supply or approval changes.
 
 ## Refinement benchmark

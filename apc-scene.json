@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "image_sha256": "89387b63a9480dfce373e799cca6e0e8d44d1ea7831c0b08a17e0960f45876f2",
+  "frame": [
+    1024,
+    768
+  ],
+  "basis": [
+    177,
+    429,
+    16
+  ],
+  "scopes": [
+    "Vehicle"
+  ],
+  "review": "Northern Faction APC, Empires Mod. Two near-side wheels establish the stations. Mirroring to four wheels, hidden rear, chassis and cabin are inferred. The road, structures, shadow and markings are scenery. No clear occupant.",
+  "subjects": [
+    {
+      "id": "apc",
+      "kind": "vehicle",
+      "box": [
+        175,
+        158,
+        772,
+        575
+      ],
+      "evidence": "Low rust-brown hull, raked front at lower left, dark armor and bright fender trim.",
+      "strategy": "Fit a stepped hull to a paired two-axle chassis.",
+      "importance": 5,
+      "confidence": "high",
+      "relation": "",
+      "first": 0,
+      "plan": [
+        0,
+        0,
+        16,
+        26
+      ],
+      "pieces": null
+    },
+    {
+      "id": "front",
+      "kind": "wheel",
+      "box": [
+        409,
+        394,
+        568,
+        574
+      ],
+      "evidence": "Large dark off-road tire below front fender.",
+      "strategy": "Infer opposite wheel on same axle.",
+      "importance": 4,
+      "confidence": "high",
+      "relation": "on apc",
+      "first": 0,
+      "plan": null,
+      "pieces": null
+    },
+    {
+      "id": "rear",
+      "kind": "wheel",
+      "box": [
+        679,
+        285,
+        766,
+        426
+      ],
+      "evidence": "Smaller apparent rear wheel in perspective.",
+      "strategy": "Assume identical tire size.",
+      "importance": 4,
+      "confidence": "high",
+      "relation": "on apc",
+      "first": 0,
+      "plan": null,
+      "pieces": null
+    },
+    {
+      "id": "nose",
+      "kind": "glacis",
+      "box": [
+        180,
+        311,
+        443,
+        510
+      ],
+      "evidence": "Sloped nose, central grille, bumper and two groups of green lamps.",
+      "strategy": "Use repeated slope courses and forward-facing round lights.",
+      "importance": 4,
+      "confidence": "high",
+      "relation": "on apc",
+      "first": 0,
+      "plan": null,
+      "pieces": null
+    },
+    {
+      "id": "visor",
+      "kind": "vision slit",
+      "box": [
+        341,
+        247,
+        420,
+        290
+      ],
+      "evidence": "Narrow black slot above nose.",
+      "strategy": "Recess dark strip between gray cheeks.",
+      "importance": 4,
+      "confidence": "high",
+      "relation": "on apc",
+      "first": 0,
+      "plan": null,
+      "pieces": null
+    },
+    {
+      "id": "station",
+      "kind": "roof station",
+      "box": [
+        463,
+        158,
+        596,
+        229
+      ],
+      "evidence": "Round raised rim and short central projection.",
+      "strategy": "Static round hatch and sight detail.",
+      "importance": 4,
+      "confidence": "high",
+      "relation": "on apc",
+      "first": 0,
+      "plan": null,
+      "pieces": null
+    },
+    {
+      "id": "storage",
+      "kind": "side equipment",
+      "box": [
+        569,
+        285,
+        683,
+        414
+      ],
+      "evidence": "Side boxes between axles.",
+      "strategy": "Recessed ribbed panels.",
+      "importance": 4,
+      "confidence": "medium",
+      "relation": "on apc",
+      "first": 0,
+      "plan": null,
+      "pieces": null
+    },
+    {
+      "id": "tubes",
+      "kind": "rear detail",
+      "box": [
+        658,
+        201,
+        767,
+        281
+      ],
+      "evidence": "Two parallel dark cylinders, purpose uncertain.",
+      "strategy": "Pair of longitudinal rounded strips.",
+      "importance": 4,
+      "confidence": "medium",
+      "relation": "on apc",
+      "first": 0,
+      "plan": null,
+      "pieces": null
+    },
+    {
+      "id": "road",
+      "kind": "environment",
+      "box": [
+        13,
+        579,
+        999,
+        762
+      ],
+      "evidence": "Painted road surface.",
+      "strategy": "Exclude from model.",
+      "importance": 4,
+      "confidence": "high",
+      "relation": "below apc",
+      "first": null,
+      "plan": null,
+      "pieces": null
+    }
+  ]
+}

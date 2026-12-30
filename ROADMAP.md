@@ -2,7 +2,7 @@
 
 ## Current direction
 
-The [scene design philosophy](VISION.md) is adopted. Phases 1 through 5 have assisted benchmarks. [Closed-loop refinement](REFINEMENT.md) improved all three camera scores. [Connector studies](MECHANICS.md) cleared the stationary horse flags and tested joint motion. Phase 6 still needs a vehicle benchmark with retained axles, paired bearings, rolling clearance and occupant fit. Keep rotary contact flags explicit.
+The [scene design philosophy](VISION.md) is adopted. Phases 1 through 6 have assisted benchmarks. [Closed-loop refinement](REFINEMENT.md) improved the ranch scores. [Connector studies](MECHANICS.md) led to the [APC study](VEHICLE.md). Extend matched-view review to vehicles and resolve axle contact uncertainty before making rolling claims.
 
 | Phase | Evidence needed to move forward |
 | --- | --- |
@@ -11,7 +11,7 @@ The [scene design philosophy](VISION.md) is adopted. Phases 1 through 5 have ass
 | 3. Build props and surroundings | [Ranch vignette](ASSEMBLY.md) implemented with removable terrain plates, repeated props, nominal attachment and approach checks. Detailed mechanical fit remains open. |
 | 4. Coordinate scale and resources | [48 ranch alternatives](RESOURCES.md) compared across scales, depths and detail allocations. Incomplete cost evidence blocks dollar selection. |
 | 5. Measure visual fidelity | [Three ranch studies](FIDELITY.md) evaluated across three camera assumptions. Upper profile, landmarks, prop visibility and palette measured. Human recognition and structural changes remain open. |
-| 6. Add vehicles and mechanisms | Use a vehicle-led scene to test wheel alignment, occupant fit, movement clearance and static display alternatives. |
+| 6. Add vehicles and mechanisms | Northern Faction APC benchmark implemented with three chassis lengths, a seated clearance gauge, paired bearings and swept tire checks. Axle retention and free motion remain physically unverified. |
 | 7. Integrate concept review and engineering | Carry a selected concept through revision, assembly checks, renders, sourcing and illustrated instructions. Demonstrate that a changed subject updates all affected outputs. |
 | 8. Test transfer | Use unseen screenshots, photographs and drawings, including a scene without buildings. Record missed and invented subjects, manual corrections, unsupported parts and engineering failures. |
 
