@@ -2,6 +2,12 @@
 
 ## Current direction
 
+[Cross-vehicle transfer](COUPE.md) now covers a low two-seat coupe with smaller tires, through-shaft screening and a glazed cabin. Next, refactor the two body families into interchangeable assemblies with explicit hardpoints for wheel decks, glazing, seats and roof. Test substitutions against both references with part/color evidence and matched-view silhouette measurements. Preserve the rolling and physical validation limits.
+
+[Wheel systems](WHEELS.md) now compare independent and shared shafts on the APC. Next, test transfer on a shorter vehicle with a different rim and tire family. Generalize the cabin opening and bearing-to-hub spacing before expanding to steering. Retain explicit supply gaps and separate static checks from rolling evidence.
+
+[APC V2](APC_V2.md) adds a four-stud lift-off roof, seated fit probes, matched revision views and bearing facet analysis. Next, evaluate a second wheel mounting system against these same checks, then test transfer to a differently proportioned vehicle. Keep rolling claims open until independently supported.
+
 The [scene design philosophy](VISION.md) is adopted. Phases 1 through 6 have assisted benchmarks. [Closed-loop refinement](REFINEMENT.md) improved the ranch scores. [Connector studies](MECHANICS.md) led to the [APC study](VEHICLE.md). Extend matched-view review to vehicles and resolve axle contact uncertainty before making rolling claims.
 
 | Phase | Evidence needed to move forward |

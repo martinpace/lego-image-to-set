@@ -14,7 +14,7 @@ def verify(out):
     for f in ("hero.png","rear.png","side.png","cabin.png","model.obj","model.ldr","mesh-bounds.csv",
               "mesh-points.csv","mesh-pairs.csv","parts.csv"):
         require(digest((out/f).read_bytes())==hashes[f].lower(),"changed "+f)
-    for row in doc["choices"]:
+    for row in (doc["choices"] if doc.get("revision")!=4 else []):
         require(digest((out/f"carrier-{row['length']}.ldr").read_bytes())==row["sha256"],"candidate drift")
     best=doc["choices"][0]
     require(best["sha256"]==hashes["model.ldr"].lower(),"wrong CAD revision")
@@ -26,6 +26,12 @@ def verify(out):
             "inventory mismatch")
     require(parts.total()==best["pieces"]==len(read(out/"mesh-bounds.csv")),"part count")
     require(not any(int(r["crossings"]) for r in read(out/"mesh-pairs.csv")),"static crossing")
+    if doc.get("revision")==4:
+        from coupe_review import review
+        return review(out,doc,hashes,parts)
+    if doc.get("revision")==3:
+        from wheel_review import review
+        return review(out,doc,hashes,parts)
     probes=out.parent/"probes"
     data=read(probes/"mesh-pairs.csv")
     pairs={(int(r["group_a"]),int(r["group_b"])):int(r["crossings"]) for r in data}
@@ -43,6 +49,10 @@ def verify(out):
     report=dict(model=best["sha256"],static_crossings=0,cad_pieces=cad.total(),variants=len(cad),
                 rotation_crossings=angles,flagged_angles=len(flags),wheel_pair_crossings=rims,
                 rotation="unresolved at bearing surfaces",physical="untested",pricing=None)
+    if doc.get("revision")==2:
+        from review_v2 import publish
+        publish(out,doc,hashes,report,read(probes/"mesh-points.csv"))
+        return
     (out/"audit.json").write_text(json.dumps(report,indent=2))
     page="""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Northern Faction • APC study</title>

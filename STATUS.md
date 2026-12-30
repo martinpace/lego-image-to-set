@@ -2,6 +2,18 @@
 
 ## Current position
 
+[Coastal coupe](COUPE.md) completed as the first photographic road-car benchmark. Open build/vehicle/50c086181405474c/review.html or coupe.zip. 371 parts, 43 variants, 138 tests passed. Empty vehicle and both occupants against the vehicle clear static checks. Internal figure contacts, free rolling, physical strength and supply remain unresolved. Approval boundaries unchanged.
+
+## APC wheel systems
+
+[Wheel systems](WHEELS.md) implemented. Open build/vehicle/systems/review.html. Both the 490-piece independent and 480-piece through-axle APC passed CAD inventory and static checks. Running clearance, physical handling and full pricing remain open. Approval boundaries unchanged.
+
+## Service roof
+
+[APC V2](APC_V2.md) in build/vehicle/c35ebf5a034d0ec2/review.html. 626 pieces, 53 variants, 131 tests passed. Two connected modules, actual seat, external hub stops, clear static vehicle and figure-to-seat checks. Internal figure contacts and free rotation remain unresolved. No procurement or physical verification. Approval boundaries unchanged.
+
+## First carrier
+
 [First vehicle study](VEHICLE.md) implemented. Open build/vehicle/b588380abcb8d304/review.html and the separate private reference.html. The 18-stud wheelbase leads the annotated APC benchmark. 571 pieces, 48 variants, stationary mesh clear, 127 tests passed. The paired axle fixture retains contact flags at 14 of 18 angles. Continue with vehicle silhouette and retention review. No supply or physical proof. Approval boundaries unchanged.
 
 ## Connector benchmark

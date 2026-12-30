@@ -1,0 +1,16 @@
+{
+ "image_sha256":"1037497ceea9e607421c7ec4d9ba4687ec47ee1a56167c10c5a70fafa801957a",
+ "frame":[600,973],
+ "subjects":{
+  "front":{"kind":"wheel","box":[329,419,408,541],"first":0},
+  "rear":{"kind":"wheel","box":[518,345,567,443],"first":0},
+  "body":{"kind":"coupe","box":[62,279,569,550],"first":0},
+  "canopy":{"kind":"glazing","box":[173,280,471,387],"first":0},
+  "intake":{"kind":"side inlet","box":[487,329,526,390],"first":0},
+  "lamp":{"kind":"swept lamps","box":[252,413,340,468],"first":0}
+ },
+ "paint_samples":[[157,425],[430,431],[462,420],[310,488],[527,330]],
+ "projection":0.54,
+ "wheelbases":[14,16,18],
+ "overhang":7
+}

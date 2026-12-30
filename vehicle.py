@@ -14,7 +14,10 @@ STOCK={"3001":(4,2,3),"3003":(2,2,3),"3004":(2,1,3),"3007":(8,2,3),
  "3023b":(2,1,1),"3795":(6,2,1),"3710":(4,1,1),"3039":(2,2,3),
  "3298":(2,3,3),"3069b":(2,1,1),"2431":(4,1,1),"4162":(8,1,1),
  "3068b":(2,2,1),"2412b":(2,1,1),"6222":(4,4,3),"60474":(4,4,1)}
-TILES={"3069b","2431","4162","3068b","2412b"}
+STOCK.update({"11477":(1,2,2),"3024":(1,1,1),"3070b":(1,1,1)})
+STOCK.update({"50950":(1,3,3),"15068":(2,2,2),"93273":(1,4,2),"3622":(3,1,3),
+              "41539":(8,8,1),"4079":(2,2,1)})
+TILES={"3069b","2431","4162","3068b","2412b","11477","3070b"}
 
 
 def wheel_fit(image,box):
@@ -41,7 +44,7 @@ def wheel_fit(image,box):
     return best
 
 
-def recognize(scene,diameter=8,image=None):
+def recognize(scene,diameter=8,image=None,*,wheelbases=(14,16,18),overhang=5,projection=.8):
     require(scene["frame"] and scene["subjects"],"empty evidence")
     wheels=sorted((v["box"] for v in scene["subjects"].values() if v["kind"]=="wheel"),key=lambda b:b[3],reverse=True)
     require(len(wheels)==2,"two near-side wheel regions required")
@@ -55,7 +58,8 @@ def recognize(scene,diameter=8,image=None):
         ratio=hypot(dx,dy)/((d-b+h-f)/2)
     require(1<ratio<3 and dx!=0,"ambiguous wheel stations")
     # Oblique view foreshortens the wheelbase. Try a bounded set of even lengths.
-    choices=[dict(length=n,wheelbase=n-10,error=abs((n-10)/diameter-ratio*1.25)) for n in (24,26,28)]
+    require(0<projection<=1 and diameter>0 and wheelbases and overhang>=0,"scale assumptions")
+    choices=[dict(length=wb+2*overhang,wheelbase=wb,error=abs(wb/diameter-ratio/projection)) for wb in wheelbases]
     return dict(visible=2,inferred=2,wheel_fits=fits,screen_ratio=ratio,front="left" if dx>0 else "right",
                 choices=sorted(choices,key=lambda x:x["error"]),
                 features=sorted(v["kind"] for v in scene["subjects"].values() if v["first"]==0))
@@ -70,6 +74,7 @@ class Hull:
         self.parts=[]
         self.support=[]
         self.bearings=[]
+        self.calls=[]
 
     def add(self,p,c,x,z,y,t=0):
         w,d,h=STOCK[p]
@@ -91,11 +96,15 @@ class Hull:
             require(t in (0,2),"slope orientation")
             delta=10*(d-1)
             studs={(i,j) for i,j in points if j==(z if t else z+d-1)}
-        if p in TILES:studs=set()
+        if p in TILES or p in ("50950","93273","15068","4079"):studs=set()
         for i,j in studs:self.studs[i,j,y+h]=index
         pose=Pose(p+".dat",c,(20*x+10*w,-8*(y+h),20*z+10*d+(delta if not t else -delta)),
                   tuple(rotation((0,1,0),90*t).flat))
+        self.calls.append((p,c,x,z,y,t))
         self.parts.append(pose)
+        if p in ("11477","93273","15068"):
+            pose=pose.move((0,16,0))
+            self.parts[-1]=pose
         self.layers[y].append(pose)
         if p=="3700":self.bearings.append(pose)
         return pose
@@ -134,7 +143,7 @@ def running_gear(hull,stations):
     return parts,axes
 
 
-def vehicle(length,features):
+def vehicle(length,features,service=False):
     require(length in (24,26,28),"unsupported chassis")
     hull=Hull()
     add=hull.add
@@ -155,15 +164,26 @@ def vehicle(length,features):
     for x in (-6,4):
         add("3298",D,x,-4,4)
         add("3004",D,x,-1,4)
-        add("3298",D,x,-2,7)
-        add("3039",D,x,-1,10)
-        add("3023b",D,x,0,13)
+        if service:
+            add("3039",D,x,-2,7)
+
+        else:add("3298",D,x,-2,7)
+        if service:
+            add("11211",D,x,-1,10)
+
+            add("3069b",D,x,-1,13)
+        else:add("3039",D,x,-1,10)
+        if not service:add("3023b",D,x,0,13)
     for x in (-4,-2,0,2):
         add("3039",D if x in (-4,2) else R,x,-2,4)
         add("2412b",B,x,-1,7)
     for x in (-8,6):add("3039",D,x,-4,4)
     for x in (-4,0):add("3020",D,x,-4,4)
-    for x in (-4,-2,0,2):add("3068b",B if x in (-2,0) else D,x,-4,5)
+    for x in (-4,-2,0,2):
+        if service and x in (-2,0):
+            add("3039",B,x,-4,5)
+            add("3069b",D,x,-3,8)
+        else:add("3068b",B if x in (-2,0) else D,x,-4,5)
     # Cross-lap the lower seams and tie in the side lockers.
     for x in (-4,-2,0,2):
         for z in (0,length-8):add("3034",D,x,z,4,1)
@@ -176,7 +196,7 @@ def vehicle(length,features):
         y=5+3*i
         for x in (-2,0):add("3298",R if i!=1 else D,x,2*i,y)
         for x in (-4,2):
-            add("11211" if i==1 else "2877",D,x,0,y)
+            add("11211" if i==1 and not service else "2877",D,x,0,y)
             for z in range(1,2*i+3,2):add("3003",D,x,z,y)
         for z in range(2*i+3,length-1,2):
             for x in (-4,2):add("3003",R if i==2 else D,x,z,y)
@@ -185,15 +205,29 @@ def vehicle(length,features):
         for x in (-7,4):
             for z in range(10,length-10,2):
                 add("3003",R if i==2 else D,x+(1 if x<0 else 0),z,y)
-                add("2877" if i==1 else "3004",G if i==1 else D,x if x<0 else 6,z,y,1 if x<0 else 3)
+                face="11211" if service else "2877"
+                add(face if i==1 else "3004",D if service or i!=1 else G,x if x<0 else 6,z,y,1 if x<0 else 3)
     # Shoulder decks above the swept tire volumes.
     for z in range(0,length,2):
-        for x in (-8,2):add("3795",D,x,z,14)
+        if service and z==0:
+            for x in (-6,2):add("3020",D,x,z,14)
+        else:
+            for x in (-8,2):add("3795",D,x,z,14)
         if 6<=z<10 or z>=length-6:add("3020",R,-2,z,14)
     # Upper envelope. Bridge the chassis from above the wheel stations.
     for x in (-8,6):
         for z in range(0,length,2):
+            if service and z==0:continue
+            if service and z in (2,8,length-10,length-2):
+                for u in (x,x+1):add("11477",D,u,z,15,2 if z in (8,length-2) else 0)
+                continue
+            if service and 10<=z<length-10:
+                add("2412b",B,x,z,15)
+                add("3069b",D,x,z+1,15)
+                continue
             add("3022",G,x,z,15)
+            if service:add("3068b",D,x,z,16)
+        if service:continue
         for u in (x,x+1):
             for z in range(0,length,8):
                 add({8:"4162",4:"2431",2:"3069b"}[min(length-z,8)],D if u==x else G,u,z,16,1)
@@ -209,7 +243,7 @@ def vehicle(length,features):
         for z in range(4,length-2,2):add("3003",R if z<length-8 else D,x,z,15)
         add("3039",D,x,length-2,15,2)
     for x in (-2,0):
-        add("3039",D,x,6,15)
+        add("3298" if service else "3039",D,x,4 if service else 6,15)
         add("3003",D,x,8,15)
         for z in range(length-6,length-2,2):add("3003",D,x,z,15)
         add("3039",D,x,length-2,15,2)
@@ -224,10 +258,14 @@ def vehicle(length,features):
     for x in (-4,2):
         add("3298",D,x,4,18)
         add("3004",R,x,7,18)
-        for z in range(8,length-2,2):add("3003",R,x,z,18)
+        for z in range(8,length-2,2):add("3003",B if service and z==8 else R,x,z,18)
     for x in (-2,0):
         add("3003",B if "vision slit" in features else D,x,8,18)
         for z in range(length-6,length-2,2):add("3003",R,x,z,18)
+    if service:
+        from carrier import service_roof
+        service_roof(hull,length)
+        return hull
     # Roof placed last, leaving a four-stud-wide seating well below.
     for z in range(8,length-2,2):add("3034",R,-4,z,21)
     for x in (-4,2):

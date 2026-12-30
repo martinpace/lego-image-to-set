@@ -1,5 +1,11 @@
 # Vehicle engineering · Northern Faction APC
 
+For the second family and photographic transfer results see [Coastal coupe](COUPE.md).
+
+[Wheel systems and construction optimization](WHEELS.md) compares two optimized chassis using V2 as the benchmark.
+
+See [V2 engineering review](APC_V2.md) for the current revision. The following baseline is retained for comparison.
+
 Extract study.zip and open review.html. Use model.ldr for the 571-piece display study. The alternative chassis files are mutually exclusive. The cabin image contains a clearance gauge excluded from the inventory. The original image is only embedded in the local reference.html.
 
 ## Interpretation and proportions
