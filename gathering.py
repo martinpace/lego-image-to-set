@@ -17,8 +17,8 @@ def interpret(cfg,photo):
         items.append(dict(id=name,kind=kind,box=box,relation=relation,look=look,
             strategy="minifigure" if look else "modular",importance=4,first=0,
             evidence="Assisted single-view annotation",confidence="medium",pieces=None,
-            plan=[4,0,40,8] if name=="house" else None))
-    return compile_scene(dict(version=1,scopes=["Gathering"],basis=[194,978,40],review="Assisted",
+            plan=cfg.get("plans",{}).get(name,[4,0,40,8] if name=="house" else None)))
+    return compile_scene(dict(version=1,scopes=["Gathering"],basis=cfg.get("basis",[0,cfg["frame"][0],48]),review="Assisted",
            frame=cfg["frame"],image_sha256=cfg["image_sha256"],subjects=items),photo)
 
 class Layout:
@@ -241,6 +241,7 @@ def audit(m,OUT=OUT):
     b=read(p/"model-bounds.csv")
     data=m.data()
     paths,n=motions(data,b)
+    if hasattr(m,"extra_paths"):paths.extend(m.extra_paths())
     (OUT/"sweep.csv").write_text("".join(",".join(map(str,r))+"\n" for r in paths))
     subprocess.run(["pwsh","-NoProfile","-File","gathering_paths.ps1","-Key",digest(data),"-Folder",OUT.name],check=True)
     hits=read(OUT/"sweep-paths.csv")

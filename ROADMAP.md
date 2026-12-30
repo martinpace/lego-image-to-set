@@ -2,6 +2,14 @@
 
 ## Current direction
 
+[Phase 16](GT-GRID.md) adds a bounded oblique GT branch. Next, test a frozen build against a new oblique reference and score visible feature matches separately from recipe execution. Track automatic feature extraction, figure scale, true contact poses and procurement-compatible markings as unresolved work.
+
+[Phase 15](PHASE15.md) isolated camera, body selection and placement limitations. Phase 16 should integrate oblique calibration, explicit body and aero choices, far-side placement and visible failure for unsupported features. Treat the race-car image as a development regression from now on.
+
+[Phase 14](ROADSIDE.md) integrated side-profile vehicle generation and loose character poses. Next, freeze the updated compiler and evaluate a different side-view vehicle and group from a new photograph. Record any unsupported poses before making changes. Track reliable character support and richer contact constraints separately.
+
+[Phase 13](PHASE13.md) established a negative benchmark. Phase 14 should reject unsupported required poses, remove house-specific calibration and anchor assumptions, integrate a vehicle recipe with side-view wheel fitting and explicit exterior seating or leaning interfaces. Reuse friends and car as a regression case. Reserve a fresh image for the next independent transfer test.
+
 [Phase 12](COMPOSITION.md) implements a bounded composition compiler for minifigure gatherings. Next, freeze the compiler for Phase 13 and test an independently annotated new photograph. Report unsupported subjects and changes needed before broadening the recipe library. Preserve the Phase 11 hash check, Phase 12 comparison and all mechanical and procurement holds.
 
 [Phase 11](GENERALIZATION.md) exposed the family boundary at the unified validator. Prioritize Phase 12 compositional generation. Replace hardcoded scene layouts with reusable object recipes, explicit seating and support interfaces, and constraints for proximity, orientation and scale. Use the backyard as a regression case. Require a second unseen gathering to compile from an annotated brief without new Python before claiming transfer. Carry forward all fit, supply and approval holds.

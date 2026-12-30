@@ -1,0 +1,79 @@
+{
+  "observations": "friends13.json",
+  "reference": "friends_and_car.webp",
+  "scale": "minifigure",
+  "budget": 1000,
+  "faces": {
+    "beard": "3626cp88"
+  },
+  "objects": [
+    {
+      "id": "car",
+      "kind": "vehicle",
+      "style": "blue classic convertible",
+      "face": "right"
+    },
+    {
+      "id": "camera",
+      "kind": "person",
+      "face": "front",
+      "support": "car",
+      "pose": "lean"
+    },
+    {
+      "id": "jacket",
+      "kind": "person",
+      "face": "front",
+      "support": "car",
+      "pose": "seated"
+    },
+    {
+      "id": "blonde",
+      "kind": "person",
+      "face": "front",
+      "support": "car",
+      "pose": "seated"
+    },
+    {
+      "id": "beard",
+      "kind": "person",
+      "face": "front",
+      "support": "car",
+      "pose": "lean"
+    }
+  ],
+  "relations": [
+    [
+      "camera",
+      "left",
+      "jacket"
+    ],
+    [
+      "jacket",
+      "left",
+      "blonde"
+    ],
+    [
+      "blonde",
+      "left",
+      "beard"
+    ]
+  ],
+  "vehicle": {
+    "front": [
+      663,
+      358,
+      774,
+      465
+    ],
+    "rear": [
+      189,
+      356,
+      296,
+      455
+    ],
+    "paint": 379,
+    "environment": "pavement",
+    "projection": 1
+  }
+}

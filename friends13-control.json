@@ -1,0 +1,100 @@
+{
+  "scale": "minifigure",
+  "budget": 1000,
+  "faces": {
+    "beard": "3626cp88"
+  },
+  "objects": [
+    {
+      "id": "camera",
+      "kind": "person",
+      "face": "front",
+      "x": [
+        18
+      ],
+      "z": [
+        22
+      ]
+    },
+    {
+      "id": "jacket",
+      "kind": "person",
+      "face": "front",
+      "x": [
+        22
+      ],
+      "z": [
+        22
+      ]
+    },
+    {
+      "id": "blonde",
+      "kind": "person",
+      "face": "front",
+      "x": [
+        26
+      ],
+      "z": [
+        22
+      ]
+    },
+    {
+      "id": "beard",
+      "kind": "person",
+      "face": "front",
+      "x": [
+        30
+      ],
+      "z": [
+        22
+      ]
+    }
+  ],
+  "relations": [
+    [
+      "camera",
+      "left",
+      "jacket"
+    ],
+    [
+      "jacket",
+      "left",
+      "blonde"
+    ],
+    [
+      "blonde",
+      "left",
+      "beard"
+    ]
+  ],
+  "cast": {
+    "camera": [
+      "adult",
+      1,
+      9,
+      4485,
+      0
+    ],
+    "jacket": [
+      "adult",
+      15,
+      9,
+      4530,
+      70
+    ],
+    "blonde": [
+      "adult",
+      0,
+      15,
+      4530,
+      19
+    ],
+    "beard": [
+      "adult",
+      15,
+      1,
+      40233,
+      0
+    ]
+  }
+}

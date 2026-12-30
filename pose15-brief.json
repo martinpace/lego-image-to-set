@@ -1,0 +1,53 @@
+{
+  "observations": "pose15.json",
+  "reference": "friends_and_car.webp",
+  "scale": "minifigure",
+  "budget": 1000,
+  "faces": {},
+  "objects": [
+    {
+      "id": "car",
+      "kind": "vehicle",
+      "style": "blue classic convertible",
+      "face": "right"
+    },
+    {
+      "id": "leftdriver",
+      "kind": "person",
+      "face": "front",
+      "support": "car",
+      "pose": "stand"
+    },
+    {
+      "id": "rightdriver",
+      "kind": "person",
+      "face": "front",
+      "support": "car",
+      "pose": "stand"
+    }
+  ],
+  "relations": [
+    [
+      "leftdriver",
+      "left",
+      "rightdriver"
+    ]
+  ],
+  "vehicle": {
+    "front": [
+      663,
+      358,
+      774,
+      465
+    ],
+    "rear": [
+      189,
+      356,
+      296,
+      455
+    ],
+    "paint": 379,
+    "environment": "pavement",
+    "projection": 1
+  }
+}

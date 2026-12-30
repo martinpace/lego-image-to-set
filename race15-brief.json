@@ -1,0 +1,9 @@
+{
+ "observations":"race15.json","reference":"racecar_and_drivers.webp","scale":"minifigure","budget":1000,
+ "objects":[
+ {"id":"racecar","kind":"vehicle","style":"closed GT race car, rear wing, yellow and black with green number 57 panel","face":"right"},
+ {"id":"leftdriver","kind":"person","face":"front","support":"racecar","pose":"stand"},
+ {"id":"rightdriver","kind":"person","face":"front","support":"racecar","pose":"stand"}],
+ "relations":[["leftdriver","left","rightdriver"]],
+ "vehicle":{"rear":[236,340,286,473],"front":[368,466,439,655],"paint":14,"environment":"pavement","projection":0.45}
+}

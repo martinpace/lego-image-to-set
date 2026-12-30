@@ -1,0 +1,11 @@
+{
+ "observations":"race15.json","reference":"racecar_and_drivers.webp","scale":"minifigure","budget":600,
+ "objects":[
+ {"id":"racecar","kind":"vehicle","style":"gt","face":"right"},
+ {"id":"leftdriver","kind":"person","face":"front","support":"racecar","pose":"stand","side":"far","sleeves":0,"arms":[0,0]},
+ {"id":"rightdriver","kind":"person","face":"front","support":"racecar","pose":"stand","side":"far","sleeves":0,"arms":[0,-24]}],
+ "relations":[["leftdriver","left","rightdriver"]],
+ "vehicle":{"body":"gt","view":"oblique","rear":[236,340,286,473],"front":[368,466,439,655],"paint":14,"trim":0,"panel":2,"number":"57","wing":true,"environment":"pavement","projection":"auto","riser":4},
+ "required":["closed","wing","contrast","number","far","standing"],
+ "deferred":["sponsor graphics","honeycomb print","hand on hip","hand touching car","track background"]
+}

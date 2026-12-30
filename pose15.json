@@ -1,0 +1,55 @@
+{
+  "image_sha256": "e8db91c6b67e45bc35a01c56dc7cc00d15dd5feb1f0b3c00ed8d13dcda997cad",
+  "frame": [
+    800,
+    534
+  ],
+  "roles": [
+    [
+      "car",
+      "vehicle",
+      [
+        19,
+        280,
+        800,
+        466
+      ],
+      "",
+      null
+    ],
+    [
+      "leftdriver",
+      "adult",
+      [
+        330,
+        181,
+        414,
+        452
+      ],
+      "beside car",
+      [
+        14,
+        14,
+        4530,
+        19
+      ]
+    ],
+    [
+      "rightdriver",
+      "adult",
+      [
+        400,
+        189,
+        487,
+        482
+      ],
+      "beside car",
+      [
+        14,
+        14,
+        4530,
+        70
+      ]
+    ]
+  ]
+}

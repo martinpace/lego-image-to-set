@@ -2,6 +2,14 @@
 
 ## Current position
 
+[Phase 16](GT-GRID.md) generated a 419-piece provisional GT car and two far-side drivers from the Phase 15 reference. The driver platforms are an added display aid. Figure interfaces, rotating fit, wing strength, full sourcing and creative acceptance remain open. No authority changes.
+
+[Phase 15](PHASE15.md) rejected the oblique race-car scene at calibration. The two standing drivers were tested only on the prior convertible. All 198 frozen files and three previous CAD hashes verified. No approval changes.
+
+[Phase 14](ROADSIDE.md) generated the 282-piece Roadside draft with four exterior figures. 182 tests passed. Loose poses, rotating interfaces, unknown variants and physical validation remain on hold. The frozen Phase 13 sources remain archived. No authority changes.
+
+[Phase 13](PHASE13.md) failed full-scene transfer under the frozen Phase 12 compiler. All 189 tracked inputs remained unchanged. Only the standing cast control built. The photo adapter, vehicle dispatch, wheel scale and ignored support requests need work. No approval or release changes.
+
 [Phase 12](COMPOSITION.md) produced the 375-piece backyard and a 325-piece synthetic courtyard from two JSON composition briefs using the same compiler. The original Phase 11 model still regenerates exactly. Unseen-photo transfer, figure fit, physical stability and full supply coverage remain open. No changes to approval boundaries.
 
 [Phase 11](GENERALIZATION.md) demonstrated partial transfer. The original compiler rejected the new family. Assisted annotations and new recipes produced two CAD layouts and a 375-piece provisional draft with 53 groups. Open build/gathering/index.html. Eight hair interfaces, loose figures and fruit, incomplete supply evidence and physical validation remain open. No approval changes. Earlier entries are historical.

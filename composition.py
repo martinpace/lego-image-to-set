@@ -104,6 +104,12 @@ def solve(doc,scene,excluded=()):
     return best[1],visited
 
 def compose(doc,excluded=()):
+    if any(o["kind"]=="vehicle" for o in doc["objects"]):
+        from vehicle_scene import build
+        require("vehicle" in doc,"vehicle calibration required")
+        require(not excluded,"no alternative road layout")
+        return build(doc)
+    require(not any("pose" in o or "support" in o for o in doc["objects"]),"unsupported pose or support")
     scene=observations(doc)
     plan,visited=solve(doc,scene,excluded)
     m=kit.Layout(scene)
@@ -153,17 +159,35 @@ def publish(path):
     b,checks=kit.audit(m,ROOT)
     for f in ("sweep.csv","sweep-paths.csv"):shutil.copyfile(ROOT/f,out/f)
     inv,supply,steps=kit.sequence(m,folder,b,out)
-    deps=dict(model=r["model"],source=m.scene.get("image_sha256",key(doc)),family="composition",
-              direction=dict(id="Gathering" if "reference" in doc else "Courtyard"),brief=r["brief"],
+    road="poses" in r
+    if road:
+        turns=kit.read(ROOT/"sweep-turns.csv")
+        lines=placements(m.data())
+        require(all(lines[int(v["rotor"])].endswith("3708.dat") and lines[int(v["prior"])].endswith("3700.dat") for v in turns),"external wheel contact")
+        checks["rotation_contacts"]=len(turns)
+        start=checks["moves"]
+        checks["vertical_controls"]=[v for v in checks["path_hits"] if start<=int(v["move"])<start+2]
+        checks["preassembled_hits"]=[v for v in checks["path_hits"] if int(v["move"])>=start+2]
+        checks["preassembled_moves"]=len(m.cast)
+        require(not checks["preassembled_hits"],"blocked preassembly")
+        require(len({v["move"] for v in checks["vertical_controls"]})==2,"missing blocked controls")
+        for field in ("path_hits","between_subjects"):
+            checks[field]=[v for v in checks[field] if int(v["move"])<checks["moves"]]
+        require(not checks["between_subjects"],"blocked subject")
+        shutil.copyfile(ROOT/"sweep-turns.csv",out/"sweep-turns.csv")
+    deps=dict(model=r["model"],source=m.scene.get("image_sha256",key(doc)),family="road" if road else "composition",
+              direction=dict(id="GT Grid" if "features" in r else "Roadside" if road else "Gathering" if "reference" in doc else "Courtyard"),brief=r["brief"],
               observations=key(m.scene),frames=digest((folder/"artifacts.json").read_bytes()))
     report=dict(**r,**checks,dependencies=deps,revision=key(deps),provisional=True,release=False,
                 variants=len(inv),steps=len(steps),supply=supply,warning="Loose figures and fruit. Check fit.",
                 extent=[*b[:,:2].min(0).tolist(),*b[:,3:5].max(0).tolist()])
-    if "reference" in doc:report["layout_error"]=kit.score(m)
+    if road:report["warning"]="Brace figures. Check axle fit."
+    elif "reference" in doc:report["layout_error"]=kit.score(m)
     for f,obj in [("report",report),("brief",doc),("assembly",steps),("subjects",m.tags)]:
         (out/(f+".json")).write_text(json.dumps(obj,indent=2))
     booklet(out,folder,steps,report)
     files="model.ldr hero.png assembly.pdf parts.csv supply.csv report.json brief.json assembly.json subjects.json sweep.csv sweep-paths.csv".split()
+    if road:files.append("sweep-turns.csv")
     (out/"manifest.json").write_text(json.dumps({f:digest((out/f).read_bytes()) for f in files},indent=2))
     with ZipFile(out/"draft.zip","w",ZIP_DEFLATED) as z:
         for f in files+["manifest.json"]:z.write(out/f,f)

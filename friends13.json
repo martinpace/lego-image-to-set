@@ -1,0 +1,11 @@
+{
+ "image_sha256":"e8db91c6b67e45bc35a01c56dc7cc00d15dd5feb1f0b3c00ed8d13dcda997cad",
+ "frame":[800,534],
+ "roles":[
+ ["car","vehicle",[19,280,800,466],"",null],
+ ["camera","adult",[245,193,357,506],"beside car",[1,9,4485,0]],
+ ["jacket","adult",[330,181,414,452],"seated on car",[15,9,4530,70]],
+ ["blonde","adult",[400,189,487,482],"seated on car",[0,15,4530,19]],
+ ["beard","adult",[465,187,548,496],"beside car",[15,1,40233,0]]
+ ]
+}

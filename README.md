@@ -1,5 +1,13 @@
 # lego-image-to-set
 
+[Phase 16 GT Grid](GT-GRID.md) · [Race car and drivers](build/composition/ed69831d73773f33/draft.zip)
+
+[Phase 15 frozen vehicle-scene evaluation](PHASE15.md) · [Private annotations](build/phase15/review.html)
+
+[Phase 14 Roadside](ROADSIDE.md) · [Illustrated review](build/composition/7b3d731bd659af7c/assembly.pdf) · [Draft package](build/composition/7b3d731bd659af7c/draft.zip)
+
+[Phase 13 frozen evaluation](PHASE13.md) · [Private observation review](build/phase13/review.html)
+
 [Phase 12 composition guide](COMPOSITION.md) · [Backyard draft](build/composition/24be1b742c78bc82/draft.zip) · [Synthetic courtyard](build/composition/6524bb0d4217bec5/draft.zip)
 
 [Phase 11 mixed-scene benchmark](GENERALIZATION.md) · [Backyard comparison](build/gathering/index.html) · [Provisional PDF and CAD package](build/gathering/phase11.zip)
