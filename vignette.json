@@ -1,0 +1,151 @@
+{
+  "scope": "Vignette",
+  "scene": "d5560a51dc11b4cd9e1229e756bc07bf414fafb5b02f09258eb2ac2abae5a45e",
+  "model": "af99abf5194ce45c0822dee152fb144c0778144f85fb341255bb1f825221c8cc",
+  "animal": "49900e1df6db6bb35cade1144002982d29ea8dba7747c0e335a2a912a69e7a21",
+  "limits": [
+    -28,
+    -10,
+    28,
+    29
+  ],
+  "clear": [
+    -8,
+    10,
+    8,
+    29
+  ],
+  "modules": [
+    {
+      "name": "Casks",
+      "subjects": [
+        "barrels"
+      ],
+      "plate": "3035",
+      "target": [
+        -22,
+        15
+      ],
+      "content": [
+        [
+          "barrel",
+          70,
+          1,
+          1
+        ],
+        [
+          "barrel",
+          6,
+          3,
+          2
+        ],
+        [
+          "barrel",
+          70,
+          5,
+          1
+        ],
+        [
+          "leaves",
+          330,
+          7.5,
+          2.5
+        ],
+        [
+          "stone",
+          28,
+          1.5,
+          3.5
+        ],
+        [
+          "stone",
+          19,
+          4.5,
+          3.5
+        ]
+      ]
+    },
+    {
+      "name": "Equipment",
+      "subjects": [
+        "wheel",
+        "lantern"
+      ],
+      "plate": "3035",
+      "target": [
+        5,
+        11
+      ],
+      "content": [
+        [
+          "wheel",
+          19,
+          4,
+          1
+        ],
+        [
+          "lamp",
+          70,
+          1.5,
+          1.5
+        ],
+        [
+          "stone",
+          28,
+          7.5,
+          2.5
+        ],
+        [
+          "stone",
+          19,
+          7.5,
+          1.5
+        ]
+      ]
+    },
+    {
+      "name": "Horse",
+      "subjects": [
+        "horse",
+        "tack"
+      ],
+      "plate": "3033",
+      "target": [
+        22,
+        19
+      ],
+      "content": [
+        [
+          "mount",
+          0,
+          3,
+          5
+        ],
+        [
+          "leaves",
+          330,
+          1.5,
+          2.5
+        ],
+        [
+          "stone",
+          28,
+          5.5,
+          6.5
+        ],
+        [
+          "stone",
+          19,
+          1.5,
+          8.5
+        ],
+        [
+          "stone",
+          28,
+          4.5,
+          1.5
+        ]
+      ]
+    }
+  ]
+}
