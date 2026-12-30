@@ -1,5 +1,7 @@
 # lego-image-to-set
 
+Start with the [Phase 7 project workflow](UNIFIED.md) and [example brief](phase7.json). Open build/unified/index.html after generation.
+
 Turn screenshots, photographs and drawings into physically buildable custom LEGO sets. The designer can request a single subject, a small vignette or an entire scene. People, aliens, animals, vehicles and props can carry as much of the scene's identity as a building.
 
 The [design philosophy](VISION.md) defines the goal. The [roadmap](ROADMAP.md) separates proposed capabilities from completed studies. The [scene study](SCENE.md) compares three scopes from one assisted interpretation.

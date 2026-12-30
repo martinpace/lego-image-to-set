@@ -2,6 +2,10 @@
 
 ## Current position
 
+[Phase 7](UNIFIED.md) implemented for four ranch and coupe directions. Open build/unified/index.html or phase7.zip. All inventories reconciled, repeat run reproduced four revisions, 144 tests passed. Owner selection remains pending. Static evidence is inherited for unchanged geometry and the removable horse module. PDF drafts require sequence and visibility review. Sourcing, motion and physical validation remain open. Approval boundaries unchanged.
+
+## Vehicle transfer
+
 [Coastal coupe](COUPE.md) completed as the first photographic road-car benchmark. Open build/vehicle/50c086181405474c/review.html or coupe.zip. 371 parts, 43 variants, 138 tests passed. Empty vehicle and both occupants against the vehicle clear static checks. Internal figure contacts, free rolling, physical strength and supply remain unresolved. Approval boundaries unchanged.
 
 ## APC wheel systems

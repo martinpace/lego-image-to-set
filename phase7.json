@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "projects": [
+    {"id":"ranch","family":"vignette","reference":"rdr2_house.jpg",
+     "directions":[{"id":"full","horse":true},{"id":"porch","horse":false}],
+     "requirements":{"max_pieces":null,"max_usd":null,"required":["house","props","horse"]}},
+    {"id":"coupe","family":"road","reference":"sportscar_example.webp",
+     "directions":[{"id":"orange","paint":"sample"},{"id":"red","paint":"red"}],
+     "requirements":{"max_pieces":null,"max_usd":null,"required":["body","seats","glazing","wheels"]}}
+  ]
+}
