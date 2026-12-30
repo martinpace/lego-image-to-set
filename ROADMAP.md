@@ -2,6 +2,8 @@
 
 ## Current direction
 
+[Phase 11](GENERALIZATION.md) exposed the family boundary at the unified validator. Prioritize Phase 12 compositional generation. Replace hardcoded scene layouts with reusable object recipes, explicit seating and support interfaces, and constraints for proximity, orientation and scale. Use the backyard as a regression case. Require a second unseen gathering to compile from an annotated brief without new Python before claiming transfer. Carry forward all fit, supply and approval holds.
+
 [Phase 10](PRODUCTION.md) connects pinned concepts, sequenced CAD, mesh path tests, instruction PDFs and reconciled supply records for two provisional benchmarks. Next, run Phase 11 as an unseen-input end-to-end evaluation. Freeze the comparison criteria before adapting family-specific rules. Record manual interpretation and unsupported construction cases. Include mechanical regression fixtures for bearing and pin contact classification, tire mounting and support verification. Keep both existing drafts on hold until the joint evidence is resolved.
 
 [Phase 9](CREATIVE.md) compares real CAD variants under three camera assumptions per reference. Next, Phase 10 should connect owner-selected concepts to production drafts. Bind each decision to its exact model, resolve coupe axle insertion and ranch module placement, then regenerate sequence, illustrations and reconciled inventories from that revision. Keep unresolved fit, physical validation and live supply visible. Until selection, use clearly marked test fixtures. Continue with an unseen-input end-to-end benchmark after production integration.

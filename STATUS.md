@@ -2,6 +2,8 @@
 
 ## Current position
 
+[Phase 11](GENERALIZATION.md) demonstrated partial transfer. The original compiler rejected the new family. Assisted annotations and new recipes produced two CAD layouts and a 375-piece provisional draft with 53 groups. Open build/gathering/index.html. Eight hair interfaces, loose figures and fruit, incomplete supply evidence and physical validation remain open. No approval changes. Earlier entries are historical.
+
 [Phase 10](PRODUCTION.md) produced two provisional engineering drafts from unchanged Phase 9 placements. Open build/production/index.html or phase10.zip. Slipstream has 38 groups and Lamplight has 135. Legacy top-down access warnings for running gear have sampled side-entry alternatives. Rotation crossings at the shaft bearings and wagon wheel pin remain on hold, as does hub insertion. Supplies have partial snapshot pricing only. Neither source is creatively accepted or physically verified. No changes to approval boundaries. Earlier entries are historical.
 
 [Phase 9](CREATIVE.md) implemented for the coupe and ranch. 34 models, 102 projections, six audited directions, 152 existing tests and seven new tests passed. Slipstream and Lamplight lead the comparison. Both await owner creative review. Use build/concepts/index.html locally. No changes to approved boundaries, production revisions or purchasing authority. Earlier entries are historical.

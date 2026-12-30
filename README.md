@@ -1,5 +1,7 @@
 # lego-image-to-set
 
+[Phase 11 mixed-scene benchmark](GENERALIZATION.md) · [Backyard comparison](build/gathering/index.html) · [Provisional PDF and CAD package](build/gathering/phase11.zip)
+
 [Phase 10 assembly review](build/production/index.html) · [Provisional CAD and PDF package](build/production/phase10.zip) · [Validation method](PRODUCTION.md)
 
 Open [Phase 9 creative review](build/concepts/index.html) to compare six CAD directions against the two owner references. [Method and results](CREATIVE.md) · [Portable review without photographs](build/concepts/phase9.zip)

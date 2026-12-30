@@ -1,0 +1,23 @@
+{
+ "image_sha256":"8391a181a0554406d26be09c6073d6dac6e6d983fbc7a97003e8fc9675663b74",
+ "frame":[1000,563],
+ "layouts":{"centered":[24,18,5,34],"spread":[26,21,8,39]},
+ "roles":[
+ ["house","structure",[194,0,978,333],"",null],
+ ["table","furniture",[441,344,669,487],"in front of house",null],
+ ["food","props",[466,345,628,423],"on table",null],
+ ["chairs","furniture",[343,340,742,559],"around table",null],
+ ["grill","appliance",[108,244,248,412],"left of table",null],
+ ["lights","decoration",[138,96,983,222],"along house",null],
+ ["host","adult",[430,187,477,320],"on house",[70,320,4530,70]],
+ ["cook","adult",[187,212,276,434],"beside grill",[28,15,4485,28]],
+ ["gold","adult",[447,279,511,396],"at chairs",[70,14,4530,70]],
+ ["elder","adult",[573,284,637,375],"at chairs",[71,15,3901,71]],
+ ["hat","adult",[405,330,524,541],"at chairs",[19,2,3624,19]],
+ ["guest","adult",[627,294,679,384],"at chairs",[1,71,40233,28]],
+ ["red","adult",[667,313,730,417],"at chairs",[0,4,40233,0]],
+ ["pink","adult",[587,337,712,539],"at chairs",[13,1,4530,19]],
+ ["runner","child",[780,272,849,385],"right of table",[1,9,40233,70]],
+ ["chaser","child",[814,260,904,407],"right of table",[70,14,40233,0]]
+ ]
+}

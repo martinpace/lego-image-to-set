@@ -33,7 +33,7 @@ def build(name,source=None):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber","scene","match","assemble","resources","fidelity","refine","mechanics","vehicle","unified","parts","creative","production"))
+    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber","scene","match","assemble","resources","fidelity","refine","mechanics","vehicle","unified","parts","creative","production","gathering"))
     arg.add_argument("--view",type=Path,help="Calibrated hall or radial architecture JSON")
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
@@ -43,6 +43,13 @@ if __name__=="__main__":
     arg.add_argument("--policy",type=Path,help="Interior search limits and locked steps JSON")
     arg.add_argument("--prior",type=Path,help="Parent design study directory")
     a=arg.parse_args()
+    if a.project=="gathering":
+        if any((a.source,a.view,a.snapshot,a.interior,a.supplement,a.supports,a.prior,a.policy)):
+            arg.error("gathering uses the pinned local reference and gathering.json")
+        from gathering import publish
+        report=publish()
+        print(report["chosen"],report["pieces"],report["supply"])
+        raise SystemExit(0)
     if a.project=="production":
         if any((a.source,a.view,a.snapshot,a.interior,a.supplement,a.supports,a.prior)):
             arg.error("production accepts optional --policy REVIEW")
