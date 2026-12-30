@@ -2,6 +2,10 @@
 
 ## Current position
 
+[Matched-view assessment](FIDELITY.md) complete. Private review at build/fidelity/94322ae2ad3502a3/review.html. 112 tests passed. Compact leads at two of three cameras. The 44-stud study has the closest roof profile. Existing models remain unchanged. Consider a targeted porch revision before expanding to vehicles. Physical and sourcing limits unchanged.
+
+## Resource benchmark
+
 [Scene resource study](RESOURCES.md) implemented at build/resources/d08c1f4bf444e367/compare.html. 48 inventories reconciled, five LeoCAD comparisons and 107 tests passed. The 44 × 16 shell leads the dimensional study. Retain the original vignette for matched-view comparison. No complete pricing, new physical evidence or permission changes.
 
 ## Assembly benchmark

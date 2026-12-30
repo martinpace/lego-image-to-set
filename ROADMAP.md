@@ -2,7 +2,7 @@
 
 ## Current direction
 
-The [scene design philosophy](VISION.md) is adopted. Phases 1 through 4 have working assisted benchmarks. Phase 5 is proposed next.
+The [scene design philosophy](VISION.md) is adopted. Phases 1 through 5 have assisted benchmarks. A targeted ranch revision could test whether the diagnostics improve a design before phase 6.
 
 | Phase | Evidence needed to move forward |
 | --- | --- |
@@ -10,7 +10,7 @@ The [scene design philosophy](VISION.md) is adopted. Phases 1 through 4 have wor
 | 2. Match characters and animals | [Curated matching implemented](MATCHING.md). Ranch horse, tack, separate human portrait and synthetic tool tests. Rejections cover missing anatomy and incompatible interfaces. Fit and current sourcing remain open. |
 | 3. Build props and surroundings | [Ranch vignette](ASSEMBLY.md) implemented with removable terrain plates, repeated props, nominal attachment and approach checks. Detailed mechanical fit remains open. |
 | 4. Coordinate scale and resources | [48 ranch alternatives](RESOURCES.md) compared across scales, depths and detail allocations. Incomplete cost evidence blocks dollar selection. |
-| 5. Measure visual fidelity | Compare model renders to the reference from a matched view. Check silhouette, spacing, occlusion and subject recognizability. Revisit ranch porch openness, siding and entry support here. |
+| 5. Measure visual fidelity | [Three ranch studies](FIDELITY.md) evaluated across three camera assumptions. Upper profile, landmarks, prop visibility and palette measured. Human recognition and structural changes remain open. |
 | 6. Add vehicles and mechanisms | Use a vehicle-led scene to test wheel alignment, occupant fit, movement clearance and static display alternatives. |
 | 7. Integrate concept review and engineering | Carry a selected concept through revision, assembly checks, renders, sourcing and illustrated instructions. Demonstrate that a changed subject updates all affected outputs. |
 | 8. Test transfer | Use unseen screenshots, photographs and drawings, including a scene without buildings. Record missed and invented subjects, manual corrections, unsupported parts and engineering failures. |

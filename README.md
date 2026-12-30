@@ -19,6 +19,8 @@ Run `./inspect_tower.ps1` after generation on the approved LeoCAD installation t
 
 ## Project guide
 
+- [Matched-view fidelity assessment](FIDELITY.md) compares three ranch models to the supplied screenshot.
+
 - [Scene scale and resource comparison](RESOURCES.md) covers the 48-option ranch study.
 
 - [Removable scene modules](ASSEMBLY.md) combine a host model with props, terrain and a matched animal.
