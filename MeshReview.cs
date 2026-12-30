@@ -87,6 +87,14 @@ public static class MeshReview {
             var l=n.box.lo;var h=n.box.hi;
             // Separate the hanging flange from the horizontal bracket plate.
             // Require every triangle to belong entirely to one of the two boxes.
+            if(ids[pieces.Count-1]=="13564.dat"){
+                // The raised tip clears the forehead tile. Retain each whole
+                // triangle box for straight-line lateral insertion tests.
+                foreach(var face in faces){
+                    V p=face.box.lo,q=face.box.hi;
+                    shells.WriteLine(FormattableString.Invariant($"{pieces.Count-1},{p.X},{p.Y},{p.Z},{q.X},{q.Y},{q.Z}"));
+                }
+            }
             if(ids[pieces.Count-1]=="99781.dat"){
                 foreach(var group in faces.GroupBy(t=>t.box.lo.Y>=l.Y+20)){
                     Box b=group.First().box;

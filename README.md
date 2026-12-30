@@ -97,3 +97,9 @@ See [support studies](SUPPORTS.md) for automatic span reporting, budgeted intern
 
 
 [Architectural design framework](FRAMEWORK.md) describes editable briefs, supported component relationships, hard requirements, design revisions and the five-study CAD review in build/design-review.zip.
+
+
+[AI-assisted visual interpretation](INTERPRETATION.md) uses a semantic observation file and local pixel measurements to produce a reviewable elevation, uncertainty report and stud-grid comparisons.
+
+
+[Timber construction strategies and ranch studies](RANCH.md) cover the 40-stud facade, two shell depths, reusable component library, digital checks and local comparison.

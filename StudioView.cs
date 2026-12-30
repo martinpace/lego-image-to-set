@@ -15,13 +15,13 @@ public class StudioView {
     Node[] nodes;
     int used;
     V[] paint={new V(.125f,.17f,.195f),new V(.5f,.57f,.59f),new V(.23f,.68f,.85f),
-        new V(.15f,.25f,.33f),new V(.022f,.031f,.04f),new V(.024f,.085f,.17f),new V(.43f,.49f,.5f)};
+        new V(.15f,.25f,.33f),new V(.022f,.031f,.04f),new V(.024f,.085f,.17f),new V(.43f,.49f,.5f),new V(.84f,.83f,.78f),new V(.71f,.48f,.235f),new V(.375f,.273f,.15f),new V(.255f,.095f,.043f),new V(.067f,.093f,.105f)};
     [ThreadStatic] static uint seed;
     static float Rand(){seed^=seed<<13;seed^=seed>>17;seed^=seed<<5;return (seed>>8)/16777216f;}
     static V Ball(){float z=2*Rand()-1,a=6.283185f*Rand(),r=Sqrt(1-z*z);return new V(Cos(a)*r,Sin(a)*r,z);}
     static int Id(string s)=>int.Parse(s.AsSpan(0,s.IndexOf('/')));
     void Load(string path){
-        var names=new[]{"Dark_Bluish_Grey","Light_Bluish_Grey","Trans_Light_Blue","Sand_Blue","Black","Dark_Blue","Flat_Silver"};
+        var names=new[]{"Dark_Bluish_Grey","Light_Bluish_Grey","Trans_Light_Blue","Sand_Blue","Black","Dark_Blue","Flat_Silver","White","Tan","Dark_Tan","Reddish_Brown","Trans_Brown"};
         var pts=new List<V>{Zero};
         var faces=new List<Tri>();
         int m=-1,first=0;
@@ -131,12 +131,13 @@ public class StudioView {
     public static void Draw(string path,string output,int width,int samples){
         Draw(path,output,width,samples,false);
     }
-    public static void Draw(string path,string output,int width,int samples,bool refinery){
+    public static void Draw(string path,string output,int width,int samples,bool refinery){Draw(path,output,width,samples,refinery,false);}
+    public static void Draw(string path,string output,int width,int samples,bool refinery,bool house){
         var scene=new StudioView();scene.Load(path);
         int height=width*3/4;
-        V dir=Normalize(refinery?new V(-.83f,1,.47f):new V(-.405f,1,.386f)),right=Normalize(Cross(-dir,UnitZ)),vertical=Cross(dir,right);
-        float distance=refinery?2450:2030,frame=refinery?1240:1135;
-        V eye=(refinery?new V(0,0,124):new V(-400,415,92))+dir*distance;
+        V dir=Normalize(house?new V(-.29f,1,.28f):refinery?new V(-.83f,1,.47f):new V(-.405f,1,.386f)),right=Normalize(Cross(-dir,UnitZ)),vertical=Cross(dir,right);
+        float distance=house?3400:refinery?2450:2030,frame=house?1390:refinery?1240:1135;
+        V eye=(house?new V(0,60,207):refinery?new V(0,0,124):new V(-400,415,92))+dir*distance;
         byte[] pixels=new byte[width*height*3];
         Parallel.For(0,height,y=>{
             seed=(uint)(153721+y*3307);

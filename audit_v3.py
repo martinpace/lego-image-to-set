@@ -2,12 +2,12 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 import csv, json, hashlib, zipfile
-from engineering import parse, inventory, estimate, validate, FACE, BRACKET
+from engineering import parse, inventory, estimate, validate, FACE, BRACKET,HORN_L,HORN_R
 from supply_v3 import base, root, prepare, pin, source
 
-colors={0:"Black",71:"Medium Stone Grey",72:"Dark Stone Grey",43:"Tr. Light Blue",
+colors={15:"White",19:"Brick Yellow",28:"Sand Yellow",70:"Reddish Brown",40:"Transparent Brown",0:"Black",71:"Medium Stone Grey",72:"Dark Stone Grey",43:"Tr. Light Blue",
         379:"Sand Blue",272:"Earth Blue",315:"Silver Metallic"}
-materials={0:"Black",71:"Light_Bluish_Grey",72:"Dark_Bluish_Grey",43:"Trans_Light_Blue",
+materials={15:"White",19:"Tan",28:"Dark_Tan",70:"Reddish_Brown",40:"Trans_Brown",0:"Black",71:"Light_Bluish_Grey",72:"Dark_Bluish_Grey",43:"Trans_Light_Blue",
            379:"Sand_Blue",272:"Dark_Blue",315:"Flat_Silver"}
 
 def require(value,msg):
@@ -76,17 +76,38 @@ def audit(d,table,destination=None,mesh_dir=None):
     for i,(p,r) in enumerate(zip(ps,bounds,strict=True)):
         b=boxes[i]
         require(int(r["group"])==i and materials[p.color]==r["material"] and int(r["triangles"])>0,"mesh identity")
-        require((b[0]+b[3])==-20*(2*p.x+p.size[0]) and b[1]==20*p.z+({4:20,5:24,7:6}.get(p.turn,0))
+        if p.part=="13564":
+            # Stem spans 8 LDU inside the side stud. The upturned tip
+            # reaches 45.5 LDU past the mouth of the stud.
+            ox,oy,oz=map(int,p.line().split()[2:5])
+            sign=1 if p.turn==HORN_R else -1
+            low,high=sorted((ox+sign*8,ox-sign*45.5))
+            require(b==(low,oz-5.25,-oy-5.25,high,oz+5.25,-oy+15),"horn bounds")
+            continue
+        correction=(4 if p.turn==3 else -4) if p.part=="87087" else 0
+        require((b[0]+b[3]-correction)==-20*(2*p.x+p.size[0]) and b[1]==20*p.z+({4:20,5:24,7:6}.get(p.turn,0))
                 and b[2]==8*p.level+{4:-20,5:-20,6:2,7:2}.get(p.turn,-12 if p.part=="99781" else 0),"placement mismatch")
     shells=defaultdict(list)
     for r in read(w/"mesh-shells.csv"):shells[int(r["group"])].append(box(r))
-    require(set(shells)=={i for i,p in enumerate(ps) if p.part=="99781"} and
-            all(len(v)==2 for v in shells.values()),"bracket decomposition")
+    require(set(shells)=={i for i,p in enumerate(ps) if p.part in ("99781","13564")} and
+            all(len(v)==(2 if ps[i].part=="99781" else int(bounds[i]["triangles"])) for i,v in shells.items()),"mesh decomposition")
     contacts={(i-1,j-1) for i,j,q in check["contacts"]}
     pairs={(int(r["group_a"]),int(r["group_b"])):int(r["crossings"]) for r in read(w/"mesh-pairs.csv")}
     require(not any(pairs.values()) and contacts<=pairs.keys(),"mesh crossings or missing interfaces")
     extras=[]
     for i,p in enumerate(ps):
+        if p.turn in (HORN_L,HORN_R):
+            for j in range(i):
+                if (i,j) in contacts:continue
+                a,b=boxes[i],boxes[j]
+                if p.turn==HORN_R:a,b=b,a
+                if not obstructs(a,b,0):continue
+                for ca in shells[i]:
+                    for cb in shells.get(j,[boxes[j]]):
+                        require(not (obstructs(cb,ca,0) if p.turn==HORN_R else obstructs(ca,cb,0)),
+                                f"blocked sideways insertion {i+1} by {j+1}")
+                extras.append([i+1,j+1])
+            continue
         axis=1 if p.turn in (FACE,BRACKET) else 2
         for j in range(i):
             if (i,j) in contacts or not obstructs(boxes[i],boxes[j],axis):continue
@@ -96,14 +117,15 @@ def audit(d,table,destination=None,mesh_dir=None):
     require({(i-1,j-1) for i,j in extras}==pairs.keys()-contacts,"unexpected overlap")
     name="original" if d==base else "candidate"
     write(destination.resolve()/(name+"-interfaces.csv"),[["index_a","index_b","part_a","part_b","crossings","type"]]+
-          [[i+1,j+1,ps[i].part,ps[j].part,n,"connection" if (i,j) in contacts else "flush bracket"]
+          [[i+1,j+1,ps[i].part,ps[j].part,n,"connection" if (i,j) in contacts else "clearance" if ps[i].part=="13564" else "flush bracket"]
            for (i,j),n in sorted(pairs.items())])
     return dict(sha256=hashes["model.ldr"],obj_sha256=hashes["scene.obj"],pieces=len(ps),rows=len(counts),
                 steps=len(steps),connected_from=max([i for i,k in enumerate(check["components"],1) if k!=1]+[0])+1,
                 partial_bearings=len(check["partial_support"]),fittings=len(check["attachments"]),
                 triangles=sum(int(r["triangles"]) for r in bounds),pair_count=len(ps)*(len(ps)-1)//2,
                 mesh_pairs=len(pairs),contact_pairs=len(contacts),strict_crossings=sum(pairs.values()),
-                flush_brackets=extras,non_mating_path_flags=0,physical="untested",
+                flush_brackets=[pair for pair in extras if ps[pair[0]-1].part!="13564"],
+                horn_clearances=[pair for pair in extras if ps[pair[0]-1].part=="13564"],non_mating_path_flags=0,physical="untested",
                 **costs(counts,table,destination.resolve()/(name+"-costs.csv")))
 
 def main():

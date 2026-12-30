@@ -33,7 +33,7 @@ def build(name,source=None):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design"))
+    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber"))
     arg.add_argument("--view",type=Path,help="Calibrated hall or radial architecture JSON")
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
@@ -43,6 +43,18 @@ if __name__=="__main__":
     arg.add_argument("--policy",type=Path,help="Interior search limits and locked steps JSON")
     arg.add_argument("--prior",type=Path,help="Parent design study directory")
     a=arg.parse_args()
+    if a.project=="timber":
+        if not a.source or not a.policy or any((a.view,a.prior,a.snapshot,a.interior,a.supplement,a.supports)):
+            arg.error("timber requires --source INTENT.json --policy POLICY.json")
+        from timber_study import build
+        build(a.source,a.policy)
+        raise SystemExit
+    if a.project=="interpret":
+        if not a.source or not a.view or any((a.prior,a.snapshot,a.interior,a.policy,a.supplement,a.supports)):
+            arg.error("interpret requires --source IMAGE --view OBSERVATIONS.json")
+        from interpretation import interpret
+        interpret(a.source,a.view)
+        raise SystemExit
     if a.project=="design":
         if not a.source or not a.snapshot or any((a.interior,a.policy,a.supplement,a.supports,a.view)):
             arg.error("design requires --source BRIEF.json --snapshot CSV and optionally --prior DIRECTORY")

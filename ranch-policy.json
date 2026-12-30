@@ -1,0 +1,7 @@
+{
+  "width": 40,
+  "depths": [16, 20],
+  "preferred_depth": 20,
+  "max_bridge": 8,
+  "max_pieces": 1800
+}

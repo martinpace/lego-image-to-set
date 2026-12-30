@@ -11,7 +11,7 @@ for height,group in [(3,"3001:4:2 3002:3:2 3003:2:2 3004:2:1 2877:2:1 3006:10:2 
     for item in group.split():
         name,w,d=item.split(":")
         catalog[name]=(int(w),int(d),height)
-catalog.update({"85080":(2,2,3),"15068":(2,2,2),"60481a":(1,2,6),"11211":(2,1,3),"30414":(4,1,3),"99781":(2,1,1),
+catalog.update({"87087":(1,1,3),"13564":(3,1,1),"3023b":(2,1,1),"4282":(16,2,1),"3065":(2,1,3),"85080":(2,2,3),"15068":(2,2,2),"60481a":(1,2,6),"11211":(2,1,3),"30414":(4,1,3),"99781":(2,1,1),
                 "92280":(2,1,1),"44861":(2,1,1),"30374":(1,4,1),"99563":(2,1,1)})
 clip_parts={"92280","44861"}
 tiles={"15068","3068b","2431","6636","4162","2412b","3069b","99563"}
@@ -19,6 +19,7 @@ face_tiles={"2412b","3069b","99563"}
 anchors={"11211","30414","99781"}
 FACE,BRACKET,BAR=4,5,6
 BAR_X=7
+HORN_L,HORN_R=8,9
 rotations=[(1,0,0,1),(0,1,-1,0),(-1,0,0,-1),(0,-1,1,0)]
 
 @dataclass(frozen=True)
@@ -55,6 +56,12 @@ class Placement:
         if self.turn==BAR and self.part=="30374":
             return (f"1 {self.color} {-20*self.x-10} {-8*self.level-6} "
                     f"{20*self.z} 1 0 0 0 0 -1 0 1 0 30374.dat")
+        if self.part=="13564" and self.turn in (HORN_L,HORN_R):
+            # x denotes the outermost reserved cell for left, innermost for right.
+            sign=1 if self.turn==HORN_R else -1
+            edge=self.x if sign==1 else self.x+3
+            return (f"1 {self.color} {-20*edge-4*sign} {-8*self.level+10} "
+                    f"{20*self.z+10} {sign} 0 0 0 0 1 0 {-sign} 0 13564.dat")
         a,b,g,k=rotations[self.turn]
         delta={"3298":20,"3039":10,"60481a":10,"85080":10}.get(self.part,0)
         offset=-10 if self.part=="85080" else 0
@@ -108,12 +115,14 @@ def parse(data):
         color,x,y,z,a,p,b,q,r,s1,g,t,k=map(int,f[1:14])
         if color in (16,24) or color<0:raise ValueError("color")
         matrix=(a,p,b,q,r,s1,g,t,k)
-        if matrix==(1,0,0,0,0,1,0,-1,0) and part in face_tiles:
+        if part=="13564" and matrix in [(u,0,0,0,0,1,0,-u,0) for u in (-1,1)]:
+            turn=HORN_R if a==1 else HORN_L
+        elif matrix==(1,0,0,0,0,1,0,-1,0) and part in face_tiles:
             turn=BRACKET if z%20==12 else FACE
         elif matrix==(1,0,0,0,0,-1,0,1,0) and part=="30374":turn=BAR
         elif matrix==(0,-1,0,0,0,-1,1,0,0) and part=="30374":turn=BAR_X
         else:
-            if (p,q,r,s1,t)!=(0,0,1,0,0) or part=="30374":raise ValueError("pose")
+            if (p,q,r,s1,t)!=(0,0,1,0,0) or part in ("30374","13564"):raise ValueError("pose")
             turn=rotations.index((a,b,g,k))
             if part in anchors and turn!=2:raise ValueError("unsupported facing")
         zero=Placement(part,color,0,0,0,turn)
@@ -146,6 +155,27 @@ def validate(steps):
             parents.append(i)
             w,d,h=p.size
             cells=p.cells()
+            if p.part=="87087":
+                if p.turn not in (1,3):raise ValueError("horn socket facing")
+                side=1 if p.turn==1 else -1
+                edge=p.x+side
+                if highest.get((edge,p.z),0)>p.level:raise ValueError("blocked socket")
+                sockets[edge,p.z,p.level+3,HORN_R if side==1 else HORN_L]=i
+            if p.turn in (HORN_L,HORN_R):
+                direction=1 if p.turn==HORN_R else -1
+                x=p.x if direction==1 else p.x+2
+                key=x,p.z,p.level,p.turn
+                if p.part!="13564" or key not in sockets:raise ValueError("missing horn socket")
+                if any(z==p.z and (u-x)*direction>=0 and top>p.level-3
+                       for (u,z),top in (*highest.items(),*fittings.items())):raise ValueError("blocked horn insertion")
+                j=sockets.pop(key)
+                parents[root(i)]=root(j)
+                edges.append([i+1,j+1,1])
+                special.append(dict(step=n,index=i+1,part=p.part,anchors=[j+1]))
+                for c in cells:
+                    reserved.update((c,y) for y in range(p.level-3,p.level+1))
+                    fittings[c]=p.level+1
+                continue
             if p.turn>=FACE:
                 if (p.turn in (BAR,BAR_X) and p.part!="30374") or (p.turn in (FACE,BRACKET) and p.part not in face_tiles) or p.turn>BAR_X:
                     raise ValueError("unsupported fitting")
@@ -188,7 +218,7 @@ def validate(steps):
             if any(highest.get(c,0)>p.level for c in cells):raise ValueError("blocked vertical path")
             bearing=p.bearing_cells()
             contact={c:tops[c,p.level] for c in bearing if (c,p.level) in tops}
-            if p.level and len(contact)<2:raise ValueError(f"insufficient support step {n}: {p}")
+            if p.level and len(contact)<(1 if p.part=="87087" else 2):raise ValueError(f"insufficient support step {n}: {p}")
             if contact:
                 for axis,mid in enumerate(sum(c[a] for c in bearing)/len(bearing) for a in (0,1)):
                     vals=[c[axis] for c in contact]

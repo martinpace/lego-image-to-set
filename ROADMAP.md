@@ -37,3 +37,9 @@ Interior identification and cost search implemented. Next compare coordinated ch
 
 
 Design representation and requirements-driven generation implemented for halls, joined halls and four-wing towers. Next test interpretation on an unfamiliar real screenshot, record feature uncertainty and compare predicted geometry with the reference before adding new families. The synthetic depot only tests composition. Continue to defer structural optimization unless an actual design requires it.
+
+
+Ranch house visual interpretation benchmark complete. Next develop reusable construction strategies for pitched roofs, timber walls, windows and porch assemblies. Compare depth hypotheses and preserve the entrance silhouette before detailed engineering.
+
+
+Timber construction implemented. Next compare front projection against the supplied photo, then refine the porch openness, siding and structural load over the entry. Prioritize visual and structural decisions before a procurement or booklet release.

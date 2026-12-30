@@ -65,3 +65,9 @@ Interior study complete. See INTERIORS.md. The offline pipeline now classifies e
 
 
 Design framework v1 implemented. The two calibrated screenshot benchmarks reproduce the earlier parametric placements. Requirements-only revisions and a connected split-height depot passed CAD inventory, mesh and path checks. See FRAMEWORK.md and build/design-review/review.html. Creative review pending, no downstream approval. Manual calibration, limited component families, historical prices and physical uncertainty remain. Detailed 3PS and V3P models unchanged.
+
+
+Unseen ranch house interpretation complete. See INTERPRETATION.md and build/interpretation/977d8d3e136cea72/review.html. A 40-stud main wall is a provisional scale. The elevation is review-only. Depth, exact roof construction, materials and physical feasibility remain open. No external transfer or approval change.
+
+
+Timber studies complete. See RANCH.md and build/timber/b9e155ed17e5a550/review.html. 40 × 20 preferred for roof fidelity (1,611 parts). 40 × 16 optional (1,417). Both passed mesh and inventory audits. 86 tests passed. No physical validation or complete US pricing. Historical variants documented, no ordering draft. Owner approval boundaries unchanged.

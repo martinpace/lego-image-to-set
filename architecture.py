@@ -58,6 +58,14 @@ def construct(volumes):
     roots=[k for k,v in volumes.items() if "right_of" not in v]
     check(len(roots)==1,"one root required")
     key=roots[0]
+    if volumes[key].get("kind")=="timber":
+        from timber import compose
+        check(len(volumes)==1,"timber shell requires one root")
+        node=volumes[key]
+        fields(node,"kind","width","depth","porch_depth","windows","dormer","emblem")
+        return compose(**{k:v for k,v in node.items() if k!="kind"})
+    if volumes[key].get("kind")=="elevation":
+        raise ValueError("interpretation only: unresolved depth and construction strategy")
     if volumes[key].get("kind")=="tower":
         check(len(volumes)==1,"tower accepts wing attachments only")
         data,names=tower(volumes[key])
