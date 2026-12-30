@@ -2,6 +2,8 @@
 
 ## Current position
 
+[Phase 9](CREATIVE.md) implemented for the coupe and ranch. 34 models, 102 projections, six audited directions, 152 existing tests and seven new tests passed. Slipstream and Lamplight lead the comparison. Both await owner creative review. Use build/concepts/index.html locally. No changes to approved boundaries, production revisions or purchasing authority. Earlier entries are historical.
+
 [Phase 8](PARTS.md) implemented. Open build/parts/index.html or phase8.zip. 84 LDraw files, 181 variants and 152 passing tests. The 1,323-piece ranch, 315-piece coupe and 317-piece clear alternative pass fresh static mesh and inventory checks. Historical matches cover the full ranch and the clear proposal. US prices remain partial. Three controls were dry runs. Creative acceptance, assembly confidence, physical strength and rolling remain open. No authority changes.
 
 ## Unified workflow

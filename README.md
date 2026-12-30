@@ -1,5 +1,7 @@
 # lego-image-to-set
 
+Open [Phase 9 creative review](build/concepts/index.html) to compare six CAD directions against the two owner references. [Method and results](CREATIVE.md) · [Portable review without photographs](build/concepts/phase9.zip)
+
 The [Phase 8 parts and construction study](PARTS.md) uses [phase8.json](phase8.json). Open build/parts/index.html for the searchable registry and five comparison drafts.
 
 Start with the [Phase 7 project workflow](UNIFIED.md) and [example brief](phase7.json). Open build/unified/index.html after generation.

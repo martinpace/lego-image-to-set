@@ -68,7 +68,7 @@ def roadgear(h,stations,selection,bounds,shaft_id):
         groups.append(parts)
     return groups
 
-def shell(n,paint=O):
+def shell(n,paint=O,*,taper=False,lamps=False,fastback=False,carbon=False,mirror=False,inlet=False):
     require(n in (28,30,32),"unsupported length")
     h=Hull()
     a=h.add
@@ -80,9 +80,9 @@ def shell(n,paint=O):
             a("3034",B,-7,z,0)
             a("3795",B,1,z,0)
         elif z==0:
-            for x in (-6,3):
+            for x in (-5,3) if taper else (-6,3):
                 a("3022",B,x,z,0)
-                a("3023b",B,x+2,z,0,1)
+                if not taper:a("3023b",B,x+2,z,0,1)
         elif z<4 or 10<=z<tail or z>=n-4:
             for x in (-7,3):a("3020",B,x,z,0)
     # Lap each floor seam along the center keel and across the outriggers.
@@ -98,7 +98,10 @@ def shell(n,paint=O):
         else:
             a("3007",B,-4,z,1)
             for x in (-7,6):a("3004",paint,x,z,1,1)
-        for x in (-6,4):a("3003",B,x,z,1)
+        if taper and z==0:
+            for x in (-5,4):a("3004",B,x,0,1,1)
+        else:
+            for x in (-6,4):a("3003",B,x,z,1)
     for z in (4,n-10):
         for x in (-3,-1,1):
             a("3795",B,x,z,4,1)
@@ -109,14 +112,22 @@ def shell(n,paint=O):
             a("3795",paint,1,j,9)
     for z in (0,n-4):
         if z==0:
-            for x in (-6,0):a("3795",paint,x,0,4)
+            if taper:
+                a("3020",paint,-5,0,4)
+                a("3795",paint,-1,0,4)
+            else:
+                for x in (-6,0):a("3795",paint,x,0,4)
             a("3034",paint,-7,2,4)
             a("3795",paint,1,2,4)
-            for x in range(-6,6):
-                a("50950",paint,x,0,5)
+            for x in range(-5 if taper else -6,5 if taper else 6):
+                a("50950",B if carbon and abs(x+.5)<1 else paint,x,0,5)
+            if taper:
+                for x in (-6,5):a("11477",paint,x,1,5)
             for x in (-7,-5,-3,-1,1,3,5):
                 a("3004",paint,x,3,5)
-                a("15068",47 if x in (-5,3) else paint,x,2,8)
+                if lamps and x in (-5,3):
+                    for u in (x,x+1):a("11477",47 if abs(u+.5)>4 else B,u,2,8)
+                else:a("15068",47 if x in (-5,3) else B if carbon and x==-1 else paint,x,2,8)
             for x in (-7,6):a("11477",paint,x,1,5)
             continue
         for x in (-7,1):a("3032",paint,x,z,4)
@@ -137,10 +148,14 @@ def shell(n,paint=O):
                     a("3298",B if -2<=x<2 else paint,x,z,13,2)
                     a("3069b",B,x,z,16)
                 a("50950",paint,x,z+3,10,2)
+            elif z==4 and lamps and abs(x+.5) in (4.5,5.5):
+                a("11477",47 if abs(x+.5)==5.5 else B,x,z,10)
+                a("93273",paint,x,z+2,10)
             elif abs(x+.5)>4:
                 a("50950",c,x,z,10)
                 a("50950",c,x,z+3,10,2)
             else:
+                c=B if carbon and abs(x+.5)<1 else c
                 a("11477",c,x,z,10)
                 a("93273",B if abs(x+.5)==3.5 else c,x,z+2,10)
     for z in (10,tail-2):
@@ -155,15 +170,17 @@ def shell(n,paint=O):
                 start=12
             for j in range(start,tail,4):a("3010" if tail-j>=4 else "3004",paint,u,j,4,1)
         for z in range(10,tail,2):
-            for j in (z,z+1):a("3622",B if z==tail-4 else paint,x,j,7)
-            if z==12:
+            vent=tail-(2 if inlet else 4)
+            for j in (z,z+1):a("3622",B if z==vent else paint,x,j,7)
+            if z==(10 if mirror else 12):
                 edge=-8 if x<0 else 4
                 a("3020",paint,edge,z,10)
                 a("15068",B,-8 if x<0 else 6,z,11)
                 a("15068",paint,-6 if x<0 else 4,z,11)
                 continue
-            a("15068",paint,x,z,10,2 if z>=14 else 0)
-            a("11477",B if z==tail-4 else paint,x+2,z,10)
+            trim=B if carbon and z==vent else paint
+            a("15068",trim,x,z,10,2 if z>=14 else 0)
+            a("11477",B if z==vent else paint,x+2,z,10)
     # Removable black top on rear bulkhead, open side windows.
     for x in (-4,2):
         a("3003",B,x,tail-2,10)
@@ -174,6 +191,10 @@ def shell(n,paint=O):
     for x in (-3,1):a("4079",B,x,tail-5,1)
     h.split=len(h.parts)
     a("41539",B,-4,tail-8,16)
+    if fastback:
+        for x in range(-4,4):
+            for z in (tail-8,tail-4):a("2431",B,x,z,17,1)
+        return h
     a("3035",B,-4,tail-6,17)
     for x in range(-4,4):
         a("11477",B,x,tail-8,17)
@@ -181,9 +202,9 @@ def shell(n,paint=O):
         a("11477",B,x,tail-2,17,2)
     return h
 
-def generate(n,ev,b):
+def generate(n,ev,b,**style):
     require(n>=30,"cabin needs ten studs")
-    h=shell(n,ev["paint"])
+    h=shell(n,ev["paint"],**style)
     report=h.audit()
     chosen=ev["selected"]
     report["shafts"]=shaft_options(b,60,[20,20],20)

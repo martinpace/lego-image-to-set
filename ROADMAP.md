@@ -2,6 +2,8 @@
 
 ## Current direction
 
+[Phase 9](CREATIVE.md) compares real CAD variants under three camera assumptions per reference. Next, Phase 10 should connect owner-selected concepts to production drafts. Bind each decision to its exact model, resolve coupe axle insertion and ranch module placement, then regenerate sequence, illustrations and reconciled inventories from that revision. Keep unresolved fit, physical validation and live supply visible. Until selection, use clearly marked test fixtures. Continue with an unseen-input end-to-end benchmark after production integration.
+
 [Phase 8](PARTS.md) implemented within bounded rectangular assemblies and two explicit glazing and lamp rules. Phase 9 should compare reference-aligned views, silhouettes, visible seams and material tradeoffs across the ranch and coupe directions. Show creative alternatives for selection. Carry forward the unverified sourcing, handling and motion limits.
 
 [Phase 7 integration](UNIFIED.md) now carries two assisted families from one brief through revision comparison, CAD rendering, inventory, supply checks and assembly drafts. Next, prioritize Phase 8 parts and construction intelligence. Replace family-specific substitutions with shared assembly interfaces, compare actual availability and rerun geometry checks for new placements. Then extend concept review, production instructions and unseen-input testing. Earlier directions below are historical.

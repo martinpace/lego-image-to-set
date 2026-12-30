@@ -33,7 +33,7 @@ def build(name,source=None):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber","scene","match","assemble","resources","fidelity","refine","mechanics","vehicle","unified","parts"))
+    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber","scene","match","assemble","resources","fidelity","refine","mechanics","vehicle","unified","parts","creative"))
     arg.add_argument("--view",type=Path,help="Calibrated hall or radial architecture JSON")
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
@@ -43,6 +43,19 @@ if __name__=="__main__":
     arg.add_argument("--policy",type=Path,help="Interior search limits and locked steps JSON")
     arg.add_argument("--prior",type=Path,help="Parent design study directory")
     a=arg.parse_args()
+    if a.project=="creative":
+        if any((a.source,a.view,a.snapshot,a.interior,a.supplement,a.supports,a.prior)):
+            arg.error("creative accepts only optional --policy REVIEW")
+        from creative_review import publish
+        if not a.policy:
+            from creative_score import assess,refine
+            from creative_check import shortlist,records,check
+            assess()
+            assess(refine,"refined.json")
+            for row in shortlist(records()):
+                check(row)
+        publish(a.policy)
+        raise SystemExit(0)
     if a.project=="parts":
         if not a.source or any((a.view,a.policy,a.snapshot,a.interior,a.supplement,a.supports,a.prior)):
             arg.error("parts requires --source BRIEF")
