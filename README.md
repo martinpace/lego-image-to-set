@@ -19,6 +19,8 @@ Run `./inspect_tower.ps1` after generation on the approved LeoCAD installation t
 
 ## Project guide
 
+- [Scene scale and resource comparison](RESOURCES.md) covers the 48-option ranch study.
+
 - [Removable scene modules](ASSEMBLY.md) combine a host model with props, terrain and a matched animal.
 
 - [Character and animal matching](MATCHING.md) covers isolated figure studies and specialized accessories.

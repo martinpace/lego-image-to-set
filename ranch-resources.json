@@ -1,0 +1,53 @@
+{
+  "widths": [
+    40,
+    44,
+    48
+  ],
+  "depths": [
+    16,
+    20
+  ],
+  "bridge": 8,
+  "foreground": [
+    1,
+    1.8
+  ],
+  "weights": {
+    "door": 2,
+    "gable": 3,
+    "roof": 1,
+    "wheel": 2,
+    "horse": 2
+  },
+  "detail_penalty": 0.08,
+  "lean": {
+    "Casks": [
+      "stone",
+      "leaves"
+    ],
+    "Equipment": [
+      "stone"
+    ],
+    "Horse": [
+      "stone",
+      "leaves"
+    ]
+  },
+  "scenarios": {
+    "Scale priority": {},
+    "Compact shelf": {
+      "width": 56,
+      "depth": 35
+    },
+    "Piece study": {
+      "pieces": 1442
+    },
+    "Minimum count": {
+      "objective": "pieces"
+    },
+    "USD sensitivity": {
+      "cents": 30000
+    }
+  }
+}

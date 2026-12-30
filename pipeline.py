@@ -33,7 +33,7 @@ def build(name,source=None):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber","scene","match","assemble"))
+    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber","scene","match","assemble","resources"))
     arg.add_argument("--view",type=Path,help="Calibrated hall or radial architecture JSON")
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
@@ -43,6 +43,12 @@ if __name__=="__main__":
     arg.add_argument("--policy",type=Path,help="Interior search limits and locked steps JSON")
     arg.add_argument("--prior",type=Path,help="Parent design study directory")
     a=arg.parse_args()
+    if a.project=="resources":
+        if not all((a.source,a.view,a.policy,a.snapshot,a.supplement,a.prior)) or a.interior or a.supports:
+            arg.error("resources requires --source INTENT --view SCENE --policy POLICY --snapshot PRICES --supplement HORSE --prior PLAN")
+        from scale_study import build
+        build(a.source,a.view,a.policy,a.snapshot,a.supplement,a.prior)
+        raise SystemExit
     if a.project=="assemble":
         if not all((a.view,a.source,a.prior)) or any((a.policy,a.snapshot,a.interior,a.supports)):
             arg.error("assemble requires --view PLAN --source SCENE --prior HOST [--supplement ANIMAL]")

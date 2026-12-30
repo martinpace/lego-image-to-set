@@ -2,6 +2,10 @@
 
 ## Current position
 
+[Scene resource study](RESOURCES.md) implemented at build/resources/d08c1f4bf444e367/compare.html. 48 inventories reconciled, five LeoCAD comparisons and 107 tests passed. The 44 × 16 shell leads the dimensional study. Retain the original vignette for matched-view comparison. No complete pricing, new physical evidence or permission changes.
+
+## Assembly benchmark
+
 [Removable vignette](ASSEMBLY.md) implemented at build/vignette/3ef807abc02992de/review.html. Four separate assemblies, 1,640 pieces, 55 variants reconciled with LeoCAD. 102 tests passed. Next compare scene-wide scale and resources. Detailed fit, supply and physical proof remain open. Approval boundaries unchanged.
 
 ## Previous benchmark
