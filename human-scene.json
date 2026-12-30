@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "image_sha256": "1da99ac6511d64ced276ef01e23011c857313a59e66d0ca641562c1a13a8211f",
+  "frame": [
+    600,
+    900
+  ],
+  "basis": [
+    160,
+    428,
+    3
+  ],
+  "scopes": [
+    "Portrait"
+  ],
+  "review": "Isolated standing figure. Three studs across the sleeves is a styling assumption. No handheld gear.",
+  "subjects": [
+    {
+      "id": "person",
+      "kind": "human",
+      "box": [
+        158,
+        39,
+        435,
+        863
+      ],
+      "importance": 5,
+      "confidence": "high",
+      "first": 0,
+      "plan": [
+        0,
+        0,
+        4,
+        3
+      ],
+      "relation": "",
+      "pieces": null,
+      "evidence": "Standing frontally, legs apart, hands in pockets.",
+      "strategy": "Standard minifigure with relaxed arms."
+    },
+    {
+      "id": "hair",
+      "kind": "detail",
+      "box": [
+        248,
+        39,
+        329,
+        104
+      ],
+      "importance": 5,
+      "confidence": "high",
+      "first": 0,
+      "plan": null,
+      "relation": "on person",
+      "pieces": null,
+      "evidence": "Short dark tousled hair.",
+      "strategy": "Black short hair."
+    },
+    {
+      "id": "face",
+      "kind": "detail",
+      "box": [
+        247,
+        80,
+        333,
+        169
+      ],
+      "importance": 5,
+      "confidence": "high",
+      "first": 0,
+      "plan": null,
+      "relation": "on person",
+      "pieces": null,
+      "evidence": "Trimmed full beard and a neutral expression.",
+      "strategy": "Prefer a printed beard."
+    },
+    {
+      "id": "shirt",
+      "kind": "detail",
+      "box": [
+        159,
+        161,
+        428,
+        425
+      ],
+      "importance": 5,
+      "confidence": "high",
+      "first": 0,
+      "plan": null,
+      "relation": "on person",
+      "pieces": null,
+      "evidence": "Plain black short sleeves.",
+      "strategy": "Preserve the unprinted front."
+    },
+    {
+      "id": "jeans",
+      "kind": "detail",
+      "box": [
+        180,
+        410,
+        425,
+        806
+      ],
+      "importance": 5,
+      "confidence": "high",
+      "first": 0,
+      "plan": null,
+      "relation": "on person",
+      "pieces": null,
+      "evidence": "Blue denim, faded patches and dark belt.",
+      "strategy": "Plain blue legs."
+    },
+    {
+      "id": "shoes",
+      "kind": "detail",
+      "box": [
+        158,
+        793,
+        435,
+        863
+      ],
+      "importance": 2,
+      "confidence": "high",
+      "first": 0,
+      "plan": null,
+      "relation": "on person",
+      "pieces": null,
+      "evidence": "Brown lace-up shoes.",
+      "strategy": "Prefer printed shoes if compatible."
+    }
+  ]
+}

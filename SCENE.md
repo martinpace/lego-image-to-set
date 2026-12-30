@@ -35,4 +35,4 @@ Copy [ranch-scene.json](ranch-scene.json) for a new local study. An AI assistant
 - Plans are [x, z, width, depth] in studs with positive z toward the viewer. They are manually proposed reservations. Overlap can indicate different heights or a conflict. No collision, support, pose or access check runs here.
 - Assign incremental piece ranges once per subject, excluding separately counted accessories. Unknown ranges propagate to unknown totals. Omit the model field and --prior together for an unbuilt scene. One optional pinned flat LDraw component can supply a measured count. This does not revalidate its geometry.
 
-The synthetic pilot and tool test checks transfer of the data structure only. A clear human or humanoid reference and genuine variant comparison remain necessary.
+The synthetic pilot and tool test checks transfer of the data structure only. The [matching study](MATCHING.md) adds WebP input and a separate real portrait.

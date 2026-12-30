@@ -1,0 +1,69 @@
+{
+  "scene_sha256": "0a97cffb7082f064a85fb7820f22c8e96c240f5c5fb1d3858e49ee7fb3b5c97f",
+  "portrait": true,
+  "scope": "Portrait",
+  "slots": {
+    "legs": {
+      "subject": "jeans",
+      "required": [
+        "blue"
+      ],
+      "weights": {
+        "full": 2,
+        "brown-shoes": 1,
+        "belt": 1
+      },
+      "offset": [
+        0,
+        32,
+        0
+      ]
+    },
+    "torso": {
+      "subject": "shirt",
+      "required": [
+        "black",
+        "plain"
+      ],
+      "weights": {
+        "short-sleeves": 2
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    "head": {
+      "subject": "face",
+      "required": [
+        "yellow"
+      ],
+      "weights": {
+        "beard": 5,
+        "neutral": 1
+      },
+      "offset": [
+        0,
+        -24,
+        0
+      ]
+    },
+    "hat": {
+      "subject": "hair",
+      "required": [
+        "short"
+      ],
+      "weights": {
+        "black": 3,
+        "tousled": 2
+      },
+      "offset": [
+        0,
+        -24,
+        0
+      ]
+    }
+  },
+  "note": "Classic yellow styling. The brown beard print is lighter and happier than the reference. Black arms imply long sleeves. Plain blue legs omit fading, belt and brown shoes. Standard hands remain outside the pockets."
+}

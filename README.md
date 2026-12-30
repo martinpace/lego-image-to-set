@@ -19,6 +19,8 @@ Run `./inspect_tower.ps1` after generation on the approved LeoCAD installation t
 
 ## Project guide
 
+- [Character and animal matching](MATCHING.md) covers isolated figure studies and specialized accessories.
+
 - [Progress](STATUS.md) and [milestones](ROADMAP.md)
 - [Architecture](ARCHITECTURE.md) and [technology evidence](RESEARCH.md)
 - [Decisions and approvals](DECISIONS.md) and [agent rules](AGENTS.md)

@@ -1,0 +1,41 @@
+{
+  "slots": {
+    "legs": {
+      "required": [
+        "full"
+      ],
+      "weights": {
+        "black": 2
+      }
+    },
+    "torso": {
+      "required": [],
+      "weights": {
+        "blue": 3
+      }
+    },
+    "head": {
+      "required": [
+        "yellow"
+      ],
+      "weights": {
+        "smile": 2,
+        "clean": 1
+      }
+    },
+    "hat": {
+      "required": [],
+      "weights": {
+        "helmet": 4,
+        "yellow": 1
+      }
+    },
+    "tool": {
+      "required": [],
+      "weights": {
+        "pickaxe": 4
+      }
+    }
+  },
+  "note": "Synthetic test only. Smiling yellow miner in a blue shirt, black trousers and yellow safety helmet holding a pickaxe. No source character or verified variants."
+}

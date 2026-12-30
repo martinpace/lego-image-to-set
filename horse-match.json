@@ -1,0 +1,39 @@
+{
+  "comparison": "brick_horse",
+  "scene_sha256": "d5560a51dc11b4cd9e1229e756bc07bf414fafb5b02f09258eb2ac2abae5a45e",
+  "scope": "Vignette",
+  "slots": {
+    "body": {
+      "subject": "horse",
+      "required": [
+        "equine",
+        "adult"
+      ],
+      "weights": {
+        "dark": 5,
+        "bridle": 2,
+        "expressive": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    "seat": {
+      "subject": "tack",
+      "required": [
+        "raised"
+      ],
+      "weights": {
+        "brown": 1
+      },
+      "offset": [
+        0,
+        -8,
+        0
+      ]
+    }
+  },
+  "note": "Dark coat and raised saddle are visible. Brown leather and the more natural leg pose are preferences. The printed bridle is approximate. No reins, packs or rider added."
+}

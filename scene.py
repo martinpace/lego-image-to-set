@@ -38,7 +38,7 @@ def compile_scene(doc, image, model=None):
                 and all(len(r) == 15 and r[-1].lower().endswith(".dat") for r in parts), "flat LDraw only")
     with Image.open(io.BytesIO(image)) as photo:
         w, h = photo.size
-        require([w,h] == doc["frame"] and photo.format in ("JPEG","PNG"), "frame or format")
+        require([w,h] == doc["frame"] and photo.format in ("JPEG","PNG","WEBP"), "frame or format")
         require(vector(doc["basis"],3) and 0 <= left < right <= w and studs > 0, "scale")
         for item in doc["subjects"]:
             key = item["id"]

@@ -2,7 +2,7 @@
 
 ## Current position
 
-[Assisted scene interpretation](SCENE.md) implemented. Local review at build/scene/5d835e869c11e367/review.html compares 16 records and three scopes against the pinned 1,611-piece ranch. 90 tests passed. Only the house exists in CAD. Next compare horse and tack representations in the vignette. Character matching, mixed-scene engineering and complete pricing remain open. Approval boundaries and deferred physical testing are unchanged.
+[Character and animal matching](MATCHING.md) implemented after [scene interpretation](SCENE.md). 97 tests passed. Local reviews under build/matches are f171320f607b97df for the horse and 4eb758fe282b2fb1 for the separate human. The house remains unchanged. Next test placement, footing and props with a deeper horse reservation. Detailed fit, pricing and physical checks remain open. Approval boundaries unchanged.
 
 ## Historical notes
 

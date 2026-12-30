@@ -4,7 +4,7 @@ import json
 
 
 def render(report, image):
-    mime = "jpeg" if image.startswith(b"\xff") else "png"
+    mime = "webp" if image.startswith(b"RIFF") else "jpeg" if image.startswith(b"\xff") else "png"
     return PAGE.replace("@image", mime+";base64,"+base64.b64encode(image).decode()).replace(
         "@report",json.dumps(report).replace("<","\\u003c"))
 

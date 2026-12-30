@@ -2,12 +2,12 @@
 
 ## Current direction
 
-The [scene design philosophy](VISION.md) is adopted. Phase 1 has a working assisted benchmark. Phase 2 is proposed next.
+The [scene design philosophy](VISION.md) is adopted. Phases 1 and 2 have working assisted benchmarks. Phase 3 is proposed next.
 
 | Phase | Evidence needed to move forward |
 | --- | --- |
 | 1. Interpret a mixed scene | [Ranch benchmark implemented](SCENE.md). Compare 16 records across three scopes. Semantic observations and placement hypotheses are supplied by an assistant or designer. |
-| 2. Match characters and animals | Compare genuine horse and tack options at the selected scale. Use a separate clear human or humanoid reference to test minifigure matching. Demonstrate how to handle an unavailable or anatomically unsuitable match. |
+| 2. Match characters and animals | [Curated matching implemented](MATCHING.md). Ranch horse, tack, separate human portrait and synthetic tool tests. Rejections cover missing anatomy and incompatible interfaces. Fit and current sourcing remain open. |
 | 3. Build props and surroundings | Place representative items such as a barrel, wheel and lantern. Test attachments, repetition, terrain support and clearances around the entrance. |
 | 4. Coordinate scale and resources | Compare a shared scale with deliberate simplifications. Reconcile all instances against any requested footprint, piece and price limits. Expose missing prices. |
 | 5. Measure visual fidelity | Compare model renders to the reference from a matched view. Check silhouette, spacing, occlusion and subject recognizability. Revisit ranch porch openness, siding and entry support here. |

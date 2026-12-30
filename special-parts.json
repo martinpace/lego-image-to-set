@@ -1,0 +1,268 @@
+{
+  "observed": "2026-12-29",
+  "items": [
+    {
+      "id": "denim",
+      "slot": "legs",
+      "file": "73200b.dat",
+      "color": 1,
+      "traits": [
+        "blue",
+        "full"
+      ],
+      "port": "standard",
+      "needs": {},
+      "history": "https://www.bricklink.com/v2/catalog/catalogitem.page?ccName=9341&id=940&idColor=7"
+    },
+    {
+      "id": "tee",
+      "slot": "torso",
+      "file": "76382p00.dat",
+      "color": 0,
+      "traits": [
+        "plain",
+        "black"
+      ],
+      "port": "standard",
+      "needs": {
+        "legs": "standard"
+      },
+      "history": "https://www.bricklink.com/v2/catalog/catalogitem.page?id=40688"
+    },
+    {
+      "id": "beard",
+      "slot": "head",
+      "file": "3626cp88.dat",
+      "color": 14,
+      "traits": [
+        "yellow",
+        "smile",
+        "beard"
+      ],
+      "port": "stud",
+      "needs": {
+        "torso": "standard"
+      },
+      "history": "https://www.bricklink.com/v2/catalog/catalogitem.page?ccName=6043832&id=90270&idColor=3"
+    },
+    {
+      "id": "tousled",
+      "slot": "hat",
+      "file": "40233.dat",
+      "color": 0,
+      "traits": [
+        "short",
+        "black",
+        "tousled"
+      ],
+      "port": "",
+      "needs": {
+        "head": "stud"
+      },
+      "history": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=40233"
+    },
+    {
+      "id": "articulated",
+      "slot": "body",
+      "file": "10509p02.dat",
+      "color": 0,
+      "traits": [
+        "adult",
+        "dark",
+        "equine",
+        "bridle",
+        "expressive"
+      ],
+      "port": "horse",
+      "needs": {},
+      "history": "https://www.bricklink.com/catalogItemIn.asp?P=10352c01pb03&colorID=11&in=S&ov=Y&srt=0&srtAsc=A&v=1"
+    },
+    {
+      "id": "classic",
+      "slot": "body",
+      "file": "4493c01.dat",
+      "color": 0,
+      "traits": [
+        "adult",
+        "dark",
+        "equine",
+        "bridle"
+      ],
+      "port": "horse",
+      "needs": {},
+      "history": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4493c01pb02"
+    },
+    {
+      "id": "foal",
+      "slot": "body",
+      "file": "82445p01.dat",
+      "color": null,
+      "traits": [
+        "young",
+        "equine"
+      ],
+      "port": "foal",
+      "needs": {},
+      "history": null
+    },
+    {
+      "id": "skeleton",
+      "slot": "body",
+      "file": "59228.dat",
+      "color": null,
+      "traits": [
+        "adult",
+        "skeletal"
+      ],
+      "port": "horse",
+      "needs": {},
+      "history": null
+    },
+    {
+      "id": "leather",
+      "slot": "seat",
+      "file": "4491b.dat",
+      "color": 70,
+      "traits": [
+        "raised",
+        "brown"
+      ],
+      "port": "",
+      "needs": {
+        "body": "horse"
+      },
+      "history": "https://www.bricklink.com/catalogItemIn.asp?P=4491b&colorID=88&in=A"
+    },
+    {
+      "id": "black",
+      "slot": "seat",
+      "file": "4491b.dat",
+      "color": 0,
+      "traits": [
+        "raised",
+        "black"
+      ],
+      "port": "",
+      "needs": {
+        "body": "horse"
+      },
+      "history": "https://www.bricklink.com/catalogItemIn.asp?P=4491b&colorID=11&in=A"
+    },
+    {
+      "id": "friends",
+      "slot": "seat",
+      "file": "93086.dat",
+      "color": null,
+      "traits": [
+        "raised"
+      ],
+      "port": "",
+      "needs": {
+        "body": "friends"
+      },
+      "history": null
+    },
+    {
+      "id": "grin",
+      "slot": "head",
+      "file": "3626cp01.dat",
+      "color": 14,
+      "traits": [
+        "clean",
+        "smile",
+        "yellow"
+      ],
+      "port": "stud",
+      "needs": {
+        "torso": "standard"
+      },
+      "history": null
+    },
+    {
+      "id": "workshirt",
+      "slot": "torso",
+      "file": "76382p00.dat",
+      "color": 1,
+      "traits": [
+        "blue",
+        "plain"
+      ],
+      "port": "standard",
+      "needs": {
+        "legs": "standard"
+      },
+      "history": null
+    },
+    {
+      "id": "legs",
+      "slot": "legs",
+      "file": "3815c01.dat",
+      "color": 0,
+      "traits": [
+        "black",
+        "full"
+      ],
+      "port": "standard",
+      "needs": {},
+      "history": null
+    },
+    {
+      "id": "helmet",
+      "slot": "hat",
+      "file": "30325.dat",
+      "color": 14,
+      "traits": [
+        "helmet",
+        "yellow"
+      ],
+      "port": "",
+      "needs": {
+        "head": "stud"
+      },
+      "history": null
+    },
+    {
+      "id": "hair",
+      "slot": "hat",
+      "file": "3901.dat",
+      "color": 0,
+      "traits": [
+        "short",
+        "black"
+      ],
+      "port": "",
+      "needs": {
+        "head": "stud"
+      },
+      "history": null
+    },
+    {
+      "id": "pick",
+      "slot": "tool",
+      "file": "3841.dat",
+      "color": 72,
+      "traits": [
+        "pickaxe"
+      ],
+      "port": "",
+      "needs": {
+        "torso": "standard"
+      },
+      "history": null
+    },
+    {
+      "id": "spade",
+      "slot": "tool",
+      "file": "3837.dat",
+      "color": 72,
+      "traits": [
+        "shovel"
+      ],
+      "port": "",
+      "needs": {
+        "torso": "standard"
+      },
+      "history": null
+    }
+  ]
+}
