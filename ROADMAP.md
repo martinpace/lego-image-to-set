@@ -2,7 +2,7 @@
 
 ## Current direction
 
-The [scene design philosophy](VISION.md) is adopted. Phases 1 through 5 have assisted benchmarks. [Closed-loop refinement](REFINEMENT.md) improved all three camera scores. The horse interface flags warrant specialized connector checks before relying on similar joints in phase 6.
+The [scene design philosophy](VISION.md) is adopted. Phases 1 through 5 have assisted benchmarks. [Closed-loop refinement](REFINEMENT.md) improved all three camera scores. [Connector studies](MECHANICS.md) cleared the stationary horse flags and tested joint motion. Phase 6 still needs a vehicle benchmark with retained axles, paired bearings, rolling clearance and occupant fit. Keep rotary contact flags explicit.
 
 | Phase | Evidence needed to move forward |
 | --- | --- |

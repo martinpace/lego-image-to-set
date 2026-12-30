@@ -33,15 +33,17 @@ public static class MeshReview {
         bool Inside(V x,V y,V p){
             return V.Dot(n,V.Cross(y-x,p-x))>eps*(y-x).Length();
         }
-        bool Pierce(V x,V y){
+        bool Pierce(V x,V y,Action<V> record){
             float u=Dist(x),v=Dist(y);
             if(!((u>eps && v< -eps)||(v>eps && u< -eps)))return false;
             V p=x+(y-x)*(u/(u-v));
-            return Inside(a,b,p)&&Inside(b,c,p)&&Inside(c,a,p);
+            if(!(Inside(a,b,p)&&Inside(b,c,p)&&Inside(c,a,p)))return false;
+            record?.Invoke(p);
+            return true;
         }
-        bool Edges(Tri t){return Pierce(t.a,t.b)||Pierce(t.b,t.c)||Pierce(t.c,t.a);}
-        public bool Cross(Tri t){
-            return box.Meets(t.box)&&Spans(t)&&t.Spans(this)&&(Edges(t)||t.Edges(this));
+        bool Edges(Tri t,Action<V> record){return Pierce(t.a,t.b,record)||Pierce(t.b,t.c,record)||Pierce(t.c,t.a,record);}
+        public bool Cross(Tri t,Action<V> record=null){
+            return box.Meets(t.box)&&Spans(t)&&t.Spans(this)&&(Edges(t,record)||t.Edges(this,record));
         }
     }
     class Node {
@@ -58,12 +60,12 @@ public static class MeshReview {
             int m=faces.Length/2;
             left=new Node(faces[..m]);right=new Node(faces[m..]);
         }
-        public int Hits(Node other){
+        public int Hits(Node other,Action<V> record=null){
             if(!box.Meets(other.box))return 0;
-            if(left!=null)return left.Hits(other)+right.Hits(other);
-            if(other.left!=null)return other.Hits(this);
+            if(left!=null)return left.Hits(other,record)+right.Hits(other,record);
+            if(other.left!=null)return other.Hits(this,record);
             int count=0;
-            foreach(var t in leaf)foreach(var f in other.leaf)if(t.Cross(f))count++;
+            foreach(var t in leaf)foreach(var f in other.leaf)if(t.Cross(f,record))count++;
             return count;
         }
     }
@@ -125,10 +127,15 @@ public static class MeshReview {
         Finish();
         if(pieces.Count!=ids.Length)throw new Exception("missing piece");
         using var report=new StreamWriter(prefix+"-pairs.csv");
+        using var witnesses=new StreamWriter(prefix+"-points.csv");
+        witnesses.WriteLine("group_a,group_b,x,y,z");
         report.WriteLine("group_a,group_b,crossings");
         for(int i=0;i<pieces.Count;i++)for(int j=0;j<i;j++){
             if(pieces[i].box.Meets(pieces[j].box,eps))
-                report.WriteLine($"{i},{j},{pieces[i].Hits(pieces[j])}");
+            {
+                int hits=pieces[i].Hits(pieces[j],p=>witnesses.WriteLine(FormattableString.Invariant($"{i},{j},{p.X},{-p.Z},{p.Y}")));
+                report.WriteLine($"{i},{j},{hits}");
+            }
         }
     }
 }

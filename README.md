@@ -19,6 +19,8 @@ Run `./inspect_tower.ps1` after generation on the approved LeoCAD installation t
 
 ## Project guide
 
+- [Specialized connector and motion studies](MECHANICS.md) cover the revised ranch horse, wagon wheel, hinges, axles and clips.
+
 - [Closed-loop visual refinement](REFINEMENT.md) documents the compact ranch revisions and remaining fit questions.
 
 - [Matched-view fidelity assessment](FIDELITY.md) compares three ranch models to the supplied screenshot.

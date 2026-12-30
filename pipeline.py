@@ -33,7 +33,7 @@ def build(name,source=None):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber","scene","match","assemble","resources","fidelity","refine"))
+    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber","scene","match","assemble","resources","fidelity","refine","mechanics"))
     arg.add_argument("--view",type=Path,help="Calibrated hall or radial architecture JSON")
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
@@ -43,6 +43,16 @@ if __name__=="__main__":
     arg.add_argument("--policy",type=Path,help="Interior search limits and locked steps JSON")
     arg.add_argument("--prior",type=Path,help="Parent design study directory")
     a=arg.parse_args()
+    if a.project=="mechanics":
+        if not a.source or any((a.policy,a.snapshot,a.interior,a.supplement,a.supports,a.view)):
+            arg.error("mechanics requires --source SCENE.ldr [--prior SCANNED_DIRECTORY]")
+        if a.prior:
+            from motion_report import study
+            study(a.prior,a.source)
+        else:
+            from mechanisms import build
+            build(a.source)
+        raise SystemExit
     if a.project=="refine":
         if not all((a.source,a.view,a.prior,a.supplement)) or any((a.policy,a.snapshot,a.interior,a.supports)):
             arg.error("refine requires --source IMAGE --view PLAN --prior FIDELITY --supplement ANIMAL")

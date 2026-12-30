@@ -2,6 +2,10 @@
 
 ## Current position
 
+[Specialized connectors](MECHANICS.md) implemented. See build/mechanics/485d054a15353674/review.html and study.zip. The 1,423-piece revision removes both original interface flags in its static pose. LeoCAD reconciled 58 variants. 170 diagnostic samples, 123 tests passed. Rotary contact flags remain open. No physical, live supply or approval changes.
+
+## Refinement benchmark
+
 [Closed-loop refinement](REFINEMENT.md) complete for the compact ranch. See build/refinement/86e8fc2523e265f8/review.html and audit.json. Three accepted edits, 1,419 pieces and 117 tests passed. House mesh and access checks passed. The scene retains two horse interface flags also seen in the baseline. Resolve footplate and saddle evidence before physical release. No approval changes.
 
 ## Visual benchmark
