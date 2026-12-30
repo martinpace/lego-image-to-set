@@ -33,7 +33,7 @@ def build(name,source=None):
 
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
-    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber"))
+    arg.add_argument("project",choices=("tower","chest","barracks","barracks-v2","barracks-v3","local","image","design","interpret","timber","scene"))
     arg.add_argument("--view",type=Path,help="Calibrated hall or radial architecture JSON")
     arg.add_argument("--source",type=Path)
     arg.add_argument("--supports",type=Path,help="Interior zone and support limits (JSON)")
@@ -43,6 +43,12 @@ if __name__=="__main__":
     arg.add_argument("--policy",type=Path,help="Interior search limits and locked steps JSON")
     arg.add_argument("--prior",type=Path,help="Parent design study directory")
     a=arg.parse_args()
+    if a.project=="scene":
+        if not a.source or not a.view or any((a.policy,a.snapshot,a.interior,a.supplement,a.supports)):
+            arg.error("scene requires --source IMAGE --view SCENE.json [--prior MODEL.ldr]")
+        from scene import build
+        build(a.source,a.view,a.prior)
+        raise SystemExit
     if a.project=="timber":
         if not a.source or not a.policy or any((a.view,a.prior,a.snapshot,a.interior,a.supplement,a.supports)):
             arg.error("timber requires --source INTENT.json --policy POLICY.json")

@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "image_sha256": "847906b72e4a75ca41be15eefbb9f3638a8bdf8180708e532920065da22ed3b3",
+  "frame": [1867,934],
+  "basis": [282,1444,40],
+  "model": {
+    "subject": "house",
+    "sha256": "af99abf5194ce45c0822dee152fb144c0778144f85fb341255bb1f825221c8cc"
+  },
+  "review": "No person, humanoid or vehicle is clearly visible. The horned skull is an ornament already represented in the house. The loose wheel alone does not establish a wagon.",
+  "scopes": [
+    "House",
+    "Vignette",
+    "Diorama"
+  ],
+  "subjects": [
+    {
+      "id": "house",
+      "kind": "architecture",
+      "box": [0,0,1700,820],
+      "importance": 5,
+      "confidence": "high",
+      "relation": "",
+      "first": 0,
+      "plan": [
+        -28,
+        -10,
+        56,
+        32
+      ],
+      "pieces": null,
+      "evidence": "Timber facade, open gable, rails and central steps. Left roof cropped.",
+      "strategy": "Reuse the 40 × 20 shell with canopies and porch."
+    },
+    {
+      "id": "horse",
+      "kind": "animal",
+      "box": [1580,495,1867,843],
+      "importance": 5,
+      "confidence": "high",
+      "relation": "right of house",
+      "first": 1,
+      "plan": [22,19,6,8],
+      "pieces": [1,8],
+      "evidence": "Dark coat, hindquarters nearest viewer, head angled away to left. Right edge cropped.",
+      "strategy": "Compare a molded dark horse against a compact brick build. Reserve turning room."
+    },
+    {
+      "id": "tack",
+      "kind": "accessory",
+      "box": [1632,519,1830,612],
+      "importance": 4,
+      "confidence": "medium",
+      "relation": "on horse",
+      "first": 1,
+      "plan": null,
+      "pieces": [1,4],
+      "evidence": "Raised saddle outline and straps. Exact rig unclear.",
+      "strategy": "Test a matching saddle and bridle after body selection."
+    },
+    {
+      "id": "barrels",
+      "kind": "prop",
+      "box": [227,593,437,713],
+      "importance": 4,
+      "confidence": "high",
+      "relation": "left of house",
+      "first": 1,
+      "plan": [
+        -22,
+        15,
+        7,
+        5
+      ],
+      "pieces": [4,14],
+      "evidence": "Upright and horizontal casks. Overlap obscures count.",
+      "strategy": "Group molded barrels and round caps. Restrain rolling pieces."
+    },
+    {
+      "id": "wheel",
+      "kind": "prop",
+      "box": [991,556,1096,663],
+      "importance": 4,
+      "confidence": "high",
+      "relation": "against house",
+      "first": 1,
+      "plan": [4,10,4,2],
+      "pieces": [1,5],
+      "evidence": "Spokes and pale rim to right of door.",
+      "strategy": "Try a spoked wheel with a concealed stop."
+    },
+    {
+      "id": "lantern",
+      "kind": "prop",
+      "box": [1101,375,1149,454],
+      "importance": 3,
+      "confidence": "medium",
+      "relation": "on house",
+      "first": 1,
+      "plan": [7,16,1,1],
+      "pieces": [2,6],
+      "evidence": "Hanging light shape on right post.",
+      "strategy": "Test a clip and transparent lamp."
+    },
+    {
+      "id": "wash",
+      "kind": "prop",
+      "box": [451,483,681,691],
+      "importance": 3,
+      "confidence": "medium",
+      "relation": "beside barrels",
+      "first": 2,
+      "plan": [
+        -14,
+        11,
+        5,
+        4
+      ],
+      "pieces": [5,18],
+      "evidence": "Tub, pail shapes and long handles. Uses uncertain.",
+      "strategy": "Nest round vessels and bars behind railing."
+    },
+    {
+      "id": "linen",
+      "kind": "prop",
+      "box": [1340,592,1408,702],
+      "importance": 2,
+      "confidence": "medium",
+      "relation": "on house",
+      "first": 2,
+      "plan": [14,17,2,1],
+      "pieces": [1,4],
+      "evidence": "Pale fabric across rail.",
+      "strategy": "Suggest a fold with a light tile."
+    },
+    {
+      "id": "laundry",
+      "kind": "prop",
+      "box": [1500,434,1612,548],
+      "importance": 3,
+      "confidence": "medium",
+      "relation": "under house",
+      "first": 2,
+      "plan": [21,8,6,1],
+      "pieces": [4,12],
+      "evidence": "Two pale hanging shapes below side canopy.",
+      "strategy": "Suspend paired flag elements if clearance permits."
+    },
+    {
+      "id": "box",
+      "kind": "prop",
+      "box": [1188,726,1303,807],
+      "importance": 2,
+      "confidence": "medium",
+      "relation": "beside house",
+      "first": 2,
+      "plan": [9,21,3,2],
+      "pieces": [1,6],
+      "evidence": "Open wooden box near stairs.",
+      "strategy": "Try a small crate outside the path."
+    },
+    {
+      "id": "yard",
+      "kind": "terrain",
+      "box": [0,814,1867,934],
+      "importance": 3,
+      "confidence": "high",
+      "relation": "around house",
+      "first": 2,
+      "plan": [
+        -32,
+        -16,
+        64,
+        48
+      ],
+      "pieces": [80,240],
+      "evidence": "Dusty open ground. Boundaries outside frame.",
+      "strategy": "Allow a modular plate base and sparse textured patches."
+    },
+    {
+      "id": "grass",
+      "kind": "vegetation",
+      "box": [0,670,377,876],
+      "importance": 2,
+      "confidence": "high",
+      "relation": "on yard",
+      "first": 2,
+      "plan": [
+        -29,
+        21,
+        11,
+        5
+      ],
+      "pieces": [8,24],
+      "evidence": "Dry clumps left foreground.",
+      "strategy": "Cluster short tan stems."
+    },
+    {
+      "id": "tree",
+      "kind": "vegetation",
+      "box": [1300,70,1729,447],
+      "importance": 3,
+      "confidence": "high",
+      "relation": "behind house",
+      "first": 2,
+      "plan": [19,-16,10,6],
+      "pieces": [24,80],
+      "evidence": "Green crown above right roof. Trunk hidden.",
+      "strategy": "Compress to a partial canopy on a braced trunk."
+    },
+    {
+      "id": "shed",
+      "kind": "architecture",
+      "box": [39,492,282,642],
+      "importance": 2,
+      "confidence": "low",
+      "relation": "behind house",
+      "first": 2,
+      "plan": [
+        -32,
+        -16,
+        10,
+        5
+      ],
+      "pieces": [20,60],
+      "evidence": "Separate roof at left. Extent and attachment unclear.",
+      "strategy": "Suggest a shallow backdrop if recognizable from front."
+    },
+    {
+      "id": "hills",
+      "kind": "background",
+      "box": [0,363,203,454],
+      "importance": 1,
+      "confidence": "medium",
+      "relation": "behind house",
+      "first": null,
+      "plan": null,
+      "pieces": null,
+      "evidence": "Distant rocky horizon.",
+      "strategy": "Omit distant scenery to preserve foreground depth."
+    },
+    {
+      "id": "sky",
+      "kind": "background",
+      "box": [0,0,570,300],
+      "importance": 1,
+      "confidence": "high",
+      "relation": "above house",
+      "first": null,
+      "plan": null,
+      "pieces": null,
+      "evidence": "Blue sky.",
+      "strategy": "Use display lighting instead of a solid backdrop."
+    }
+  ]
+}

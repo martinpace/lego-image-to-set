@@ -2,11 +2,11 @@
 
 ## Current direction
 
-The [scene design philosophy](VISION.md) is adopted. The following work is proposed in priority order. Discuss the ranch experiment before implementation.
+The [scene design philosophy](VISION.md) is adopted. Phase 1 has a working assisted benchmark. Phase 2 is proposed next.
 
 | Phase | Evidence needed to move forward |
 | --- | --- |
-| 1. Interpret a mixed scene | Review the ranch subjects against the screenshot. Compare house alone, a vignette and a broader diorama using the same observations. Show the horse, props, uncertainties and reasons for exclusions. |
+| 1. Interpret a mixed scene | [Ranch benchmark implemented](SCENE.md). Compare 16 records across three scopes. Semantic observations and placement hypotheses are supplied by an assistant or designer. |
 | 2. Match characters and animals | Compare genuine horse and tack options at the selected scale. Use a separate clear human or humanoid reference to test minifigure matching. Demonstrate how to handle an unavailable or anatomically unsuitable match. |
 | 3. Build props and surroundings | Place representative items such as a barrel, wheel and lantern. Test attachments, repetition, terrain support and clearances around the entrance. |
 | 4. Coordinate scale and resources | Compare a shared scale with deliberate simplifications. Reconcile all instances against any requested footprint, piece and price limits. Expose missing prices. |

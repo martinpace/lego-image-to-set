@@ -2,7 +2,7 @@
 
 ## Current position
 
-The owner adopted [scene-level design](VISION.md). Documentation only. The latest working benchmark is the [40-stud ranch](RANCH.md). Its interpretation treated the horse and props as context. The digital house remains a standalone component. General scene interpretation, character matching and mixed-scene validation remain open. Discuss [the proposed ranch experiment](ROADMAP.md) before implementing it. Approval boundaries and deferred physical testing are unchanged.
+[Assisted scene interpretation](SCENE.md) implemented. Local review at build/scene/5d835e869c11e367/review.html compares 16 records and three scopes against the pinned 1,611-piece ranch. 90 tests passed. Only the house exists in CAD. Next compare horse and tack representations in the vignette. Character matching, mixed-scene engineering and complete pricing remain open. Approval boundaries and deferred physical testing are unchanged.
 
 ## Historical notes
 

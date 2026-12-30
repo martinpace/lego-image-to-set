@@ -2,7 +2,7 @@
 
 Turn screenshots, photographs and drawings into physically buildable custom LEGO sets. The designer can request a single subject, a small vignette or an entire scene. People, aliens, animals, vehicles and props can carry as much of the scene's identity as a building.
 
-The [design philosophy](VISION.md) defines the goal. The [roadmap](ROADMAP.md) separates proposed capabilities from completed studies. Today the project supports digital engineering studies and assisted architectural interpretation. General scene interpretation is proposed.
+The [design philosophy](VISION.md) defines the goal. The [roadmap](ROADMAP.md) separates proposed capabilities from completed studies. The [scene study](SCENE.md) compares three scopes from one assisted interpretation.
 
 ## Run the original tower baseline locally in PowerShell
 
