@@ -1,0 +1,258 @@
+{
+  "image_sha256": "d181ffe0c79649a646848b179acc81f436bc344b9ae878cd00b790dc594a56db",
+  "frame": [
+    2880,
+    1920
+  ],
+  "version": 1,
+  "scopes": [
+    "Exterior"
+  ],
+  "basis": [
+    318,
+    2688,
+    30
+  ],
+  "review": "Assisted. 30 studs is a display assumption.",
+  "subjects": [
+    {
+      "id": "truck",
+      "kind": "pickup",
+      "box": [
+        318,
+        295,
+        2688,
+        1725
+      ],
+      "evidence": "Dark red pickup facing left. No visible occupants.",
+      "relation": "",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": [
+        0,
+        0,
+        30,
+        14
+      ]
+    },
+    {
+      "id": "front",
+      "kind": "wheel",
+      "box": [
+        1337,
+        1107,
+        1781,
+        1724
+      ],
+      "evidence": "Near front tire, upper edge estimated in shadow.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "rear",
+      "kind": "wheel",
+      "box": [
+        2368,
+        1015,
+        2611,
+        1459
+      ],
+      "evidence": "Foreshortened rear tire with partly concealed top.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "bed",
+      "kind": "cargo bed",
+      "box": [
+        2325,
+        679,
+        2674,
+        853
+      ],
+      "evidence": "Low separate bed rail behind cab. Interior obscured.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "glass",
+      "kind": "side windows",
+      "box": [
+        1787,
+        470,
+        2299,
+        756
+      ],
+      "evidence": "Two near-side bays.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "cab",
+      "kind": "crew cab",
+      "box": [
+        1730,
+        430,
+        2382,
+        1200
+      ],
+      "evidence": "Two door rows.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "screen",
+      "kind": "windshield",
+      "box": [
+        915,
+        450,
+        1820,
+        720
+      ],
+      "evidence": "Unsplit sloping glass.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "nose",
+      "kind": "grille and bumper",
+      "box": [
+        340,
+        823,
+        1096,
+        1443
+      ],
+      "evidence": "Wide black grille.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "trim",
+      "kind": "doors",
+      "box": [
+        2056,
+        800,
+        2350,
+        891
+      ],
+      "evidence": "Two visible handles.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "mirror",
+      "kind": "mirrors",
+      "box": [
+        1800,
+        673,
+        2045,
+        785
+      ],
+      "evidence": "Black near mirror.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "mast",
+      "kind": "antenna",
+      "box": [
+        1883,
+        295,
+        1952,
+        432
+      ],
+      "evidence": "One rear roof aerial.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "step",
+      "kind": "running board",
+      "box": [
+        1760,
+        1173,
+        2335,
+        1365
+      ],
+      "evidence": "Black side step.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "hood",
+      "kind": "long hood",
+      "box": [
+        416,
+        690,
+        1710,
+        860
+      ],
+      "evidence": "Raised creases.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    }
+  ]
+}

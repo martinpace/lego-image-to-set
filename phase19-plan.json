@@ -1,0 +1,20 @@
+{
+  "prediction": "Left-facing utility. Likely exceeds 20 stud wheelbase and cannot represent cargo bed.",
+  "silhouette": [
+    "left facing",
+    "long hood",
+    "two-row cab",
+    "low separate cargo bed"
+  ],
+  "details": [
+    "dark red",
+    "two side bays",
+    "one antenna",
+    "unsplit glass",
+    "grille and bumper",
+    "mirrors",
+    "two handles",
+    "running board"
+  ],
+  "gate": "Require complete brief and every silhouette feature. No CAD means unscored. No resizing or fallback model."
+}

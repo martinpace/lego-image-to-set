@@ -11,7 +11,7 @@ from vehicle_study import retention,bounds_fn,Library
 
 # Station ranges in studs, wheel diameter and compatible architecture.
 PLATFORMS={"convertible":(range(16,29,2),4.618,"open"),"gt":((16,18),4.618,"roofed"),
-           "carrier":((14,16,18),8,"low"),"utility":((14,16,18,20),8,"tall")}
+           "carrier":((14,16,18),8,"low"),"utility":(range(14,31,2),8,"tall")}
 
 def rank(ratio,projection,architecture):
     trials=[]
@@ -23,7 +23,7 @@ def rank(ratio,projection,architecture):
 
 def architecture(labels):
     votes={
-        "tall":len(labels & {"utility truck","side windows","split windshield","roof module","short hood"}),
+        "tall":len(labels & {"utility truck","side windows","split windshield","roof module","short hood","pickup","cargo bed","crew cab"}),
         "low":len(labels & {"carrier","vision slit","roof station"}),
         "roofed":len(labels & {"gt","racecar","rear wing","enclosed cockpit"}),
         "open":len(labels & {"convertible","open cockpit"})}
@@ -57,10 +57,16 @@ def interpret(doc):
     require(.45<=projection<=1,"wheel aspect outside utility range")
     ev=recognize(scene,image=np.asarray(Image.open(photo).convert("L")),projection=projection)
     labels={item["kind"] for item in scene["subjects"].values()}
-    trials=rank(ev["screen_ratio"],projection,architecture(labels))
+    # A midpoint scale is uncertain when wheel sizes differ. Compare two
+    # estimates and reject a spread larger than one axle spacing increment.
+    a,b=[f["diameter"] for f in ev["wheel_fits"]]
+    ratio=ev["screen_ratio"]
+    estimates=[8*ratio/projection,8*ratio/projection*(a+b)/(2*math.sqrt(a*b))]
+    require(estimates[1]-estimates[0]<=2,"uncertain axle spacing")
+    trials=rank(sum(estimates)*projection/16,projection,architecture(labels))
     require(trials[0]["family"]=="utility","incompatible utility architecture")
     require(trials[0]["error"]<.25,"no suitable wheelbase")
-    return scene,dict(projection=projection,wheels=ev["wheel_fits"],front=ev["front"],
+    return scene,dict(span_estimates=estimates,projection=projection,wheels=ev["wheel_fits"],front=ev["front"],
                       screen_ratio=ev["screen_ratio"],trials=trials,wheelbase=trials[0]["span"],observed=sorted(labels))
 
 def resolve(settings,labels):
@@ -71,6 +77,10 @@ def resolve(settings,labels):
                  roof_module="roof module" in labels,antennas=2 if "antennas" in labels else 0,
                  split="split windshield" in labels,mirrors="mirrors" in labels,doors="doors" in labels,
                  hood=8 if "short hood" in labels else 10)
+    if "cargo bed" in labels or "bed" in settings:
+        options.update(bed=8 if "cargo bed" in labels else 0,
+                       rows=2 if "crew cab" in labels else 1,
+                       boards="running board" in labels,arches=True)
     return options|settings
 
 def segments(length,limit=8):
@@ -91,6 +101,7 @@ class Assembly:
         self.w=v["width"]//2
         self.deck=v["clearance"]
         self.start=v["hood"]
+        self.end=n-v.get("bed",0)
         self.calls=[]
         self.module="frame"
     def a(self,p,c,x,z,y,t=0):
@@ -119,9 +130,18 @@ class Assembly:
         for y in range(5,self.deck,3):
             for z in range(0,n,2):
                 if 10<=z<n-10:
+                    if y==5 and self.v.get("boards"):
+                        self.module="steps"
+                        for level in range(3):
+                            if self.w==8 and level!=1:
+                                for x in (-9,-3,3):self.a("3795",0,x,z,y+level)
+                            else:self.across(2*self.w+2,z,y+level,0,reverse=level==1)
+                        self.module="frame"
+                        continue
                     self.across(self.w*2,z,y,c if y>5 else 72,B,y==8)
                 elif z in (0,n-2) or y==self.deck-3:
-                    a("3007",c if z in (0,n-2) else 72,-4,z,y)
+                    nose=0 if self.v.get("bed") else c
+                    a("3007",nose if z in (0,n-2) else 72,-4,z,y)
                 else:
                     for x in (-4,2):a("3003",72,x,z,y)
         for z in range(0,n,2):
@@ -130,7 +150,7 @@ class Assembly:
                 length=self.w*2-8
                 a("3035",c,-self.w,start,self.deck)
                 a({4:"3031",6:"3032",8:"3035"}[length],c,8-self.w,start,self.deck)
-                self.across(self.w*2,-2 if not z else n,self.deck+1,c,B,True)
+                self.across(self.w*2,-2 if not z else n,self.deck+1,0 if self.v.get("bed") else c,B,True)
                 if z:self.across(self.w*2,n,self.deck+4,c)
             else:self.across(self.w*2,z,self.deck,c,reverse=(z%4==0))
     def lower(self):
@@ -140,25 +160,38 @@ class Assembly:
             for x in (-w,w-2):
                 for z in range(2,n-2,2):
                     mirror=self.v["mirrors"] and z==self.start+2 and y==self.deck+4
-                    handle=self.v["doors"] and z in (self.start+6,self.start+10) and y==self.deck+1
+                    handles=[self.start+6,self.start+10][:self.v.get("rows",2)]
+                    handle=self.v["doors"] and z in handles and y==self.deck+1
                     if mirror or handle:
                         a("11211",c,x if x<0 else x+1,z,y,1 if x<0 else 3)
                         a("3004",c,x+1 if x<0 else x,z,y,1)
-                    else:a("3003",c,x,z,y)
-            self.across(w*2,n-2,y,c,B,y==self.deck+4)
+                    else:
+                        arch=self.v.get("arches") and y==self.deck+1 and (z<10 or z>=n-10)
+                        a("3003",0 if arch else c,x,z,y)
+            if self.v.get("bed") and y==self.deck+4:
+                for x in (-w,w-2):a("3003",4,x,n-2,y)
+                self.across(w*2-4,n-2,y,c,B,True)
+            else:self.across(w*2,n-2,y,c,B,y==self.deck+4)
             for x in range(-w,w,2):
                 lamp=abs(x+1)==w-1 and y==self.deck+4
-                grille=abs(x+1)<=3 and self.v["grille"]
+                grille=(abs(x+1)<w-1 if self.v.get("bed") else abs(x+1)<=3) and self.v["grille"]
                 a("11211" if lamp else "2877" if grille else "3004",0 if grille else c,x,0,y)
                 a("3004",c,x,1,y)
             self.across(2*w-4,self.start-2,y,c,B)
+            if self.end<n:self.across(2*w-4,self.end-2,y,c,B)
         self.module="hood"
         for x in range(-w,w,2):
             self.rails(x,0,self.start,self.deck+7,c)
             for z in range(0,self.start,2):a("3068b",c,x,z,self.deck+8)
-        for z in range(self.start,n,2):self.across(2*w,z,self.deck+7,c,reverse=z%4==0)
+        for z in range(self.start,self.end,2):self.across(2*w,z,self.deck+7,c,reverse=z%4==0)
+        if self.end<n:
+            self.module="bed"
+            for z in range(self.end,n-2,2):
+                for x in range(-w+2,w-2,2):a("3068b",72,x,z,self.deck+1)
+                for x in (-w,w-2):a("3068b",0,x,z,self.deck+7)
+            for x in range(-w,w,2):a("3068b",0,x,n-2,self.deck+7)
     def cabin(self):
-        a,c,w,n=self.a,self.c,self.w,self.n
+        a,c,w,n=self.a,self.c,self.w,self.end
         h=self.v["cab_height"]
         s=self.start
         top=self.deck+8
@@ -215,8 +248,8 @@ class Assembly:
             a("11211",c,x,s+1,y)
             a("3069b",c,x,s+1,y+3)
         for x in (-5,4)[:self.v["antennas"]]:
-            a("3062b",c,x,self.n-3,y)
-            a("3957a",c,x,self.n-3,y+3)
+            a("3062b",c,x,self.end-3,y)
+            a("3957a",0 if self.end<self.n else c,x,self.end-3,y+3)
     def compile(self):
         self.frame()
         self.lower()
@@ -231,10 +264,12 @@ class Assembly:
 def generate(doc):
     scene,r=interpret(doc)
     v=resolve(doc["vehicle"],r["observed"])
-    require(set(v)==set("body paint width hood cab_height clearance windows roof_module lamps antennas split bumper grille mirrors doors".split()),"unknown or missing module")
+    fields=set("body paint width hood cab_height clearance windows roof_module lamps antennas split bumper grille mirrors doors".split())
+    if "bed" in v:fields.update(("bed","rows","boards","arches"))
+    require(set(v)==fields,"unknown or missing module")
     require(doc["scale"]=="minifigure" and len(doc["objects"])==1 and not doc["relations"],"vehicle only")
     obj=doc["objects"][0]
-    require(obj["style"]=="utility truck" and set(obj)=={"id","kind","style","face"},"vehicle requirements")
+    require(obj["style"] in ("utility truck","pickup") and set(obj)=={"id","kind","style","face"},"vehicle requirements")
     require(v["width"] in (12,14,16) and v["cab_height"] in (2,3,4) and v["hood"] in (6,8,10)
             and v["clearance"] in (14,17) and v["windows"] in range(5),"dimensions")
     require(v["lamps"] in range(4) and v["antennas"] in range(3) and all(type(v[k])==bool for k in ("split","bumper","grille","roof_module","mirrors","doors")),"equipment")
@@ -250,6 +285,16 @@ def generate(doc):
         ("grille and bumper",v["grille"] and v["bumper"]),("roof module",v["roof_module"]),
         ("three roof lamps",v["lamps"]==3),("antennas",v["antennas"]>0)]:
         if on:features.add(name)
+    if "bed" in v:
+        require(v["bed"] in range(0,17,2) and v["bed"]!=2 and v["rows"] in (1,2)
+                and type(v["boards"])==type(v["arches"])==bool,"body configuration")
+        end=n-v["bed"]
+        require(end>=v["hood"]+max(4+4*v["rows"],v["cab_height"]+3+3*v["windows"]),"cab run")
+        if v["bed"]:features.add("cargo bed")
+        if v["rows"]==2 and v["windows"]==2 and v["doors"]:features.add("crew cab")
+        if v["boards"]:features.add("running board")
+        if v["arches"]:features.add("arch trim")
+        r["stations"]=[0,v["hood"],end,n]
     require(set(doc["required"])<=features,"unmet truck requirements")
     h,tags=Assembly(v,n).compile()
     gear,axes=running_gear(h,[5,n-5])
@@ -261,11 +306,14 @@ def generate(doc):
     m.cast=[]
     elevation=math.atan2(abs(r["wheels"][0]["center"][1]-r["wheels"][1]["center"][1]),abs(r["wheels"][0]["center"][0]-r["wheels"][1]["center"][0]))
     yaw=math.asin(r["projection"])
-    cam=[round(m.side*1250*math.sin(yaw)),round(-155-1250*math.sin(elevation)),round(n*10-1250*math.cos(yaw)),0,-155,n*10]
+    distance=max(1250,n*47)
+    cam=[round(m.side*distance*math.sin(yaw)),round(-155-distance*math.sin(elevation)),round(n*10-distance*math.cos(yaw)),0,-155,n*10]
     m.header="0 Vignette Utility "+" ".join(map(str,cam))
     r.update(camera=cam,structure=h.audit(),axes=axes,stops=stops,poses={},length=n,
              modules=v,features=sorted(features),brief=key(doc))
     labels={"frame":"Overlap the rails. Keep both transverse bearing holes clear.",
+        "steps":"Bridge the chassis with black plates. Leave one stud exposed on each side.",
+        "bed":"Tile the cargo floor first. Cap the side rails and rear sill in black.",
         "body":"Build the side sills and tie them to the front and rear crossmembers.",
         "hood":"Seat the hood panels over the supports. Keep the front edge even.",
         "cab":"Align the glass and pillars. Keep the windshield slope facing forward.",
@@ -283,13 +331,14 @@ def generate(doc):
             if call[5]:
                 mirror=call[4]==v["clearance"]+4
                 face=tuple((p.R@rotation(X,90)).flat)
-                sides.append(Pose("3004.dat" if mirror else "3069b.dat",v["paint"] if mirror else 72,
+                sides.append(Pose("3004.dat" if mirror else "3069b.dat",0 if v.get("bed") else v["paint"] if mirror else 72,
                                   tuple(p.point((0,10,-34 if mirror else -18))),face))
                 continue
             offset=-10 if p.origin[0]>0 else 10
             if tag=="equipment":offset=10
-            lights.append(Pose("98138.dat",15,tuple(p.point((offset,10,-18))),tuple(rotation(X,90).flat)))
-    m.group("lights","Press each round lens onto the front-facing stud.")
+            for dx in (offset,-offset) if v.get("bed") and tag=="body" else (offset,):
+                lights.append(Pose("98138.dat",15,tuple(p.point((dx,10,-18))),tuple(rotation(X,90).flat)))
+    m.group("lights","Press each lens onto the front-facing studs." if v.get("bed") else "Press each round lens onto the front-facing stud.")
     for p in lights:m.put(p)
     if sides:
         m.group("trim","Press the side details inward onto the exposed pairs of studs.")

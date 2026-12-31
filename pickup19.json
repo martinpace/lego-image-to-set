@@ -1,0 +1,32 @@
+{
+  "reference": "pickup_truck.webp",
+  "observations": "pickup19-scene.json",
+  "scale": "minifigure",
+  "budget": 850,
+  "objects": [
+    {
+      "id": "truck",
+      "kind": "vehicle",
+      "style": "utility truck",
+      "face": "left"
+    }
+  ],
+  "relations": [],
+  "vehicle": {
+    "body": "auto",
+    "paint": 320,
+    "width": 14,
+    "cab_height": 3,
+    "clearance": 14,
+    "windows": 2,
+    "antennas": 1
+  },
+  "required": [
+    "cargo bed",
+    "crew cab",
+    "grille and bumper",
+    "mirrors",
+    "door handles",
+    "running board"
+  ]
+}

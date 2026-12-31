@@ -2,6 +2,10 @@
 
 ## Current position
 
+[Phase 20](BODY.md) generated a 543-piece crew cab pickup using the unchanged Phase 19 brief. All 197 tests passed, including four earlier CAD regressions. Axle fit, physical stability and sourcing remain open. No authority changes.
+
+[Phase 19](PHASE19.md) rejected the pickup at wheelbase selection. All 226 pins verified, 193 tests passed and four prior CAD models matched. The pickup is now a development regression. No approval changes.
+
 [Phase 18](SYNTHESIS.md) produced a 485-piece utility truck. Nine feature changes affected CAD and three earlier vehicle builds reproduced exactly. Rotation, support, physical testing and sourcing remain open. Approval boundaries unchanged.
 
 [Phase 17](PHASE17.md) rejected the truck body. The legacy carrier control was unchanged after removing all non-wheel features. Four earlier CAD regressions and 207 source pins passed. No authority changes.

@@ -1,5 +1,9 @@
 # lego-image-to-set
 
+[Phase 20 pickup architecture](BODY.md) · [Draft package](build/composition/baaee66b0a578f41/draft.zip)
+
+[Phase 19 frozen pickup evaluation](PHASE19.md) · [Measurements](build/phase19/results.json)
+
 [Phase 18 vehicle synthesis](SYNTHESIS.md) · [Utility truck draft](build/composition/aeba6d644103c1a7/draft.zip)
 
 [Phase 17 frozen truck evaluation](PHASE17.md) · [Private reference annotations](build/vehicle/8ecafa63b5df032d/reference.html)
