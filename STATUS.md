@@ -2,6 +2,10 @@
 
 ## Current position
 
+[Phase 18](SYNTHESIS.md) produced a 485-piece utility truck. Nine feature changes affected CAD and three earlier vehicle builds reproduced exactly. Rotation, support, physical testing and sourcing remain open. Approval boundaries unchanged.
+
+[Phase 17](PHASE17.md) rejected the truck body. The legacy carrier control was unchanged after removing all non-wheel features. Four earlier CAD regressions and 207 source pins passed. No authority changes.
+
 [Phase 16](GT-GRID.md) generated a 419-piece provisional GT car and two far-side drivers from the Phase 15 reference. The driver platforms are an added display aid. Figure interfaces, rotating fit, wing strength, full sourcing and creative acceptance remain open. No authority changes.
 
 [Phase 15](PHASE15.md) rejected the oblique race-car scene at calibration. The two standing drivers were tested only on the prior convertible. All 198 frozen files and three previous CAD hashes verified. No approval changes.

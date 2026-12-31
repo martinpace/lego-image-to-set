@@ -1,5 +1,9 @@
 # lego-image-to-set
 
+[Phase 18 vehicle synthesis](SYNTHESIS.md) · [Utility truck draft](build/composition/aeba6d644103c1a7/draft.zip)
+
+[Phase 17 frozen truck evaluation](PHASE17.md) · [Private reference annotations](build/vehicle/8ecafa63b5df032d/reference.html)
+
 [Phase 16 GT Grid](GT-GRID.md) · [Race car and drivers](build/composition/ed69831d73773f33/draft.zip)
 
 [Phase 15 frozen vehicle-scene evaluation](PHASE15.md) · [Private annotations](build/phase15/review.html)

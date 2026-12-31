@@ -2,6 +2,10 @@
 
 ## Current direction
 
+[Phase 18](SYNTHESIS.md) adds assisted vehicle synthesis. For Phase 19 freeze the compiler and test another unseen utility vehicle with a different wheelbase and roof profile. Record predictions before rendering, score silhouette and missing details independently, and preserve all four CAD regressions. Keep axle fit as a separate release gate.
+
+[Phase 17](PHASE17.md) exposed a missing utility body, scale assumptions tied to sports cars and a mandatory cast. Prioritize a vehicle-only path with interchangeable wheel, chassis, cabin and roof assemblies. Require feature-change tests against the truck before another independent image benchmark.
+
 [Phase 16](GT-GRID.md) adds a bounded oblique GT branch. Next, test a frozen build against a new oblique reference and score visible feature matches separately from recipe execution. Track automatic feature extraction, figure scale, true contact poses and procurement-compatible markings as unresolved work.
 
 [Phase 15](PHASE15.md) isolated camera, body selection and placement limitations. Phase 16 should integrate oblique calibration, explicit body and aero choices, far-side placement and visible failure for unsupported features. Treat the race-car image as a development regression from now on.

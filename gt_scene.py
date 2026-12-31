@@ -96,9 +96,9 @@ def generate(doc):
     vehicle=next(o for o in objs if o["id"]==car)
     require(vehicle["style"]=="gt" and set(vehicle)=={"id","kind","style","face"},"style")
     drivers=sorted([o for o in objs if o["id"]!=car],key=lambda o:scene["subjects"][o["id"]]["box"][0])
-    require(1<=len(drivers)<=3 and all(o["kind"]=="person" and o["support"]==car and o["side"] in ("far","near") for o in drivers),"driver placement")
+    require(len(drivers)<=3 and all(o["kind"]=="person" and o["support"]==car and o["side"] in ("far","near") for o in drivers),"driver placement")
     require(all(set(o)<={"id","kind","face","pose","side","support","arms","sleeves"} for o in drivers),"unhandled driver option")
-    require(len({o["side"] for o in drivers})==1,"mixed-side order not validated")
+    require(len({o["side"] for o in drivers})<=1,"mixed-side order not validated")
     m=Grid(scene)
     m.cast=[o["id"] for o in drivers]
     for a,k,b in doc["relations"]:require(k=="left" and m.cast.index(a)<m.cast.index(b),"order")
@@ -144,10 +144,11 @@ def generate(doc):
             person(m,o,base,-m.side*22,lib)
             r["poses"][o["id"]]=dict(base=base.tolist(),side=o["side"],arms=o["arms"])
     finally:lib.zip.close()
-    features={"closed","contrast","standing"}
+    features={"closed","contrast"}
+    if drivers:features.add("standing")
     if number:features.add("number")
     if v["wing"]:features.add("wing")
-    if all(o["side"]=="far" for o in drivers):features.add("far")
+    if drivers and all(o["side"]=="far" for o in drivers):features.add("far")
     require(set(doc["required"])<=features,"missing required feature")
     require(len(m.tags)<=doc["budget"],"piece budget")
     r.update(brief=key(doc),model=digest(m.data()),pieces=len(m.tags),camera=cam,features=sorted(features),deferred=doc["deferred"])

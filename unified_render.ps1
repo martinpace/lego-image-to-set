@@ -16,7 +16,7 @@ if ((Get-Content $model -First 1) -eq '0 Vignette Gathering') {$camera="140 -950
 if ((Get-Content $model -First 1) -eq '0 Vignette Roadside') {$camera="-1100 -340 155 0 -75 300 0 -1 0"}
 if ((Get-Content $model -First 1) -eq '0 Vignette Roadside Left') {$camera="1100 -340 155 0 -75 300 0 -1 0"}
 $header=Get-Content $model -First 1
-if ($header -match '^0 Vignette GT (-?\d+(?: -?\d+){5})$') {$camera=$Matches[1]+" 0 -1 0"}
+if ($header -match '^0 Vignette (?:GT|Utility) (-?\d+(?: -?\d+){5})$') {$camera=$Matches[1]+" 0 -1 0"}
 Export-ReviewAsset 'hero.png' "--camera-position-ldraw $camera --fov 27 -w 1400 -h 960 --image"
 Export-ReviewAsset 'step.png' "-f 1 -t $steps --camera-position-ldraw $camera --fov 27 --highlight-color 00A7C6 -w 1200 -h 820 --image"
 if ((Get-FileHash $model).Hash -ne $Key) {throw 'CAD input drift'}

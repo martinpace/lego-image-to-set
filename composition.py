@@ -163,7 +163,7 @@ def publish(path):
     if road:
         turns=kit.read(ROOT/"sweep-turns.csv")
         lines=placements(m.data())
-        require(all(lines[int(v["rotor"])].endswith("3708.dat") and lines[int(v["prior"])].endswith("3700.dat") for v in turns),"external wheel contact")
+        require(all(lines[int(v["rotor"])].endswith(("3708.dat","50451.dat")) and lines[int(v["prior"])].endswith("3700.dat") for v in turns),"external wheel contact")
         checks["rotation_contacts"]=len(turns)
         start=checks["moves"]
         checks["vertical_controls"]=[v for v in checks["path_hits"] if start<=int(v["move"])<start+2]
@@ -176,12 +176,12 @@ def publish(path):
         require(not checks["between_subjects"],"blocked subject")
         shutil.copyfile(ROOT/"sweep-turns.csv",out/"sweep-turns.csv")
     deps=dict(model=r["model"],source=m.scene.get("image_sha256",key(doc)),family="road" if road else "composition",
-              direction=dict(id="GT Grid" if "features" in r else "Roadside" if road else "Gathering" if "reference" in doc else "Courtyard"),brief=r["brief"],
+              direction=dict(id="Utility" if "modules" in r else "GT Grid" if "features" in r else "Roadside" if road else "Gathering" if "reference" in doc else "Courtyard"),brief=r["brief"],
               observations=key(m.scene),frames=digest((folder/"artifacts.json").read_bytes()))
     report=dict(**r,**checks,dependencies=deps,revision=key(deps),provisional=True,release=False,
                 variants=len(inv),steps=len(steps),supply=supply,warning="Loose figures and fruit. Check fit.",
                 extent=[*b[:,:2].min(0).tolist(),*b[:,3:5].max(0).tolist()])
-    if road:report["warning"]="Brace figures. Check axle fit."
+    if road:report["warning"]="Check axle fit and roof support." if not r["poses"] else "Brace figures. Check axle fit."
     elif "reference" in doc:report["layout_error"]=kit.score(m)
     for f,obj in [("report",report),("brief",doc),("assembly",steps),("subjects",m.tags)]:
         (out/(f+".json")).write_text(json.dumps(obj,indent=2))

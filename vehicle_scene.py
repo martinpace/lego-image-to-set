@@ -118,6 +118,7 @@ def chassis(n,c):
 class Road(Layout):
     def data(self):
         title=b"0 Vignette Roadside" if self.side<0 else b"0 Vignette Roadside Left"
+        if hasattr(self,"header"):title=self.header.encode()
         return super().data().replace(b"0 Vignette Gathering",title)
     def extra_paths(self):
         return [[self.tags.index(n),4,0,0,1,300] for n in self.cast]
@@ -152,6 +153,14 @@ def figure(m,o,z,side,lib):
     return dict(pose=pose,z=z,angle=angle,hip=[side*distance,y,z],support="loose tile" if seated else "loose display")
 
 def build(doc):
+    if doc["vehicle"].get("body")=="auto":
+        from synthesis import infer
+        m,r=build(infer(doc))
+        r["brief"]=key(doc)
+        return m,r
+    if doc["vehicle"].get("body") in ("truck","utility"):
+        from synthesis import generate
+        return generate(doc)
     if doc["vehicle"].get("body")=="gt":
         from gt_scene import generate
         return generate(doc)

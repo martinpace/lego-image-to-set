@@ -1,0 +1,35 @@
+{
+  "reference": "oblique_military_truck.webp",
+  "observations": "truck18-scene.json",
+  "scale": "minifigure",
+  "budget": 850,
+  "objects": [
+    {
+      "id": "truck",
+      "kind": "vehicle",
+      "style": "utility truck",
+      "face": "right"
+    }
+  ],
+  "relations": [],
+  "vehicle": {
+    "body": "auto",
+    "paint": 330,
+    "width": 14,
+    "cab_height": 3,
+    "clearance": 14
+  },
+  "required": [
+    "tall cabin",
+    "short hood",
+    "off-road tires",
+    "split windshield",
+    "three side windows",
+    "grille and bumper",
+    "roof module",
+    "three roof lamps",
+    "antennas",
+    "mirrors",
+    "door handles"
+  ]
+}

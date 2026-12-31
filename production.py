@@ -43,18 +43,21 @@ def motions(data,boxes):
         file=tokens[-1]
         n=1
         direction=(0,0,1)
-        if file=="3708.dat":direction=(1,0,0)
-        if file in ("3713.dat","56145.dat"):
+        if file in ("3708.dat","50451.dat"):direction=(1,0,0)
+        if file=="98138.dat" and abs(float(tokens[10]))==1:direction=(0,-1,0)
+        if file in ("3004.dat","3069b.dat") and abs(float(tokens[6]))==1:
             direction=(1 if float(tokens[2])>0 else -1,0,0)
-            if file=="56145.dat":
-                require(lines[i+1].endswith("55978.dat"),"missing tire")
+        if file in ("3713.dat","32123.dat","56145.dat","4266.dat"):
+            direction=(1 if float(tokens[2])>0 else -1,0,0)
+            if file in ("56145.dat","4266.dat"):
+                require(lines[i+1].endswith("55978.dat" if file=="56145.dat" else "4267.dat"),"missing tire")
                 n=2
         if file in ("4489a.dat","99563.dat"):direction=(0,1,0)
         if file=="13564.dat":direction=(1 if float(tokens[2])>0 else -1,0,0)
         steps.append((i,n,*direction))
         i+=n
     paths=[]
-    for i,n,*direction in steps+[(i,1,0,0,1) for i,l in enumerate(lines) if l.endswith("3708.dat")]:
+    for i,n,*direction in steps+[(i,1,0,0,1) for i,l in enumerate(lines) if l.endswith(("3708.dat","50451.dat"))]:
         axis=next(k for k,v in enumerate(direction) if v)
         sign=direction[axis]
         def coord(row,high):

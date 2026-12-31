@@ -147,7 +147,7 @@ public static class MeshReview {
             using var turns=new StreamWriter(prefix+"-turns.csv");
             turns.WriteLine("rotor,angle,prior");
             for(int k=0;k<ids.Length;k++){
-                bool axle=ids[k]=="3708.dat";
+                bool axle=ids[k]=="3708.dat" || ids[k]=="50451.dat";
                 if(!axle && ids[k]!="4489a.dat")continue;
                 var b=pieces[k].box;
                 var center=(b.lo+b.hi)/2;

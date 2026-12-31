@@ -1,0 +1,222 @@
+{
+  "image_sha256": "81c42dcefb76ec70ca15e16e33d1453b83e478c47ce7c810b4e1d36d57b8916e",
+  "frame": [
+    800,
+    560
+  ],
+  "version": 1,
+  "scopes": [
+    "Exterior"
+  ],
+  "basis": [
+    84,
+    695,
+    28
+  ],
+  "review": "Assisted regions. Hypothetical 28-stud span for review only. One far wheel is partly visible.",
+  "subjects": [
+    {
+      "id": "truck",
+      "kind": "utility truck",
+      "box": [
+        84,
+        21,
+        695,
+        490
+      ],
+      "evidence": "Green high cabin and short hood. No visible people.",
+      "relation": "",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": [
+        0,
+        0,
+        28,
+        12
+      ]
+    },
+    {
+      "id": "rear",
+      "kind": "wheel",
+      "box": [
+        101,
+        311,
+        201,
+        450
+      ],
+      "evidence": "Near rear tire. Outer extent estimated under arch.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "front",
+      "kind": "wheel",
+      "box": [
+        315,
+        325,
+        438,
+        490
+      ],
+      "evidence": "Near front tire with deep tread.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "far",
+      "kind": "partial tire",
+      "box": [
+        520,
+        371,
+        668,
+        462
+      ],
+      "evidence": "Far front wheel below bumper. Excluded from near-side fitting.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "glass",
+      "kind": "split windshield",
+      "box": [
+        335,
+        166,
+        539,
+        239
+      ],
+      "evidence": "Two panes with wipers.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "side",
+      "kind": "side windows",
+      "box": [
+        117,
+        180,
+        334,
+        244
+      ],
+      "evidence": "Three tinted side windows.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "hood",
+      "kind": "short hood",
+      "box": [
+        361,
+        232,
+        666,
+        288
+      ],
+      "evidence": "Shallow sloping hood.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "nose",
+      "kind": "grille and bumper",
+      "box": [
+        422,
+        277,
+        696,
+        391
+      ],
+      "evidence": "Horizontal grille, paired round headlights and projecting bumper.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "pod",
+      "kind": "roof module",
+      "box": [
+        218,
+        88,
+        390,
+        160
+      ],
+      "evidence": "Raised rectangular enclosure. Function unknown.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "lamps",
+      "kind": "three roof lamps",
+      "box": [
+        376,
+        122,
+        456,
+        160
+      ],
+      "evidence": "Three circular auxiliary lights.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "aerials",
+      "kind": "antennas",
+      "box": [
+        157,
+        20,
+        417,
+        158
+      ],
+      "evidence": "Two thin upright rods and curved loop.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    }
+  ]
+}
