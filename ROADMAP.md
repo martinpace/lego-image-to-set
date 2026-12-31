@@ -2,6 +2,10 @@
 
 ## Current direction
 
+[Phase 22](PROPORTIONS.md) resolves the single-cab regression. Phase 23 should freeze the optimizer and test a new near-side pickup with a different bed-to-cab ratio. Record proportions before generation, compare defaults against an assisted control, test tire-bound sensitivity and retain six previous CAD regressions.
+
+[Phase 21](PHASE21.md) exposed independent sizing decisions. Phase 22 should jointly select wheelbase, overhang, hood, cab and bed within measured uncertainty. Encode window and door counts explicitly. Require the long-bed proportions and compare both unchanged Phase 21 inputs while retaining five earlier CAD regressions.
+
 [Phase 20](BODY.md) adds longer chassis, cab and cargo sections. Phase 21 should freeze the compiler and test a different unseen pickup, ideally a single cab with a long bed. Record visible proportions and required features before running. Compare automatic defaults with annotated dimensions separately and retain five CAD regressions.
 
 [Phase 19](PHASE19.md) exposed wheelbase and body limits. For Phase 20 use the pickup to develop perspective-aware axle spacing, separate cab and bed lengths, two-row doors and running boards. Test feature removal, wheel clearance, assembly access and all four earlier CAD models before another frozen benchmark.

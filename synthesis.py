@@ -7,6 +7,7 @@ from scene import compile_scene,require,digest
 from unified import key
 from vehicle import Hull,running_gear,recognize,Pose,rotation,X
 from vehicle_scene import Road
+from proportions import layouts,minimum_cab
 from vehicle_study import retention,bounds_fn,Library
 
 # Station ranges in studs, wheel diameter and compatible architecture.
@@ -102,6 +103,7 @@ class Assembly:
         self.deck=v["clearance"]
         self.start=v["hood"]
         self.end=n-v.get("bed",0)
+        self.axles=(v.get("front_overhang",5),n-v.get("rear_overhang",5))
         self.calls=[]
         self.module="frame"
     def a(self,p,c,x,z,y,t=0):
@@ -120,7 +122,7 @@ class Assembly:
         n,c,a=self.n,self.c,self.a
         for z in range(0,n,2):
             a("3034",0,-4,z,0)
-            if z in (4,n-6):
+            if z+1 in self.axles:
                 for x in (-4,3):a("3700",72,x,z,1,1)
             else:a("3007",0,-4,z,1)
         for x in (-4,-2,0,2):
@@ -129,7 +131,7 @@ class Assembly:
             self.rails(x,offset,n-offset,4,72)
         for y in range(5,self.deck,3):
             for z in range(0,n,2):
-                if 10<=z<n-10:
+                if self.axles[0]+5<=z<self.axles[1]-5:
                     if y==5 and self.v.get("boards"):
                         self.module="steps"
                         for level in range(3):
@@ -150,7 +152,9 @@ class Assembly:
                 length=self.w*2-8
                 a("3035",c,-self.w,start,self.deck)
                 a({4:"3031",6:"3032",8:"3035"}[length],c,8-self.w,start,self.deck)
-                self.across(self.w*2,-2 if not z else n,self.deck+1,0 if self.v.get("bed") else c,B,True)
+                trim=0 if self.v.get("bed") else c
+                if not z:trim=self.v.get("bumper_color",trim)
+                self.across(self.w*2,-2 if not z else n,self.deck+1,trim,B,True)
                 if z:self.across(self.w*2,n,self.deck+4,c)
             else:self.across(self.w*2,z,self.deck,c,reverse=(z%4==0))
     def lower(self):
@@ -166,7 +170,7 @@ class Assembly:
                         a("11211",c,x if x<0 else x+1,z,y,1 if x<0 else 3)
                         a("3004",c,x+1 if x<0 else x,z,y,1)
                     else:
-                        arch=self.v.get("arches") and y==self.deck+1 and (z<10 or z>=n-10)
+                        arch=self.v.get("arches") and y==self.deck+1 and any(abs(z+1-station)<=4 for station in self.axles)
                         a("3003",0 if arch else c,x,z,y)
             if self.v.get("bed") and y==self.deck+4:
                 for x in (-w,w-2):a("3003",4,x,n-2,y)
@@ -275,7 +279,26 @@ def generate(doc):
     require(v["lamps"] in range(4) and v["antennas"] in range(3) and all(type(v[k])==bool for k in ("split","bumper","grille","roof_module","mirrors","doors")),"equipment")
     require(obj["face"]==r["front"] and obj["id"] in scene["subjects"],"direction or anchor")
     require(not any(x["kind"] in ("person","adult","child") for x in scene["subjects"].values()),"unsupported subjects")
-    n=r["wheelbase"]+10
+    fit=layouts(scene,r,doc["vehicle"],v) if "bed" in v else None
+    if fit:
+        if any(s["kind"]=="grille and bumper" and "silver bumper" in s["evidence"].lower()
+               for s in scene["subjects"].values()):
+            v["bumper_color"]=71
+        for option in fit["candidates"]:
+            trial=v|dict(hood=option["hood"],bed=option["bed"],windows=fit["windows"],
+                         front_overhang=option["front"],rear_overhang=option["rear"])
+            try:
+                hull,_=Assembly(trial,option["total"]).compile()
+                hull.audit()
+            except ValueError as exc:
+                option["failure"]=str(exc)
+                continue
+            v,n=trial,option["total"]
+            fit["selected"]=option
+            r.update(optimization=fit,wheelbase=option["span"])
+            break
+        else:raise ValueError("no supported body layout")
+    else:n=r["wheelbase"]+10
     require(v["hood"]+v["cab_height"]+8<n,"roof clearance")
     features={"off-road tires"}
     if v["mirrors"]:features.add("mirrors")
@@ -289,15 +312,18 @@ def generate(doc):
         require(v["bed"] in range(0,17,2) and v["bed"]!=2 and v["rows"] in (1,2)
                 and type(v["boards"])==type(v["arches"])==bool,"body configuration")
         end=n-v["bed"]
-        require(end>=v["hood"]+max(4+4*v["rows"],v["cab_height"]+3+3*v["windows"]),"cab run")
+        require(end>=v["hood"]+minimum_cab(v),"cab run")
+        if v["rows"]==1 and v["windows"]==1 and v["doors"]:features.add("single cab")
+        if v["bed"]>end-v["hood"]:features.add("long bed")
         if v["bed"]:features.add("cargo bed")
         if v["rows"]==2 and v["windows"]==2 and v["doors"]:features.add("crew cab")
         if v["boards"]:features.add("running board")
         if v["arches"]:features.add("arch trim")
         r["stations"]=[0,v["hood"],end,n]
     require(set(doc["required"])<=features,"unmet truck requirements")
-    h,tags=Assembly(v,n).compile()
-    gear,axes=running_gear(h,[5,n-5])
+    assembly=Assembly(v,n)
+    h,tags=assembly.compile()
+    gear,axes=running_gear(h,assembly.axles)
     lib=Library("C:/Program Files/LeoCAD/library.bin")
     try:stops=retention(gear,bounds_fn(lib))
     finally:lib.zip.close()

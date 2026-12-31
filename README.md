@@ -1,5 +1,9 @@
 # lego-image-to-set
 
+[Phase 22 vehicle proportion optimization](PROPORTIONS.md) · [Single-cab draft](build/composition/3dcdfa6338a167bc/draft.zip)
+
+[Phase 21 frozen single-cab benchmark](PHASE21.md)
+
 [Phase 20 pickup architecture](BODY.md) · [Draft package](build/composition/baaee66b0a578f41/draft.zip)
 
 [Phase 19 frozen pickup evaluation](PHASE19.md) · [Measurements](build/phase19/results.json)

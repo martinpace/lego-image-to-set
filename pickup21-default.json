@@ -1,0 +1,29 @@
+{
+  "observations": "pickup21-scene.json",
+  "reference": "single_cab_pickup.png",
+  "scale": "minifigure",
+  "budget": 850,
+  "objects": [
+    {
+      "id": "truck",
+      "kind": "vehicle",
+      "style": "pickup",
+      "face": "right"
+    }
+  ],
+  "relations": [],
+  "vehicle": {
+    "body": "auto",
+    "paint": 4,
+    "width": 14,
+    "cab_height": 3,
+    "clearance": 14
+  },
+  "required": [
+    "cargo bed",
+    "grille and bumper",
+    "mirrors",
+    "door handles",
+    "arch trim"
+  ]
+}

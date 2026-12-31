@@ -1,0 +1,222 @@
+{
+  "image_sha256": "f6e7bc6c0faca0d6fb9117e61a5e9e88eace26451e140bac67348697cf41338b",
+  "frame": [
+    1024,
+    568
+  ],
+  "version": 1,
+  "scopes": [
+    "Exterior"
+  ],
+  "basis": [
+    53,
+    967,
+    34
+  ],
+  "review": "Assisted. Belt-line x estimates 70,336,545,810. Bed/cab 266/209 = 1.27. Farther bed foreshortened. Expected 34 studs from wheel spacing and overhang. Allocate 10 hood, 10 cab, 14 bed after hood limit and rounding. Require right facing, one row, one side bay and handle, bed longer than cab and ratio within 20 percent. Separately check red, black mirror, black arch accents, dark grille, silver bumper, no board.",
+  "subjects": [
+    {
+      "id": "truck",
+      "kind": "pickup",
+      "box": [
+        53,
+        65,
+        967,
+        432
+      ],
+      "evidence": "Right-facing red pickup. No visible person.",
+      "relation": "",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": [
+        0,
+        0,
+        34,
+        14
+      ]
+    },
+    {
+      "id": "front",
+      "kind": "wheel",
+      "box": [
+        554,
+        265,
+        722,
+        431
+      ],
+      "evidence": "Near front tire. Upper boundary estimated.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "rear",
+      "kind": "wheel",
+      "box": [
+        134,
+        256,
+        265,
+        401
+      ],
+      "evidence": "Near rear tire under arch.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "bed",
+      "kind": "cargo bed",
+      "box": [
+        68,
+        166,
+        338,
+        341
+      ],
+      "evidence": "Long low bed. Floor hidden.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "cab",
+      "kind": "single cab",
+      "box": [
+        336,
+        66,
+        549,
+        346
+      ],
+      "evidence": "One visible door row.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "glass",
+      "kind": "side windows",
+      "box": [
+        378,
+        81,
+        537,
+        177
+      ],
+      "evidence": "One side bay.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "door",
+      "kind": "doors",
+      "box": [
+        357,
+        190,
+        397,
+        207
+      ],
+      "evidence": "One handle.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "mirror",
+      "kind": "mirrors",
+      "box": [
+        445,
+        129,
+        536,
+        178
+      ],
+      "evidence": "Black mirror.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "nose",
+      "kind": "grille and bumper",
+      "box": [
+        706,
+        176,
+        963,
+        380
+      ],
+      "evidence": "Dark grille with silver surround and silver bumper.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "hood",
+      "kind": "long hood",
+      "box": [
+        545,
+        152,
+        821,
+        199
+      ],
+      "evidence": "Hood projects forward from cab.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    },
+    {
+      "id": "trim",
+      "kind": "arch trim",
+      "box": [
+        118,
+        222,
+        716,
+        345
+      ],
+      "evidence": "Black arch surrounds. No visible running board.",
+      "relation": "part of truck",
+      "strategy": "Assisted observation",
+      "importance": 5,
+      "confidence": "medium",
+      "pieces": null,
+      "first": 0,
+      "plan": null
+    }
+  ]
+}

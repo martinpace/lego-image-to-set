@@ -2,6 +2,10 @@
 
 ## Current position
 
+[Phase 22](PROPORTIONS.md) generated identical 516-piece CAD from both Phase 21 briefs. All 202 tests passed, including five earlier CAD regressions. The fit uses assisted near-side measurements. Physical testing, axle fit and complete sourcing remain open. Approval boundaries unchanged.
+
+[Phase 21](PHASE21.md) rejected both single-cab layouts at cab sizing. Five earlier CAD regressions and 232 source pins passed. No approval changes.
+
 [Phase 20](BODY.md) generated a 543-piece crew cab pickup using the unchanged Phase 19 brief. All 197 tests passed, including four earlier CAD regressions. Axle fit, physical stability and sourcing remain open. No authority changes.
 
 [Phase 19](PHASE19.md) rejected the pickup at wheelbase selection. All 226 pins verified, 193 tests passed and four prior CAD models matched. The pickup is now a development regression. No approval changes.
